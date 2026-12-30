@@ -41,7 +41,7 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_kxss0zTeKA0D5ULZXJW4FA_1qx1kzcu';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let theoryLevel='lv10';
 let arenaMonsterDetails=null;
-let user=null, profile=null, members=[], guestMembers=[], guestAttendance=[], activities=[], attendance=[], notices=[], parties=[], arenaRosters=[], growthRecords[], selectedGrowthMemberId=null, page='home', channel=null, busy=false;
+let user=null, profile=null, members=[], guestMembers=[], guestAttendance=[], activities=[], attendance=[], notices=[], parties=[], arenaRosters=[], growthRecords=[], selectedGrowthMemberId=null, page='home', channel=null, busy=false;
 const $=id=>document.getElementById(id);
 const esc=(v='')=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateToday=()=>new Date().toLocaleDateString('sv-SE');
