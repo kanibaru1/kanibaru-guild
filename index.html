@@ -179,6 +179,47 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 @media(max-width:400px){.arena-illustrated{gap:7px}.arena-illustrated .round-card-content{padding:7px;gap:7px}.arena-monster-hero{min-height:107px}.arena-monster-art{width:68px;height:68px}.arena-weapon,.arena-weak{padding:4px;gap:4px}.arena-weapon .arena-art,.arena-weak .arena-art{width:25px;height:25px}.arena-weapon strong,.arena-weak strong{font-size:11px}}
 
 .guide-page .workspace-fold{margin:10px 0}.guide-page .workspace-fold-body p{font-size:14px;line-height:1.8;margin:4px 0;overflow-wrap:anywhere}.admin-tool-list{display:grid;gap:8px;margin:10px 0;max-height:44vh;overflow:auto}.admin-tool-row{margin:0}.admin-tools-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.admin-tools-buttons button{white-space:normal;min-height:48px}.guide-page summary{overflow-wrap:anywhere}
+
+/* Compact character growth cards */
+.growth-collection{padding:13px}
+.growth-collection .growth-head{align-items:flex-start;flex-wrap:wrap}
+.growth-collection .growth-head h2{overflow-wrap:anywhere;margin:4px 0}
+.growth-summary{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.growth-summary strong{color:#ffe2a1;font-size:15px}
+.growth-summary small{color:var(--muted);font-size:11px}
+.growth-progress{height:5px;background:#4a303d;border-radius:10px;overflow:hidden;margin:8px 0 14px}
+.growth-progress span{display:block;height:100%;background:linear-gradient(90deg,#d5b15d,#edb3c8);border-radius:10px}
+.growth-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.growth-tile{display:flex;flex-direction:column;gap:8px;border:1px solid #68404e;background:linear-gradient(145deg,#30202d,#20131f);padding:10px;border-radius:13px;min-width:0}
+.growth-tile-head{display:flex;gap:9px;align-items:center;min-width:0}
+.growth-tile-head .arena-avatar{width:48px;height:48px;flex-basis:48px;border-color:#bf985e}
+.growth-tile-name{min-width:0;overflow-wrap:anywhere;font-size:14px;line-height:1.35}
+.growth-tile-name small{display:block;margin-top:3px;color:var(--muted);font-size:10px;font-weight:500}
+.growth-stat-list{display:grid;gap:5px;margin:0}
+.growth-stat-list div{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:29px;border-bottom:1px solid #4e3442;padding:4px 0;min-width:0}
+.growth-stat-list dt{font-size:11px;color:var(--muted);white-space:nowrap}
+.growth-stat-list dd{margin:0;text-align:right;min-width:0;font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.growth-status-badge{display:inline-flex;align-items:center;justify-content:center;min-width:33px;min-height:24px;border-radius:6px;padding:2px 6px;background:#3a2934;color:#d9c7ce}
+.growth-status-badge.max,.growth-status-badge.best{background:#554022;color:#ffe4a1;border:1px solid #b99658}
+.growth-status-badge.good{background:#1c4437;color:#a6edc9}.growth-status-badge.mid{background:#554128;color:#ffdc92}.growth-status-badge.bad{background:#50303a;color:#f5a6b3}
+.growth-status-badge.level{background:#4e304b;color:#f1c6ff}
+.growth-tile .growth-edit{width:100%;margin-top:auto;min-height:34px;padding:6px;font-size:12px;border-radius:8px}
+.growth-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.growth-toolbar input{flex:1;min-width:120px}
+.growth-toolbar button{flex:none;min-height:42px}
+.growth-editor-choice{padding:10px;background:#1e141c;border:1px solid #6e465a;border-radius:12px;margin:10px 0}
+.growth-editor-choice summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;color:#f8d7ac;font-weight:700}
+.growth-editor-choice summary::-webkit-details-marker{display:none}
+.growth-editor-choice summary::after{content:'変更 ▾';font-size:11px;color:#eec8d1}
+.growth-editor-choice[open] summary::after{content:'閉じる ▴'}
+.growth-editor-summary{display:flex;align-items:center;gap:8px;max-width:82%;min-width:0;overflow-wrap:anywhere}
+.growth-edit-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.growth-edit-form .field{margin:5px 0}.growth-edit-form .wide{grid-column:1/-1}
+.growth-edit-form input,.growth-edit-form select{width:100%;min-height:44px}
+.growth-editor-choice .arena-picker-grid{max-height:34vh;margin-top:8px}
+.growth-editor-choice .arena-pick-card[disabled]{opacity:.45;cursor:not-allowed}
+.growth-editor-choice .arena-char-name{overflow-wrap:anywhere}
+@media(max-width:640px){.growth-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.growth-tile{padding:8px;gap:7px}.growth-tile-head{gap:6px}.growth-tile-head .arena-avatar{width:40px;height:40px;flex-basis:40px}.growth-tile-name{font-size:12px}.growth-tile-name small{font-size:10px}.growth-stat-list dt,.growth-stat-list dd{font-size:11px}.growth-status-badge{padding:1px 5px}.growth-collection{padding:10px}}
+@media(max-width:340px){.growth-cards{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -286,7 +327,7 @@ const items=[
 ['出欠表・活動予定','出欠表・予定で活動日を確認し、参加（○）・未定（△）・欠席（×）を選択します。自分の出欠を変更できます。履歴は表示期間で切り替えます。'],
 ['闘技場：使用予定キャラ','使用キャラから第1〜4戦のキャラをアイコンで選択し、保存します。今週の対戦情報では弱点・武器ボーナス・環境生態を確認できます。情報が変わったら承認済みメンバーが更新できます。'],
 ['PT編成','開催日を選び、新規PTで最大4人を選択します。未配置の出席者を確認し、作ったPTは画像保存で共有できます。'],
-['メンバー・育成状況','メンバー一覧で名前をタップすると育成状況を確認できます。自分のページで心得の凸状況・銘刻・絵装評価を登録し、保存してください。絵装理論値ではLv.1とLv.10を比較できます。'],
+['メンバー・育成状況','メンバー一覧で名前をタップすると育成状況を確認できます。自分のページで「キャラ追加」を押してアイコンから選択し、心得の凸状況・銘刻・絵装評価を登録します。絵装理論値ではLv.1とLv.10を比較できます。'],
 ['お知らせ・プッシュ通知','管理設定から通知を受け取るを選び、ブラウザの通知を許可してください。AndroidではChromeでの通知許可も確認してください。'],
 ['困ったとき','パスワードを忘れた場合は、ギルド管理者に再設定を依頼してください。表示が更新されない場合は画面を再読み込みしてください。']
 ];
@@ -335,22 +376,7 @@ function render(){
 
  if(page==='arenaDetails')renderArenaDetailsPage();
 
- if(page==='growth'){
-  const gm=members.find(m=>m.id===selectedGrowthMemberId);
-  const record=growthRecords.find(x=>x.user_id===selectedGrowthMemberId);
-  const rows=Array.from({length:20},(_,i)=>record?.characters?.[i]||{name:'',kokoro:'',meikoku:'',esou:''});
-  const editable=gm?.id===user.id;
-  $('app').innerHTML='<section class="panel"><div class="growth-head"><div><span class="eyebrow">MEMBER GROWTH</span><h2 style="margin:6px 0">🌱 '+esc(gm?.display_name||'メンバー')+' の育成状況</h2></div><button onclick="go(\'members\')">← メンバー一覧</button></div>'+
-   '<p class="muted">最大20体まで登録できます。絵装状況は◎・〇・△・✕から選択できます。</p>'+
-   '<p class="growth-status">最終更新：'+(record?.updated_at?new Date(record.updated_at).toLocaleString('ja-JP'):'未更新')+'</p>'+
-   (editable?'<p class="hint">心得の凸状況・銘刻状況は自由入力です。入力後に保存してください。</p>':'<p class="hint">閲覧専用です。編集は本人のみ行えます。</p>')+
-   rows.map((c,i)=>'<div class="growth-card"><div class="growth-head"><b>キャラクター '+(i+1)+'</b><span class="pill">'+(c.name?esc(c.name):'未登録')+'</span></div>'+
-    '<div class="field"><label>キャラ名</label><input '+(editable?'':'disabled')+' id="growthName'+i+'" maxlength="60" value="'+esc(c.name||'')+'" placeholder="キャラ名"></div>'+
-    '<div class="grid"><div class="field"><label>心得の凸状況</label><input '+(editable?'':'disabled')+' id="growthKokoro'+i+'" maxlength="40" value="'+esc(c.kokoro||'')+'" placeholder="例：5凸"></div>'+
-    '<div class="field"><label>銘刻状況</label><input '+(editable?'':'disabled')+' id="growthMeikoku'+i+'" maxlength="40" value="'+esc(c.meikoku||'')+'" placeholder="例：全銘刻"></div></div>'+
-    '<div class="field"><label>絵装状況</label><select '+(editable?'':'disabled')+' id="growthEsou'+i+'"><option value="" '+(!c.esou?'selected':'')+'>未設定</option><option value="◎" '+(c.esou==='◎'?'selected':'')+'>◎</option><option value="〇" '+(c.esou==='〇'?'selected':'')+'>〇</option><option value="△" '+(c.esou==='△'?'selected':'')+'>△</option><option value="✕" '+(c.esou==='✕'?'selected':'')+'>✕</option></select></div></div>').join('')+
-   (editable?'<button class="primary" style="width:100%;margin-top:12px" onclick="saveGrowth()">育成状況を保存</button>':'')+'</section>';
- }
+ if(page==='growth')renderGrowthPage();
  if(page==='attendance')renderAttendancePage();
  if(page==='party')renderPartyPage();
  if(page==='ranking')$('app').innerHTML=`<section class="panel"><h2>🏆 戦力ランキング</h2><p class="muted">アカウント登録済みメンバーの戦力ランキングです。仮メンバーは対象外です。</p><table><thead><tr><th>順位</th><th>メンバー</th><th>武器</th><th>戦力</th></tr></thead><tbody>${accounts.slice().sort((x,y)=>Number(y.power||0)-Number(x.power||0)).map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.display_name)}</td><td>${esc(m.weapon)}</td><td>${Number(m.power||0).toLocaleString()}</td></tr>`).join('')}</tbody></table></section>`;
@@ -399,14 +425,68 @@ async function disablePush(){try{const reg=await navigator.serviceWorker.getRegi
 
 
 function setTheoryLevel(level){theoryLevel=level;render()}
-function openGrowthPage(id){selectedGrowthMemberId=id;page='growth';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='members'));render();window.scrollTo(0,0)}
-async function saveGrowth(){
- if(selectedGrowthMemberId!==user.id)return notify('自分の育成状況のみ編集できます。');
- const characters=Array.from({length:20},(_,i)=>({name:$('growthName'+i).value.trim(),kokoro:$('growthKokoro'+i).value.trim(),meikoku:$('growthMeikoku'+i).value.trim(),esou:$('growthEsou'+i).value})).filter(c=>c.name||c.kokoro||c.meikoku||c.esou);
- const {error}=await supabase.from('member_growth').upsert({user_id:user.id,characters,updated_at:new Date().toISOString()},{onConflict:'user_id'});
- if(error)return notify('保存できませんでした：'+error.message);
- await refreshAll();selectedGrowthMemberId=user.id;page='growth';render();notify('育成状況を保存しました。');
+function openGrowthPage(id){growthSearch='';selectedGrowthMemberId=id;page='growth';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='members'));render();window.scrollTo(0,0)}
+
+const GROWTH_KOKORO=['無凸','1凸','2凸','3凸','4凸','5凸','完凸'];
+const GROWTH_ESOU=['◎','〇','△','✕'];
+let growthEditor=null,growthSaving=false,growthSearch='';
+function growthList(record){return (Array.isArray(record?.characters)?record.characters:[]).filter(c=>c&&(c.name||c.kokoro||c.meikoku||c.esou));}
+function growthNorm(v){return String(v??'').normalize('NFKC').trim().replace(/\s+/g,'')}
+function growthKokoro(v){const n=growthNorm(v);return n==='0凸'?'無凸':GROWTH_KOKORO.includes(n)?n:String(v??'').trim()}
+function growthEsou(v){const n=String(v??'').trim();return n==='○'?'〇':n==='×'||n==='✖'?'✕':n}
+function growthOptions(options,value,placeholder){const v=String(value??'');const all=v&&!options.includes(v)?[...options,v]:options;return '<option value="" '+(!v?'selected':'')+'>'+esc(placeholder)+'</option>'+all.map(x=>'<option value="'+esc(x)+'" '+(v===x?'selected':'')+'>'+esc(x)+(options.includes(x)?'':'（以前の入力）')+'</option>').join('')}
+function growthBadge(v,cls=''){return '<span class="growth-status-badge '+cls+'">'+esc(v||'—')+'</span>'}
+function growthCard(c,index,editable){
+ const ch=arenaCharacterInfo(c.name||''),known=ARENA_CHARACTERS.some(a=>a.name===c.name),kokoro=growthKokoro(c.kokoro),esou=growthEsou(c.esou);
+ const cl=({ '◎':'best','〇':'good','△':'mid','✕':'bad'})[esou]||'';
+ return '<article class="growth-tile"><div class="growth-tile-head">'+arenaAvatar(ch)+'<b class="growth-tile-name">'+esc(c.name||'キャラ未設定')+(known?'<small>'+esc([ch.weapon,ch.element&&ch.element+'属性'].filter(Boolean).join('・'))+'</small>':'')+'</b></div><dl class="growth-stat-list"><div><dt>心得</dt><dd>'+growthBadge(kokoro,kokoro==='完凸'?'max':kokoro&&kokoro!=='無凸'?'level':'')+'</dd></div><div><dt>銘刻</dt><dd>'+esc(c.meikoku||'—')+'</dd></div><div><dt>絵装</dt><dd>'+growthBadge(esou,cl)+'</dd></div></dl>'+(editable?'<button type="button" class="growth-edit" onclick="openGrowthEditor('+index+')">編集</button>':'')+'</article>'
 }
+function filterGrowthCards(query=''){growthSearch=query;const r=growthRecords.find(x=>x.user_id===selectedGrowthMemberId),rows=growthList(r),editable=selectedGrowthMemberId===user?.id,q=growthNorm(query).toLowerCase();
+ const cards=rows.map((c,index)=>({c,index})).filter(({c})=>!q||growthNorm([c.name,c.kokoro,c.meikoku,c.esou,arenaCharacterInfo(c.name).weapon].join(' ')).toLowerCase().includes(q));
+ const el=$('growthCards');if(el)el.innerHTML=cards.map(({c,index})=>growthCard(c,index,editable)).join('')||'<div class="empty" style="grid-column:1/-1">'+(rows.length?'該当するキャラがいません':'育成状況はまだ登録されていません')+'</div>'
+}
+function renderGrowthPage(){
+ const gm=members.find(m=>m.id===selectedGrowthMemberId),record=growthRecords.find(x=>x.user_id===selectedGrowthMemberId),rows=growthList(record),editable=gm?.id===user?.id;
+ $('app').innerHTML='<section class="panel growth-collection"><div class="growth-head"><div><h2>'+esc(gm?.display_name||'メンバー')+' の育成状況</h2></div><button onclick="go(\'members\')">← メンバー一覧</button></div><div class="growth-summary"><strong>登録 '+rows.length+' / 20体</strong><small>最終更新：'+(record?.updated_at?esc(new Date(record.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})):'未更新')+'</small></div><div class="growth-progress" aria-hidden="true"><span style="width:'+Math.min(100,rows.length*5)+'%"></span></div><div class="growth-toolbar"><input class="workspace-search" aria-label="育成キャラを検索" placeholder="キャラ名・武器などで検索" id="growthSearch" value="'+esc(growthSearch)+'" oninput="filterGrowthCards(this.value)">'+(editable?'<button class="primary" '+(rows.length>=20?'disabled':'')+' onclick="openGrowthEditor()">＋ キャラ追加</button>':'')+'</div>'+(editable?'':'<p class="hint">閲覧専用：編集は本人のみ可能です。</p>')+'<div class="growth-cards" id="growthCards"></div></section>';filterGrowthCards(growthSearch)
+}
+function growthPickerSummary(name){return name?arenaAvatar(arenaCharacterInfo(name))+'<b>'+esc(name)+'</b>':'<b>キャラクターを選択</b>'}
+function openGrowthEditor(index=-1){
+ if(selectedGrowthMemberId!==user?.id||growthSaving)return;
+ const record=growthRecords.find(x=>x.user_id===user.id),rows=growthList(record),adding=index===-1;
+ if(adding&&rows.length>=20)return notify('20体まで登録できます。');
+ if(!adding&&!rows[index])return notify('キャラ情報を取得できませんでした。');
+ const c=adding?{}:rows[index];growthEditor={index,memberId:user.id,version:record?.updated_at||null,exists:!!record,rows:rows.map(x=>({...x})),name:c.name||''};
+ show('<h3>'+(adding?'育成キャラを追加':'育成状況を編集')+'</h3><details class="growth-editor-choice" id="growthPickerDetails" '+(!c.name?'open':'')+'><summary><span class="growth-editor-summary" id="growthPickerSummary">'+growthPickerSummary(c.name)+'</span></summary><input class="arena-picker-search" id="growthPickerQuery" placeholder="名前・武器・属性で検索" oninput="renderGrowthPicker(this.value)"><div id="growthPickerGrid" class="arena-picker-grid"></div><p class="arena-image-credit">画像参照：<a href="https://mhnowcalc.com/mhocalc/character-data.php" target="_blank" rel="noopener noreferrer">アウかる</a> / リュウノスケ・ヴィトラーナ：AIファンアート</p></details><div class="growth-edit-form"><div class="field"><label for="growthKokoroEdit">心得の凸状況</label><select id="growthKokoroEdit">'+growthOptions(GROWTH_KOKORO,growthKokoro(c.kokoro),'未設定')+'</select></div><div class="field"><label for="growthEsouEdit">絵装状況</label><select id="growthEsouEdit">'+growthOptions(GROWTH_ESOU,growthEsou(c.esou),'未設定')+'</select></div><div class="field wide"><label for="growthMeikokuEdit">銘刻状況</label><input id="growthMeikokuEdit" maxlength="40" value="'+esc(c.meikoku||'')+'" placeholder="例：全銘刻"></div></div><p id="growthEditError" class="error"></p><div class="dialog-foot">'+(!adding?'<button class="danger" id="growthRemove" onclick="removeGrowthCharacter()">削除</button>':'')+'<button onclick="closeDialog()">キャンセル</button><button class="primary" id="growthSave" onclick="saveGrowth()">保存</button></div>');
+ renderGrowthPicker();
+}
+function renderGrowthPicker(query=''){
+ if(!growthEditor)return;const target=$('growthPickerGrid');if(!target)return;const q=growthNorm(query).toLowerCase(),current=growthEditor.name,existing=new Set(growthEditor.rows.filter((_,i)=>i!==growthEditor.index).map(c=>growthNorm(c.name)));
+ target.innerHTML=ARENA_CHARACTERS.map((c,i)=>({c,i})).filter(({c})=>growthNorm([c.name,c.weapon,c.type,c.element,c.rarity].join(' ')).toLowerCase().includes(q)).map(({c,i})=>{const selected=c.name===current,used=existing.has(growthNorm(c.name))&&!selected;return '<button type="button" class="arena-pick-card '+(selected?'selected':'')+'" '+(used?'disabled':'')+' aria-pressed="'+selected+'" title="'+esc(c.name+(used?'（登録済み）':''))+'" onclick="selectGrowthCharacter('+i+')">'+arenaAvatar(c)+'<span><span class="arena-char-name">'+esc(c.rarity==='主人公'?'主人公':c.name)+'</span><span class="arena-char-meta">'+esc(used?'登録済み':c.weapon)+'</span></span></button>'}).join('')||'<div class="empty">該当するキャラがいません</div>'
+}
+function selectGrowthCharacter(i){
+ if(!growthEditor||growthSaving)return;const c=ARENA_CHARACTERS[i];if(!c)return;
+ if(growthEditor.rows.some((x,j)=>j!==growthEditor.index&&growthNorm(x.name)===growthNorm(c.name))&&growthEditor.name!==c.name)return;
+ growthEditor.name=c.name;$('growthPickerSummary').innerHTML=growthPickerSummary(c.name);$('growthPickerDetails').open=false;renderGrowthPicker($('growthPickerQuery').value);$('growthEditError').textContent='';
+}
+async function saveGrowthChanges(remove=false){
+ const e=growthEditor;if(!e||growthSaving||e.memberId!==user?.id||selectedGrowthMemberId!==user.id)return;
+ const err=$('growthEditError'),rows=e.rows.map(x=>({...x}));
+ if(remove){if(e.index<0||!confirm('このキャラの育成状況を削除しますか？'))return;rows.splice(e.index,1)}
+ else{if(!e.name.trim()){err.textContent='キャラクターを選んでください。';return}if(e.index<0&&rows.length>=20){err.textContent='20体まで登録できます。';return}
+ const c={...(rows[e.index]||{}),name:e.name,kokoro:$('growthKokoroEdit').value,meikoku:$('growthMeikokuEdit').value.trim(),esou:$('growthEsouEdit').value};
+ if(e.index<0)rows.push(c);else rows[e.index]=c}
+ growthSaving=true;const b=$('growthSave'),d=$('growthRemove');if(b)b.disabled=true;if(d)d.disabled=true;
+ try{
+  const values={characters:rows,updated_at:new Date().toISOString()};
+  let request=e.exists?supabase.from('member_growth').update(values).eq('user_id',user.id):supabase.from('member_growth').insert({user_id:user.id,...values});
+  if(e.exists)request=e.version?request.eq('updated_at',e.version):request.is('updated_at',null);
+  const {data,error}=await request.select('user_id').maybeSingle();if(error)throw error;if(!data)throw new Error('別の端末で更新されました。閉じてから再度編集してください。');
+  close();growthEditor=null;growthSearch='';await refreshAll();if(user&&selectedGrowthMemberId===user.id&&page==='growth')render();notify(remove?'育成状況を削除しました。':'育成状況を保存しました。');
+ }catch(ex){if(err?.isConnected)err.textContent='保存できませんでした：'+ex.message;else notify('保存結果を確認してください：'+ex.message)}finally{growthSaving=false;if(b)b.disabled=false;if(d)d.disabled=false}
+}
+function saveGrowth(){return saveGrowthChanges(false)}
+function removeGrowthCharacter(){return saveGrowthChanges(true)}
+Object.assign(window,{openGrowthEditor,filterGrowthCards,renderGrowthPicker,selectGrowthCharacter,removeGrowthCharacter});
 
 async function saveArenaMonsterDetails(){
  const rounds=Array.from({length:4},(_,i)=>({
