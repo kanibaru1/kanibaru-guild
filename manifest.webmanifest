@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "かにばる ギルド管理",
+  "short_name": "かにばる",
+  "description": "かにばる ギルド管理ポータル",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#170d13",
+  "theme_color": "#210f18",
+  "icons": [
+    {"src":"./image_7937c46c.jpg","sizes":"any","type":"image/jpeg","purpose":"any"}
+  ]
+}
