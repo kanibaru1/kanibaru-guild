@@ -21,3 +21,6 @@ service_role / secret key は含めていません。
 DB側ではRLSでアクセスを制限しています。
 
 公開URLを発行した後、Supabase Dashboard の Authentication → URL Configuration で Site URL と Redirect URLs に公開URLを追加してください。
+
+
+公開設定後のデプロイ確認用更新です。
