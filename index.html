@@ -59,8 +59,8 @@ const ARENA_CHARACTERS=[
  {name:'ロード',image:'https://game.takatumuri.com/wp-content/uploads/2025/11/IMG_4263.png',weapon:'ハンマー',type:'極撃',element:'氷',icon:'🔨',rarity:'SSR'},
  {name:'リュウノスケ',image:'https://game.takatumuri.com/wp-content/uploads/2025/11/IMG_4261.png',weapon:'太刀',type:'支援',element:'火',icon:'🗡️',rarity:'SR'},
  {name:'スティリア',image:'https://game.takatumuri.com/wp-content/uploads/2025/11/IMG_4714.png',weapon:'弓',type:'支援',element:'氷',icon:'🏹',rarity:'SSR'},
- {name:'ユーミア',weapon:'チャージアックス',type:'極撃',element:'龍',icon:'⚙️',rarity:'SSR'},
- {name:'ヴィトラーナ',weapon:'ランス',type:'極撃',element:'氷',icon:'🛡️',rarity:'SSR'},
+ {name:'ユーミア',image:'https://mhohub.com/assets/adventurer-appearance/s1-yumia-profile.webp',weapon:'チャージアックス',type:'極撃',element:'龍',icon:'⚙️',rarity:'SSR'},
+ {name:'ヴィトラーナ',image:'https://mhohub.com/assets/adventurer-appearance/s1-vitrana-profile.webp',weapon:'ランス',type:'極撃',element:'氷',icon:'🛡️',rarity:'SSR'},
  ...['大剣','太刀','双剣','ハンマー','ランス','チャージアックス','ヘビィボウガン','弓'].map((weapon)=>({name:'主人公（'+weapon+'）',weapon,type:'主人公',element:'無',icon:({大剣:'⚔️',太刀:'🗡️',双剣:'🗡️',ハンマー:'🔨',ランス:'🛡️',チャージアックス:'⚙️',ヘビィボウガン:'🎯',弓:'🏹'})[weapon],image:'https://game.takatumuri.com/wp-content/uploads/2025/11/IMG_4260.png',rarity:'主人公'}))
 ];
 const arenaCharacterInfo=name=>ARENA_CHARACTERS.find(c=>c.name===name)||{name,weapon:'登録済み',type:'',element:'',icon:'🎮',rarity:''};
