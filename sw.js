@@ -1,0 +1,4 @@
+self.addEventListener('push',event=>{let data={};try{data=event.data?event.data.json():{}}catch{};const title=data.title||'かにばるからのお知らせ';const options={body:data.body||'新しいお知らせがあります。',icon:'./image_7937c46c.jpg',badge:'./image_7937c46c.jpg',data:{url:data.url||'./'},tag:'kanibaru-notice'};event.waitUntil(self.registration.showNotification(title,options))});
+self.addEventListener('notificationclick',event=>{event.notification.close();const target=new URL(event.notification.data?.url||'./',self.location.origin).href;event.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const client of list){if(client.url.startsWith(self.location.origin)&&'focus'in client){client.navigate(target);return client.focus()}}return clients.openWindow(target)}))});
+self.addEventListener('install',event=>self.skipWaiting());
+self.addEventListener('activate',event=>event.waitUntil(clients.claim()));
