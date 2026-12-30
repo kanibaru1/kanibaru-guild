@@ -52,20 +52,24 @@ function setBusy(v){busy=v;document.querySelectorAll('button').forEach(b=>{if(b.
 function show(html){$('dialog').innerHTML=html;$('modal').classList.add('show')}
 function close(){ $('modal').classList.remove('show') }
 function openAuth(mode='login'){
- show(`<h3 id="authTitle">${mode==='signup'?'新規登録':'ログイン'}</h3><div class="field" id="nameWrap" style="display:${mode==='signup'?'grid':'none'}"><label>ゲーム内表示名</label><input id="authName" maxlength="40" placeholder="例：かにばる太郎"></div><div class="field"><label>メールアドレス</label><input id="authEmail" type="email" autocomplete="email" placeholder="メールアドレス"></div><div class="field"><label>パスワード（8文字以上）</label><input id="authPassword" type="password" autocomplete="${mode==='signup'?'new-password':'current-password'}" placeholder="パスワード"></div><p id="authError" class="error"></p><div class="dialog-foot"><button onclick="closeDialog()">閉じる</button><button class="primary" id="authSubmit" onclick="submitAuth('${mode}')">${mode==='signup'?'登録する':'ログイン'}</button></div><p class="hint">${mode==='signup'?'登録後、確認メールが届く場合があります。メール内のリンクを開いてからログインしてください。':'アカウントがない場合は新規登録してください。'}</p><button class="gold" style="width:100%" onclick="openAuth('${mode==='signup'?'login':'signup'}')">${mode==='signup'?'ログイン画面へ':'新規登録はこちら'}</button>`);
+ show(`<h3 id="authTitle">${mode==='signup'?'新規登録':'ログイン'}</h3><div class="field"><label>ユーザー名（2〜24文字）</label><input id="authUsername" maxlength="24" autocomplete="username" placeholder="ユーザー名"></div><div class="field"><label>パスワード（8文字以上）</label><input id="authPassword" type="password" minlength="8" maxlength="72" autocomplete="${mode==='signup'?'new-password':'current-password'}" placeholder="パスワード"></div><p id="authError" class="error"></p><div class="dialog-foot"><button onclick="closeDialog()">閉じる</button><button class="primary" id="authSubmit" onclick="submitAuth('${mode}')">${mode==='signup'?'登録する':'ログイン'}</button></div><p class="hint">${mode==='signup'?'ユーザー名とパスワードだけで登録できます。ユーザー名は後から変更できません。':'登録済みのユーザー名とパスワードを入力してください。'}</p><button class="gold" style="width:100%" onclick="openAuth('${mode==='signup'?'login':'signup'}')">${mode==='signup'?'ログイン画面へ':'新規登録はこちら'}</button>`);
 }
 async function submitAuth(mode){
- const email=$('authEmail').value.trim(),password=$('authPassword').value,name=$('authName')?.value.trim()||'';
- if(!email||!password){$('authError').textContent='メールアドレスとパスワードを入力してください。';return}
- if(mode==='signup'&&(password.length<8||!name)){$('authError').textContent='表示名を入力し、パスワードは8文字以上にしてください。';return}
+ const username=$('authUsername').value.trim(),password=$('authPassword').value;
+ if(!username||!password){$('authError').textContent='ユーザー名とパスワードを入力してください。';return}
+ if(mode==='signup'&&(password.length<8)){$('authError').textContent='パスワードは8文字以上にしてください。';return}
  setBusy(true);$('authError').textContent='';
  try{
-  let result;
-  if(mode==='signup') result=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:location.origin}});
-  else result=await supabase.auth.signInWithPassword({email,password});
-  if(result.error) throw result.error;
-  if(mode==='signup'&&!result.data.session){close();notify('登録を受け付けました。確認メールが届いた場合は、メール内のリンクを開いてからログインしてください。');}
-  else {close();await refreshAll();}
+  const {data,error}=await supabase.functions.invoke('username-auth',{body:{action:mode==='signup'?'signup':'login',username,password}});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  if(data?.session?.access_token&&data?.session?.refresh_token){
+   const {error:sessionError}=await supabase.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+   if(sessionError)throw sessionError;
+   close();await refreshAll();
+  }else{
+   close();notify(data?.created?'登録しました。ログインできない場合は、登録したユーザー名とパスワードでもう一度お試しください。':'処理が完了しました。ログイン画面からお試しください。');
+  }
  }catch(e){$('authError').textContent=e.message||'認証に失敗しました。'}finally{setBusy(false)}
 }
 async function logout(){await supabase.auth.signOut();user=null;profile=null;members=[];activities=[];attendance=[];notices=[];parties=[];arenaRosters=[];growthRecords=[];selectedGrowthMemberId=null;if(channel){await supabase.removeChannel(channel);channel=null}render()}
