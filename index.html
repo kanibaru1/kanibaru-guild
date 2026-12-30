@@ -296,7 +296,7 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 .edit-history-page-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
 @media(max-width:360px){.edit-history-filters{grid-template-columns:1fr}.edit-history-values{grid-template-columns:1fr}}
 
-.public-intro{border:1px solid var(--line);background:#241722;border-radius:12px;padding:12px;margin:14px 0;color:var(--text);font-size:14px;line-height:1.75}.public-intro>b{color:var(--gold)}.public-intro p{margin:5px 0}.public-intro .hint{font-size:11px}
+.public-intro{border:1px solid var(--line);background:#241722;border-radius:12px;padding:12px;margin:14px 0;color:var(--text);font-size:14px;line-height:1.75}.public-intro>b,.public-intro h2,.public-intro h3{color:var(--gold)}.public-intro h2{font-size:16px;margin:0 0 7px}.public-intro h3{font-size:14px;margin:12px 0 4px}.public-intro p{margin:5px 0}.public-intro .hint{font-size:11px}
 </style>
 </head>
 <body>
@@ -305,7 +305,7 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 <nav class="nav" id="nav">
 <button class="active" data-page="home">ホーム</button><button data-page="members">メンバー</button><button data-page="attendance">出欠表・予定</button><button data-page="party">PT編成</button><button data-page="arena">使用キャラ</button><button data-page="ownership">キャラ所持率</button><button data-page="theory">絵装理論値</button><button data-page="arenaDetails">今週の対戦情報</button><button data-page="ranking">戦力ランキング</button><button data-page="notices">お知らせ</button><button data-page="profile">プロフィール</button><button data-page="settings">管理設定</button><button data-page="guide">利用ガイド</button>
 </nav>
-<section id="app"><section class="auth-card"><h1>かにばる｜ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><b>ギルドの活動を一つのサイトで</b><p>出欠・活動予定、闘技場PT編成、使用キャラ・育成状況、対戦モンスター情報、絵装理論値を確認できます。</p><p class="hint">ギルドメンバー向けの非公式ファンサイトです。メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><p class="hint" role="status">読み込み中…</p><noscript><p>ログイン・ギルド管理機能にはJavaScriptが必要です。</p></noscript></section></section>
+<section id="app"><section class="auth-card"><h1>かにばる｜ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><h2>かにばるのギルドポータルについて</h2><p>モンハンアウトランダーズで仲間と活動するための非公式ギルド管理サイトです。活動予定から闘技大会の準備まで、メンバー同士で情報を共有できます。</p><h3>出欠管理・闘技場PT編成</h3><p>活動日の出欠を登録し、参加メンバーで4人のパーティを編成できます。闘技大会の第1〜4戦の使用予定キャラや、モンスターの弱点・武器ボーナスを確認できます。</p><h3>キャラ育成・絵装理論値</h3><p>心得の凸状況、銘刻、絵装の評価を登録し、キャラの所持状況や育成状況を共有できます。絵装理論値ではLv.1とLv.10の能力値を比較できます。</p><p class="hint">メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><p class="hint">登録済みのメンバーはログインボタンから利用できます。</p><noscript><p>ログイン・ギルド管理機能にはJavaScriptが必要です。</p></noscript></section></section>
 <footer>© かにばる Guild Portal · Supabase共有版 · スマートフォン対応</footer>
 </main>
 <div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
@@ -373,7 +373,11 @@ async function submitAuth(mode){
 }
 async function logout(){arenaDraft=null;attQuery='';rosterQuery='';partyActivityId='';await supabase.auth.signOut();user=null;profile=null;members=[];activities=[];attendance=[];notices=[];parties=[];arenaRosters=[];growthRecords=[];selectedGrowthMemberId=null;if(channel){await supabase.removeChannel(channel);channel=null}render()}
 async function refreshAll(){
- const {data:{user:u},error:authErr}=await supabase.auth.getUser();if(authErr)throw authErr;user=u;
+ // A signed-out visitor is not an auth failure. Do not request a user without a session.
+ const {data:{session},error:sessionErr}=await supabase.auth.getSession();if(sessionErr)throw sessionErr;
+ let u=null;
+ if(session){const {data,error:authErr}=await supabase.auth.getUser();if(authErr&&authErr.name!=='AuthSessionMissingError')throw authErr;u=data?.user||null}
+ user=u;
  if(!user){profile=null;members=[];guestMembers=[];guestAttendance=[];activities=[];attendance=[];notices=[];parties=[];arenaMonsterDetails=null;render();return}
  const [p,a,at,n,pa,ar,gr,amd,gm,ga]=await Promise.all([
   supabase.from('profiles').select('id,display_name,role,weapon,power,is_admin,created_at').order('created_at'),
@@ -396,7 +400,7 @@ async function refreshAll(){
 }
 function go(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
-function authGate(){return `<section class="auth-card"><div class="eyebrow">GUILD COMMUNITY PORTAL</div><h1><span style="color:var(--pink)">かにばる</span> ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><b>ギルドの活動を一つのサイトで</b><p>出欠・活動予定、闘技場PT編成、使用キャラ・育成状況、対戦モンスター情報、絵装理論値を確認できます。</p><p class="hint">ギルドメンバー向けの非公式ファンサイトです。メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><button class="primary" style="width:100%;margin:8px 0" onclick="openAuth('login')">ログイン</button><button style="width:100%" onclick="openAuth('signup')">新規メンバー登録</button><button style="width:100%;margin-top:8px" onclick="go('guide')">利用ガイド</button><p class="hint">初回は新規登録後、ギルド管理者の承認をお待ちください。</p></section>`}
+function authGate(){return `<section class="auth-card"><div class="eyebrow">GUILD COMMUNITY PORTAL</div><h1><span style="color:var(--pink)">かにばる</span> ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><h2>かにばるのギルドポータルについて</h2><p>モンハンアウトランダーズで仲間と活動するための非公式ギルド管理サイトです。活動予定から闘技大会の準備まで、メンバー同士で情報を共有できます。</p><h3>出欠管理・闘技場PT編成</h3><p>活動日の出欠を登録し、参加メンバーで4人のパーティを編成できます。闘技大会の第1〜4戦の使用予定キャラや、モンスターの弱点・武器ボーナスを確認できます。</p><h3>キャラ育成・絵装理論値</h3><p>心得の凸状況、銘刻、絵装の評価を登録し、キャラの所持状況や育成状況を共有できます。絵装理論値ではLv.1とLv.10の能力値を比較できます。</p><p class="hint">メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><button class="primary" style="width:100%;margin:8px 0" onclick="openAuth('login')">ログイン</button><button style="width:100%" onclick="openAuth('signup')">新規メンバー登録</button><button style="width:100%;margin-top:8px" onclick="go('guide')">利用ガイド</button><p class="hint">初回は新規登録後、ギルド管理者の承認をお待ちください。</p></section>`}
 
 function guideMarkup(){
 const items=[
@@ -805,7 +809,12 @@ Object.assign(window,{setAttendanceMode,filterAttendance,rememberAttendanceScrol
 
 window.addGuestForm=addGuestForm;window.saveGuestMember=saveGuestMember;window.editGuestForm=editGuestForm;window.saveGuestEdit=saveGuestEdit;window.deleteGuestMember=deleteGuestMember;window.linkGuestForm=linkGuestForm;window.linkGuestMember=linkGuestMember;window.saveGuestAttendance=saveGuestAttendance;window.setTheoryLevel=setTheoryLevel;window.saveArenaMonsterDetails=saveArenaMonsterDetails;window.openGrowthPage=openGrowthPage;window.saveGrowth=saveGrowth;window.openAuth=openAuth;window.submitAuth=submitAuth;window.closeDialog=close;window.logout=logout;window.go=go;window.eventForm=eventForm;window.createActivity=createActivity;window.saveAttendance=saveAttendance;window.noticeForm=noticeForm;window.createNotice=createNotice;window.deleteRow=deleteRow;window.saveProfile=saveProfile;window.editMember=editMember;window.saveMemberEdit=saveMemberEdit;window.toggleAdmin=toggleAdmin;window.removeMember=removeMember;window.resetMemberPassword=resetMemberPassword;window.saveMemberPassword=saveMemberPassword;window.enablePush=enablePush;window.disablePush=disablePush;window.makeParty=makeParty;window.filterMembers=filterMembers;window.saveArenaRoster=saveArenaRoster;window.clearArenaRoster=clearArenaRoster;window.openArenaCharacterPicker=openArenaCharacterPicker;window.renderArenaCharacterOptions=renderArenaCharacterOptions;window.selectArenaCharacter=selectArenaCharacter;window.clearArenaCharacter=clearArenaCharacter;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.error);
-supabase.auth.onAuthStateChange((_event,_session)=>{setTimeout(()=>refreshAll().catch(e=>{console.error(e);$('app').innerHTML=`<div class="panel"><p class="error">データの読み込みに失敗しました：${esc(e.message)}</p><button onclick="location.reload()">再読み込み</button></div>`}),0)});
-refreshAll().catch(e=>{$('app').innerHTML=`<div class="panel"><h2>読み込みエラー</h2><p class="error">${esc(e.message)}</p><p class="hint">通信状態を確認して、ページを再読み込みしてください。</p></div>`});
+function showRefreshError(e){
+ console.error(e);
+ if(!user){$('app').innerHTML=authGate()+'<p class="hint" role="status" style="text-align:center">通信状態をご確認ください。<button onclick="location.reload()">再読み込み</button></p>';return}
+ $('app').innerHTML=`<div class="panel"><h2>読み込みエラー</h2><p class="error">${esc(e.message)}</p><button onclick="location.reload()">再読み込み</button></div>`;
+}
+supabase.auth.onAuthStateChange((_event,_session)=>{setTimeout(()=>refreshAll().catch(showRefreshError),0)});
+refreshAll().catch(showRefreshError);
 </script>
 </body></html>
