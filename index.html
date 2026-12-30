@@ -267,6 +267,30 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 .ownership-person-stats dd{margin:0;color:var(--text);font-size:12px;font-weight:700;overflow-wrap:anywhere}
 .ownership-person-update{font-size:10px;color:var(--muted);margin:7px 0 0}
 
+
+.edit-history-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.edit-history-filters .wide{grid-column:1/-1}
+.edit-history-filters label{display:block;color:var(--muted);font-size:12px;margin:0}
+.edit-history-filters input,.edit-history-filters select{width:100%;min-height:40px;margin-top:4px}
+.edit-history-list{display:grid;gap:9px;margin:12px 0}
+.edit-history-row{border:1px solid #65404f;border-radius:11px;background:#20151e;padding:10px;min-width:0}
+.edit-history-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.edit-history-head .tag{font-size:11px;background:#452d3c;color:#f4ccd8}
+.edit-history-target{font-size:14px;font-weight:750;color:#ffe1a6;overflow-wrap:anywhere;margin:7px 0}
+.edit-history-meta{font-size:11px;color:var(--muted);margin:4px 0;overflow-wrap:anywhere}
+.edit-history-row details{margin-top:7px;padding-top:6px;border-top:1px solid #503545}
+.edit-history-row summary{cursor:pointer;color:var(--gold);font-size:12px;font-weight:700}
+.edit-history-diff{display:grid;gap:7px;margin-top:8px}
+.edit-history-field{border:1px solid #553746;border-radius:8px;padding:7px;background:#2b1b27}
+.edit-history-field>b{font-size:12px}
+.edit-history-values{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.edit-history-values>div{background:#251722;padding:6px;border-radius:6px;min-width:0}
+.edit-history-values>div:last-child{background:#293527}
+.edit-history-values small{color:var(--muted);font-size:10px;display:block}
+.edit-history-values p{font-size:11px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0 0}
+.edit-history-page-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+@media(max-width:360px){.edit-history-filters{grid-template-columns:1fr}.edit-history-values{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -378,7 +402,7 @@ const items=[
 ['お知らせ・プッシュ通知','管理設定から通知を受け取るを選び、ブラウザの通知を許可してください。AndroidではChromeでの通知許可も確認してください。'],
 ['困ったとき','パスワードを忘れた場合は、ギルド管理者に再設定を依頼してください。表示が更新されない場合は画面を再読み込みしてください。']
 ];
-return '<section class="panel guide-page"><div class="workspace-head"><h2>利用ガイド</h2><button onclick="go(\'home\')">ホームへ</button></div><p class="hint">かにばるのサイトを使う手順</p>'+items.map((it,i)=>'<details class="workspace-fold" '+(i===0?'open':'')+'><summary>'+esc(it[0])+'</summary><div class="workspace-fold-body"><p>'+esc(it[1])+'</p></div></details>').join('')+(isAdmin()?'<details class="workspace-fold"><summary>管理者向け：承認・バックアップ</summary><div class="workspace-fold-body"><p>管理設定の「登録申請」でギルドメンバー本人か確認して承認します。「バックアップ」で運用データの保存とJSONダウンロードができます。バックアップは外部に公開しないでください。</p></div></details>':'')+'</section>'}
+return '<section class="panel guide-page"><div class="workspace-head"><h2>利用ガイド</h2><button onclick="go(\'home\')">ホームへ</button></div><p class="hint">かにばるのサイトを使う手順</p>'+items.map((it,i)=>'<details class="workspace-fold" '+(i===0?'open':'')+'><summary>'+esc(it[0])+'</summary><div class="workspace-fold-body"><p>'+esc(it[1])+'</p></div></details>').join('')+(isAdmin()?'<details class="workspace-fold"><summary>管理者向け：承認・バックアップ</summary><div class="workspace-fold-body"><p>管理設定の「登録申請」でギルドメンバー本人か確認して承認します。「バックアップ」で運用データの保存とJSONダウンロードができます。バックアップは外部に公開しないでください。「編集履歴」では操作したメンバー・日時・変更前後の情報を確認できます。</p></div></details>':'')+'</section>'}
 let adminToolBusy=false;
 let adminToolView='';
 const adminDate=v=>v?new Date(v).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}):'不明';
@@ -388,6 +412,55 @@ async function openBackups(){if(!isAdmin())return;adminToolView='backups';show('
 async function createBackupNow(){if(!isAdmin()||adminToolBusy)return;adminToolBusy=true;const b=$('backupCreateButton');if(b){b.disabled=true;b.textContent='保存中…'}try{await adminRequest({action:'create_backup'});await openBackups();notify('バックアップを保存しました。')}catch(e){notify(e.message);if(b&&b.isConnected){b.disabled=false;b.textContent='今すぐバックアップを作成'}}finally{adminToolBusy=false}}
 async function downloadGuildBackup(id){if(!isAdmin()||adminToolBusy)return;adminToolBusy=true;try{const d=await adminRequest({action:'download_backup',backupId:id});if(!d.backup?.tables)throw new Error('バックアップ形式を確認できませんでした。');const blob=new Blob([JSON.stringify(d.backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kanibaru_backup_'+String(d.created_at||new Date().toISOString()).replace(/[:.]/g,'-')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}catch(e){notify(e.message)}finally{adminToolBusy=false}}
 Object.assign(window,{openRegistrationRequests,decideRegistration,openBackups,createBackupNow,downloadGuildBackup});
+
+
+const HISTORY_AREAS={guild_parties:'PT編成・メモ',arena_rosters:'使用予定キャラ',member_growth:'育成状況',arena_monster_details:'闘技場対戦情報',attendance:'出欠',guest_attendance:'仮メンバー出欠',activities:'活動予定',notices:'お知らせ',profiles:'メンバー情報・管理',guest_members:'仮メンバー'};
+const HISTORY_ACTIONS={insert:'追加',update:'編集',delete:'削除',approve_registration:'登録承認',reject_registration:'登録却下',set_admin:'管理者権限変更',update_member:'メンバー情報編集',delete_member:'メンバー削除',reset_password:'パスワード再設定'};
+const HISTORY_FIELDS={name:'PT名',member_names:'PTメンバー',member_ids:'PTメンバーID',memo:'PTメモ',characters:'キャラクター',note:'メモ',rounds:'4戦の対戦情報',status:'出欠状況',event_date:'開催日',title:'タイトル',details:'詳細',category:'カテゴリ',body:'本文',display_name:'表示名',weapon:'武器',power:'戦力',is_admin:'管理者権限',approval_status:'登録承認状況',role:'役割',linked_user_id:'紐付け先'};
+let editHistoryOffset=0,editHistoryBusy=false,editHistoryVersion=0;
+function editHistoryValue(value,key,area){
+ if(value==null||value==='')return '—';
+ if(key==='is_admin')return value?'管理者':'一般メンバー';
+ if(key==='approval_status')return ({pending:'承認待ち',approved:'承認済み',rejected:'却下'})[value]||String(value);
+ if(key==='linked_user_id')return members.find(m=>m.id===value)?.display_name||String(value);
+ if(Array.isArray(value)){
+  if(!value.length)return 'なし';
+  if(key==='rounds')return value.map((r,i)=>'第'+(i+1)+'戦：'+[r?.monster,r?.weakness,r?.ecology,r?.weaponBonus].filter(Boolean).join(' / ')).join('\n');
+  if(key==='characters'&&area==='member_growth')return value.map(c=>typeof c==='object'&&c?[c.name||'キャラ未設定',c.kokoro&&'心得 '+c.kokoro,c.meikoku&&'銘刻 '+c.meikoku,c.esou&&'絵装 '+c.esou].filter(Boolean).join(' / '):String(c||'未設定')).join('\n');
+  if(key==='characters'&&area==='arena_rosters')return value.map((c,i)=>(i+1)+'戦：'+(c||'未設定')).join('\n');
+  if(key==='member_ids')return value.map(id=>members.find(m=>m.id===id)?.display_name||id).join('、');
+  return value.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join('、')
+ }
+ if(typeof value==='object')return JSON.stringify(value,null,2);
+ return String(value)
+}
+function editHistoryCard(r){
+ const b=r.before_data||{},a=r.after_data||{},keys=[...new Set([...Object.keys(b),...Object.keys(a)])].filter(k=>!(k==='member_ids'&&('member_names' in b||'member_names' in a)));
+ const diff=keys.length?'<details><summary>変更内容を見る</summary><div class="edit-history-diff">'+keys.map(k=>'<div class="edit-history-field"><b>'+esc(HISTORY_FIELDS[k]||k)+'</b><div class="edit-history-values"><div><small>変更前</small><p>'+esc(editHistoryValue(b[k],k,r.area))+'</p></div><div><small>変更後</small><p>'+esc(editHistoryValue(a[k],k,r.area))+'</p></div></div></div>').join('')+'</div></details>':'';
+ return '<article class="edit-history-row"><div class="edit-history-head"><span class="tag">'+esc(HISTORY_AREAS[r.area]||r.area)+'</span><span class="tag">'+esc(HISTORY_ACTIONS[r.action]||r.action)+'</span></div><div class="edit-history-target">'+esc(r.target_label||'対象不明')+'</div><p class="edit-history-meta">操作：<b>'+esc(r.actor_name||'システム')+'</b>　'+esc(adminDate(r.occurred_at))+'</p>'+diff+'</article>'
+}
+function openEditHistory(){
+ if(!isAdmin())return;
+ editHistoryVersion++;editHistoryBusy=false;editHistoryOffset=0;adminToolView='history';
+ show('<h3>編集履歴</h3><p class="hint">管理者専用。登録・編集・削除の日時と操作した人を確認できます。機能追加以降の変更が記録されます。</p><div class="edit-history-filters"><label>分類<select id="historyArea"><option value="">すべて</option>'+Object.entries(HISTORY_AREAS).map(([key,label])=>'<option value="'+esc(key)+'">'+esc(label)+'</option>').join('')+'</select></label><label>操作<select id="historyAction"><option value="">すべて</option>'+Object.entries(HISTORY_ACTIONS).map(([key,label])=>'<option value="'+esc(key)+'">'+esc(label)+'</option>').join('')+'</select></label><label class="wide">操作した人<input id="historyActor" placeholder="メンバー名で検索" maxlength="40"></label></div><div class="edit-history-page-actions"><button id="historySearch" class="gold" onclick="loadEditHistory(true)">検索・更新</button><button onclick="closeDialog()">閉じる</button></div><div id="historyList" class="edit-history-list"></div><p id="historyStatus" class="hint" role="status"></p><button id="historyMore" style="width:100%" onclick="loadEditHistory(false)" hidden>さらに表示</button>');
+ loadEditHistory(true)
+}
+async function loadEditHistory(reset=true){
+ if(!isAdmin()||adminToolView!=='history'||editHistoryBusy)return;const list=$('historyList'),status=$('historyStatus'),more=$('historyMore'),search=$('historySearch');if(!list||!status)return;
+ if(reset){editHistoryOffset=0;list.innerHTML='';more.hidden=true}
+ const version=editHistoryVersion,batch=30;editHistoryBusy=true;search.disabled=true;more.disabled=true;status.textContent='読み込み中…';
+ try{
+  let q=supabase.from('guild_edit_history').select('id,occurred_at,actor_name,area,action,target_label,before_data,after_data').order('occurred_at',{ascending:false}).order('id',{ascending:false}).range(editHistoryOffset,editHistoryOffset+batch);
+  const area=$('historyArea').value,action=$('historyAction').value,actor=$('historyActor').value.trim();
+  if(area)q=q.eq('area',area);if(action)q=q.eq('action',action);if(actor)q=q.ilike('actor_name','%'+actor+'%');
+  const {data,error}=await q;if(error)throw error;
+  if(version!==editHistoryVersion||adminToolView!=='history'||!$('modal').classList.contains('show')||!isAdmin()||!list.isConnected)return;
+  const rows=(data||[]).slice(0,batch);list.insertAdjacentHTML('beforeend',rows.map(editHistoryCard).join(''));editHistoryOffset+=rows.length;
+  status.textContent=editHistoryOffset?editHistoryOffset+'件を表示中':'該当する編集履歴はまだありません。';more.hidden=(data||[]).length<=batch;
+ }catch(e){if(version===editHistoryVersion&&status.isConnected)status.textContent='履歴を読み込めませんでした：'+(e.message||String(e))}
+ finally{if(version===editHistoryVersion){editHistoryBusy=false;if(search.isConnected)search.disabled=false;if(more.isConnected)more.disabled=false}}
+}
+Object.assign(window,{openEditHistory,loadEditHistory});
 
 function render(){
  if(!user){$('userLabel').textContent='';$('loginBtn').textContent='ログイン';$('loginBtn').onclick=()=>openAuth('login');$('app').innerHTML=page==='guide'?guideMarkup():authGate();return}
@@ -432,7 +505,7 @@ function render(){
  if(page==='profile')$('app').innerHTML=`<section class="panel"><h2>✍ プロフィール</h2><p class="muted">ゲーム内の表示名・使用武器・戦力を登録してください。</p><div class="field"><label>表示名</label><input id="pName" maxlength="40" value="${esc(profile.display_name)}"></div><div class="field"><label>使用武器</label><input id="pWeapon" maxlength="60" value="${esc(profile.weapon)}"></div><div class="field"><label>戦力</label><input id="pPower" type="number" min="0" value="${Number(profile.power||0)}"></div><button class="primary" onclick="saveProfile()">プロフィールを保存</button></section>`;
 
  if(page==='arena')renderArenaPage();
- if(page==='settings')$('app').innerHTML=`<section class="panel"><h2>⚙ 管理設定</h2><p>ログイン中：<b>${esc(profile.display_name)}</b></p><p>権限：<b>${isAdmin()?'管理者':'メンバー'}</b></p><div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">管理者がお知らせを投稿したとき、スマホに通知を届けます。</p><div class="actions"><button class="primary" onclick="enablePush()">通知を受け取る</button><button onclick="disablePush()">通知を停止</button></div><p class="hint">通知の許可を求められたら「許可」を選んでね。</p></div>${isAdmin()?'<h3>公開・運用管理</h3><div class="admin-tools-buttons"><button class="gold" onclick="openRegistrationRequests()">登録申請・承認</button><button class="primary" onclick="openBackups()">データのバックアップ</button></div><h3>👥 メンバー管理</h3><p class="hint">登録済みアカウントの管理者権限やプロフィールを管理できます。</p><div style="display:grid;gap:10px">'+members.filter(m=>!m.is_guest).map(m=>`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':'メンバー'}</span></div><p>武器：${esc(m.weapon||'未登録')} / 戦力：${Number(m.power||0).toLocaleString()}</p>${m.id===user.id?'<span class="pill">自分のアカウント</span>':`<div class="actions"><button onclick="editMember('${m.id}')">情報を編集</button><button onclick="toggleAdmin('${m.id}',${!m.is_admin})">${m.is_admin?'管理者を解除':'管理者に追加'}</button><button class="danger" onclick="removeMember('${m.id}','${esc(m.display_name)}')">メンバー削除</button></div>`}<div class="actions"><button onclick="resetMemberPassword('${m.id}')">🔑 パスワード再設定</button></div></div>`).join('')+'</div><h3 style="margin-top:24px">👤 仮メンバー</h3><p class="hint">名前だけで追加したメンバーです。本人がアカウント登録したら「アカウントと紐付け」から統合できます。</p><button class="primary" onclick="addGuestForm()">＋ 仮メンバーを追加</button><div style="display:grid;gap:10px;margin-top:10px">'+guestMembers.filter(g=>!g.linked_user_id).map(g=>`<div class="member"><div class="member-top"><b>${esc(g.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><div class="actions"><button onclick="editGuestForm('${g.id}')">名前を編集</button><button onclick="linkGuestForm('${g.id}')">アカウントと紐付け</button><button class="danger" onclick="deleteGuestMember('${g.id}')">削除</button></div></div>`).join('')+'</div>':'<p class="hint">管理者専用の設定です。管理者に問い合わせてください。</p>'}<div class="actions"><button onclick="logout()">ログアウト</button></div></section>`;
+ if(page==='settings')$('app').innerHTML=`<section class="panel"><h2>⚙ 管理設定</h2><p>ログイン中：<b>${esc(profile.display_name)}</b></p><p>権限：<b>${isAdmin()?'管理者':'メンバー'}</b></p><div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">管理者がお知らせを投稿したとき、スマホに通知を届けます。</p><div class="actions"><button class="primary" onclick="enablePush()">通知を受け取る</button><button onclick="disablePush()">通知を停止</button></div><p class="hint">通知の許可を求められたら「許可」を選んでね。</p></div>${isAdmin()?'<h3>公開・運用管理</h3><div class="admin-tools-buttons"><button class="gold" onclick="openRegistrationRequests()">登録申請・承認</button><button class="primary" onclick="openBackups()">データのバックアップ</button><button class="gold" onclick="openEditHistory()">編集履歴</button></div><h3>👥 メンバー管理</h3><p class="hint">登録済みアカウントの管理者権限やプロフィールを管理できます。</p><div style="display:grid;gap:10px">'+members.filter(m=>!m.is_guest).map(m=>`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':'メンバー'}</span></div><p>武器：${esc(m.weapon||'未登録')} / 戦力：${Number(m.power||0).toLocaleString()}</p>${m.id===user.id?'<span class="pill">自分のアカウント</span>':`<div class="actions"><button onclick="editMember('${m.id}')">情報を編集</button><button onclick="toggleAdmin('${m.id}',${!m.is_admin})">${m.is_admin?'管理者を解除':'管理者に追加'}</button><button class="danger" onclick="removeMember('${m.id}','${esc(m.display_name)}')">メンバー削除</button></div>`}<div class="actions"><button onclick="resetMemberPassword('${m.id}')">🔑 パスワード再設定</button></div></div>`).join('')+'</div><h3 style="margin-top:24px">👤 仮メンバー</h3><p class="hint">名前だけで追加したメンバーです。本人がアカウント登録したら「アカウントと紐付け」から統合できます。</p><button class="primary" onclick="addGuestForm()">＋ 仮メンバーを追加</button><div style="display:grid;gap:10px;margin-top:10px">'+guestMembers.filter(g=>!g.linked_user_id).map(g=>`<div class="member"><div class="member-top"><b>${esc(g.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><div class="actions"><button onclick="editGuestForm('${g.id}')">名前を編集</button><button onclick="linkGuestForm('${g.id}')">アカウントと紐付け</button><button class="danger" onclick="deleteGuestMember('${g.id}')">削除</button></div></div>`).join('')+'</div>':'<p class="hint">管理者専用の設定です。管理者に問い合わせてください。</p>'}<div class="actions"><button onclick="logout()">ログアウト</button></div></section>`;
 }
 function memberCards(ms){return ms.map(m=>m.is_guest?`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><p class="growth-status">サイト未登録・名前のみ</p>${isAdmin()?`<div class="actions"><button onclick="editGuestForm('${m.id}')">名前を編集</button><button class="danger" onclick="deleteGuestMember('${m.id}')">削除</button></div>`:''}</div>`:`<div class="member growth-click" role="button" tabindex="0" onclick="openGrowthPage('${m.id}')"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':esc(m.role||'メンバー')}</span></div><p>使用武器：${esc(m.weapon||'未登録')}　/　戦力：${Number(m.power||0).toLocaleString()}</p><p class="growth-status">タップして育成状況を確認 →</p>${isAdmin()&&m.id!==user.id?`<div class="actions"><button onclick="event.stopPropagation();editMember('${m.id}')">武器・戦力を編集</button></div>`:''}</div>`).join('')||'<div class="empty">メンバーがいません</div>'}
 function filterMembers(){const q=$('memberSearch').value.toLowerCase();$('memberGrid').innerHTML=memberCards(members.filter(m=>(m.display_name+m.weapon).toLowerCase().includes(q)))}
@@ -444,7 +517,7 @@ async function createNotice(){const title=$('nTitle').value.trim(),body=$('nBody
 async function deleteRow(table,id){if(!confirm('削除してよろしいですか？'))return;const {error}=await supabase.from(table).delete().eq('id',id);if(error)return notify(error.message);await refreshAll()}
 async function saveProfile(){const display_name=$('pName').value.trim(),weapon=$('pWeapon').value.trim(),power=Number($('pPower').value);if(!display_name||display_name.length>40||!Number.isInteger(power)||power<0)return notify('表示名と0以上の戦力を正しく入力してください。');const {error}=await supabase.from('profiles').update({display_name,weapon,power}).eq('id',user.id);if(error)return notify(error.message);await refreshAll();notify('プロフィールを保存しました。')}
 function editMember(id){const m=members.find(x=>x.id===id);if(!m)return;show(`<h3>メンバー情報を編集</h3><div class="field"><label>表示名</label><input id="mName" maxlength="40" value="${esc(m.display_name)}"></div><div class="field"><label>使用武器</label><input id="mWeapon" maxlength="60" value="${esc(m.weapon)}"></div><div class="field"><label>戦力</label><input id="mPower" type="number" min="0" value="${Number(m.power||0)}"></div><p id="memberEditError" class="error"></p><div class="dialog-foot"><button onclick="closeDialog()">キャンセル</button><button class="primary" onclick="saveMemberEdit('${id}')">保存</button></div>`)}
-async function adminRequest(payload){const {data:{session}}=await supabase.auth.getSession();if(!session?.access_token)throw new Error('ログインし直してください。');const res=await fetch(SUPABASE_URL+'/functions/v1/guild-admin',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify(payload)});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'管理操作に失敗しました。');return data}
+async function adminRequest(payload){const {data:{session}}=await supabase.auth.getSession();if(!session?.access_token)throw new Error('ログインし直してください。');const res=await fetch(SUPABASE_URL+'/functions/v1/guild-admin',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify(payload)});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'管理操作に失敗しました。');if(data.audit_warning)notify(data.audit_warning);return data}
 async function saveMemberEdit(id){const displayName=$('mName').value.trim(),weapon=$('mWeapon').value.trim(),power=Number($('mPower').value);if(!displayName||displayName.length>40||weapon.length>60||!Number.isInteger(power)||power<0)return notify('表示名・武器・戦力を正しく入力してください。');try{await adminRequest({action:'update_member',memberId:id,displayName,weapon,power});close();await refreshAll();notify('メンバー情報を更新しました。')}catch(e){$('memberEditError').textContent=e.message}}
 function resetMemberPassword(id){
  const m=members.find(x=>x.id===id);if(!m||!isAdmin())return notify('管理者のみ操作できます。');
