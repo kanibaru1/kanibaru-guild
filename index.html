@@ -28,7 +28,7 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 <header><div class="brand"><div class="crest"><img src="./image_7937c46c.jpg" alt="かにばる ギルドロゴ"></div><div><small>HUNTING GUILD</small><b>かにばる</b></div></div><div style="display:flex;align-items:center;gap:10px"><span id="userLabel" class="statusline"></span><button id="loginBtn" onclick="openAuth()">ログイン</button></div></header>
 <main class="wrap">
 <nav class="nav" id="nav">
-<button class="active" data-page="home">ホーム</button><button data-page="members">メンバー</button><button data-page="attendance">出欠・活動予定</button><button data-page="party">パーティ編成</button><button data-page="arena">闘技場予定キャラ</button><button data-page="theory">絵装理論値</button><button data-page="ranking">戦力ランキング</button><button data-page="notices">お知らせ</button><button data-page="profile">プロフィール</button><button data-page="settings">管理設定</button>
+<button class="active" data-page="home">ホーム</button><button data-page="members">メンバー</button><button data-page="attendance">出欠・活動予定</button><button data-page="party">パーティ編成</button><button data-page="arena">闘技場予定キャラ</button><button data-page="theory">絵装理論値</button><button data-page="arenaDetails">⚠今週闘技場モンスター詳細⚠</button><button data-page="ranking">戦力ランキング</button><button data-page="notices">お知らせ</button><button data-page="profile">プロフィール</button><button data-page="settings">管理設定</button>
 </nav>
 <section id="app"><div class="panel">読み込み中…</div></section>
 <footer>© かにばる Guild Portal · Supabase共有版 · スマートフォン対応</footer>
@@ -40,6 +40,7 @@ const SUPABASE_URL='https://mjztimavjgaswmnbilmr.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_kxss0zTeKA0D5ULZXJW4FA_1qx1kzcu';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let theoryLevel='lv10';
+let arenaMonsterDetails=null;
 let user=null, profile=null, members=[], activities=[], attendance=[], notices=[], parties=[], arenaRosters=[], growthRecords=[], selectedGrowthMemberId=null, page='home', channel=null, busy=false;
 const $=id=>document.getElementById(id);
 const esc=(v='')=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -70,18 +71,19 @@ async function submitAuth(mode){
 async function logout(){await supabase.auth.signOut();user=null;profile=null;members=[];activities=[];attendance=[];notices=[];parties=[];arenaRosters=[];growthRecords=[];selectedGrowthMemberId=null;if(channel){await supabase.removeChannel(channel);channel=null}render()}
 async function refreshAll(){
  const {data:{user:u},error:authErr}=await supabase.auth.getUser();if(authErr)throw authErr;user=u;
- if(!user){profile=null;members=[];activities=[];attendance=[];notices=[];parties=[];render();return}
- const [p,a,at,n,pa,ar,gr]=await Promise.all([
+ if(!user){profile=null;members=[];activities=[];attendance=[];notices=[];parties=[];arenaMonsterDetails=null;render();return}
+ const [p,a,at,n,pa,ar,gr,amd]=await Promise.all([
   supabase.from('profiles').select('id,display_name,role,weapon,power,is_admin,created_at').order('created_at'),
   supabase.from('activities').select('id,event_date,title,details,created_by,created_at').order('event_date'),
   supabase.from('attendance').select('activity_id,member_id,status,updated_at'),
   supabase.from('notices').select('id,category,title,body,created_by,created_at').order('created_at',{ascending:false}),
   supabase.from('guild_parties').select('id,name,member_ids,created_by,created_at').order('created_at',{ascending:false}),
   supabase.from('arena_rosters').select('user_id,characters,note,updated_at').order('updated_at',{ascending:false}),
-  supabase.from('member_growth').select('user_id,characters,updated_at').order('updated_at',{ascending:false})
+  supabase.from('member_growth').select('user_id,characters,updated_at').order('updated_at',{ascending:false}),
+  supabase.from('arena_monster_details').select('id,rounds,updated_by,updated_at').eq('id',1).maybeSingle()
  ]);
- for(const r of [p,a,at,n,pa,ar,gr])if(r.error)throw r.error;
- members=p.data||[];activities=a.data||[];attendance=at.data||[];notices=n.data||[];parties=pa.data||[];arenaRosters=ar.data||[];growthRecords=gr.data||[];profile=members.find(m=>m.id===user.id)||null;
+ for(const r of [p,a,at,n,pa,ar,gr,amd])if(r.error)throw r.error;
+ members=p.data||[];activities=a.data||[];attendance=at.data||[];notices=n.data||[];parties=pa.data||[];arenaRosters=ar.data||[];growthRecords=gr.data||[];arenaMonsterDetails=amd.data||null;profile=members.find(m=>m.id===user.id)||null;
  if(!profile){await new Promise(r=>setTimeout(r,500));const retry=await supabase.from('profiles').select('id,display_name,role,weapon,power,is_admin,created_at').eq('id',user.id).maybeSingle();if(retry.data){profile=retry.data;members.push(profile)}}
  $('userLabel').innerHTML=`<span class="dot"></span>${esc(profile?.display_name||user.email)}`;$('loginBtn').textContent='ログアウト';$('loginBtn').onclick=logout;render();
  if(!channel){channel=supabase.channel('kanibaru-live').on('postgres_changes',{event:'*',schema:'public'},()=>refreshAll().catch(e=>console.error(e))).subscribe()}
@@ -118,6 +120,13 @@ function render(){
   ];
   const rows=theoryLevel==='lv1'?lv1:lv10;
   $('app').innerHTML='<section class="panel"><span class="eyebrow">MONSTER HUNTER OUTLANDERS</span><h2 style="margin:6px 0">📊 絵装理論値</h2><p class="muted">絵装の能力値一覧です。表を左右にスクロールして確認できます。</p><div class="theory-note"><b>目標：合計8点（④＋④）</b></div><div class="theory-tabs"><button class="'+(theoryLevel==='lv1'?'active':'')+'" onclick="setTheoryLevel(\'lv1\')">Lv.1（初期値）</button><button class="'+(theoryLevel==='lv10'?'active':'')+'" onclick="setTheoryLevel(\'lv10\')">Lv.10</button></div><div class="theory-scroll"><table><thead><tr><th>コスト</th><th>効果</th><th class="point-head-4">4点</th><th class="point-head-3">3点</th><th class="point-head-2">2点</th><th class="point-head-1">1点</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><span class="cost-badge cost-'+r[0]+'">'+r[0]+'</span></td><td class="effect-cell">'+r[1]+'</td>'+r.slice(2).map((v,i)=>'<td class="point-'+[4,3,2,1][i]+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="hint">※掲載数値は提供された一覧をそのまま反映しています。</p></section>';
+ }
+
+ if(page==='arenaDetails'){
+  const rounds=Array.from({length:4},(_,i)=>arenaMonsterDetails?.rounds?.[i]||{});
+  $('app').innerHTML='<section class="panel"><span class="eyebrow">WEEKLY ARENA INFORMATION</span><h2 style="margin:6px 0">⚠今週闘技場モンスター詳細⚠</h2><p class="muted">ラウンド1〜4のモンスター情報です。ギルドメンバー全員が編集・更新できます。</p><p class="growth-status">最終更新：'+(arenaMonsterDetails?.updated_at?new Date(arenaMonsterDetails.updated_at).toLocaleString('ja-JP'):'未更新')+(arenaMonsterDetails?.updated_by?' ／ '+esc(members.find(m=>m.id===arenaMonsterDetails.updated_by)?.display_name||'メンバー'):'')+'</p>'+
+   rounds.map((r,i)=>'<div class="growth-card"><h3 style="margin:0 0 12px;color:var(--gold)">ラウンド'+(i+1)+'</h3><div class="field"><label>モンスター名</label><input id="arenaMonsterName'+i+'" maxlength="100" value="'+esc(r.monster||'')+'" placeholder="モンスター名"></div><div class="field"><label>弱点</label><input id="arenaMonsterWeak'+i+'" maxlength="200" value="'+esc(r.weakness||'')+'" placeholder="例：火属性・頭部"></div><div class="field"><label>【環境生態】</label><textarea id="arenaMonsterEco'+i+'" rows="3" maxlength="2000" placeholder="環境生態の詳細">'+esc(r.ecology||'')+'</textarea></div><div class="field"><label>【武器ボーナス】</label><textarea id="arenaMonsterBonus'+i+'" rows="3" maxlength="2000" placeholder="武器ボーナスの詳細">'+esc(r.weaponBonus||'')+'</textarea></div></div>').join('')+
+   '<button class="primary" style="width:100%;margin-top:12px" onclick="saveArenaMonsterDetails()">4ラウンド分をまとめて保存</button><p class="hint">※保存すると全メンバーに共有されます。誰でも内容を更新できます。</p></section>';
  }
 
  if(page==='growth'){
@@ -190,11 +199,27 @@ async function saveGrowth(){
  if(error)return notify('保存できませんでした：'+error.message);
  await refreshAll();selectedGrowthMemberId=user.id;page='growth';render();notify('育成状況を保存しました。');
 }
+
+async function saveArenaMonsterDetails(){
+ const rounds=Array.from({length:4},(_,i)=>({
+  monster:$('arenaMonsterName'+i).value.trim(),
+  weakness:$('arenaMonsterWeak'+i).value.trim(),
+  ecology:$('arenaMonsterEco'+i).value.trim(),
+  weaponBonus:$('arenaMonsterBonus'+i).value.trim()
+ }));
+ const {error}=await supabase.from('arena_monster_details').upsert({
+  id:1,rounds,updated_by:user.id,updated_at:new Date().toISOString()
+ },{onConflict:'id'});
+ if(error)return notify('保存できませんでした：'+error.message);
+ await refreshAll();
+ notify('今週の闘技場モンスター詳細を保存しました！');
+}
+
 function fillArenaForm(){const r=arenaRosters.find(x=>x.user_id===user.id);for(let i=0;i<4;i++){const el=$('arenaChar'+i);if(el)el.value=r?.characters?.[i]||''}const note=$('arenaNote');if(note)note.value=r?.note||''}
 async function saveArenaRoster(){const characters=Array.from({length:4},(_,i)=>$('arenaChar'+i).value.trim()).filter(Boolean),note=$('arenaNote').value.trim();const {error}=await supabase.from('arena_rosters').upsert({user_id:user.id,characters,note,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)return notify('保存できませんでした：'+error.message);await refreshAll();if(page==='arena')fillArenaForm();notify('闘技場の予定キャラを保存しました。')}
 async function clearArenaRoster(){if(!confirm('自分の闘技場予定キャラを削除しますか？'))return;const {error}=await supabase.from('arena_rosters').delete().eq('user_id',user.id);if(error)return notify('削除できませんでした：'+error.message);await refreshAll();notify('登録を削除しました。')}
 async function makeParty(){const ids=[...document.querySelectorAll('.partyPick:checked')].map(x=>x.value),name=$('partyName').value.trim()||'新しいパーティ';if(ids.length<1||ids.length>4)return notify('1〜4人を選択してください。');const {error}=await supabase.from('guild_parties').insert({name,member_ids:ids,created_by:user.id});if(error)return notify(error.message);await refreshAll();notify('パーティを保存しました。')}
-window.setTheoryLevel=setTheoryLevel;window.openGrowthPage=openGrowthPage;window.saveGrowth=saveGrowth;window.openAuth=openAuth;window.submitAuth=submitAuth;window.closeDialog=close;window.logout=logout;window.go=go;window.eventForm=eventForm;window.createActivity=createActivity;window.saveAttendance=saveAttendance;window.noticeForm=noticeForm;window.createNotice=createNotice;window.deleteRow=deleteRow;window.saveProfile=saveProfile;window.editMember=editMember;window.saveMemberEdit=saveMemberEdit;window.toggleAdmin=toggleAdmin;window.removeMember=removeMember;window.enablePush=enablePush;window.disablePush=disablePush;window.makeParty=makeParty;window.filterMembers=filterMembers;window.saveArenaRoster=saveArenaRoster;window.clearArenaRoster=clearArenaRoster;
+window.setTheoryLevel=setTheoryLevel;window.saveArenaMonsterDetails=saveArenaMonsterDetails;window.openGrowthPage=openGrowthPage;window.saveGrowth=saveGrowth;window.openAuth=openAuth;window.submitAuth=submitAuth;window.closeDialog=close;window.logout=logout;window.go=go;window.eventForm=eventForm;window.createActivity=createActivity;window.saveAttendance=saveAttendance;window.noticeForm=noticeForm;window.createNotice=createNotice;window.deleteRow=deleteRow;window.saveProfile=saveProfile;window.editMember=editMember;window.saveMemberEdit=saveMemberEdit;window.toggleAdmin=toggleAdmin;window.removeMember=removeMember;window.enablePush=enablePush;window.disablePush=disablePush;window.makeParty=makeParty;window.filterMembers=filterMembers;window.saveArenaRoster=saveArenaRoster;window.clearArenaRoster=clearArenaRoster;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.error);
 supabase.auth.onAuthStateChange((_event,_session)=>{setTimeout(()=>refreshAll().catch(e=>{console.error(e);$('app').innerHTML=`<div class="panel"><p class="error">データの読み込みに失敗しました：${esc(e.message)}</p><button onclick="location.reload()">再読み込み</button></div>`}),0)});
 refreshAll().catch(e=>{$('app').innerHTML=`<div class="panel"><h2>読み込みエラー</h2><p class="error">${esc(e.message)}</p><p class="hint">通信状態を確認して、ページを再読み込みしてください。</p></div>`});
