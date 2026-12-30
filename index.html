@@ -2,8 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#210f18"><meta name="description" content="かにばる ギルド管理ポータル"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="かにばる">
-<title>かにばる｜ギルド管理</title>
+<meta name="theme-color" content="#210f18"><meta name="description" content="モンスターハンター アウトランダーズ（モンハンアウトランダーズ）のギルド「かにばる」専用ポータル。出欠管理、闘技場PT編成、キャラ育成状況、今週の対戦情報などを共有できます。メンバー登録は管理者承認制です。">
+<link rel="canonical" href="https://kanibaru1.github.io/kanibaru-guild/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="かにばる"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="かにばる｜モンハンアウトランダーズ ギルド管理サイト"><meta property="og:description" content="モンスターハンター アウトランダーズ（モンハンアウトランダーズ）のギルド「かにばる」専用ポータル。出欠管理、闘技場PT編成、キャラ育成状況、今週の対戦情報などを共有できます。メンバー登録は管理者承認制です。"><meta property="og:url" content="https://kanibaru1.github.io/kanibaru-guild/"><meta property="og:image" content="https://kanibaru1.github.io/kanibaru-guild/image_7937c46c.jpg">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="かにばる｜モンハンアウトランダーズ ギルド管理サイト"><meta name="twitter:description" content="モンスターハンター アウトランダーズ（モンハンアウトランダーズ）のギルド「かにばる」専用ポータル。出欠管理、闘技場PT編成、キャラ育成状況、今週の対戦情報などを共有できます。メンバー登録は管理者承認制です。"><meta name="twitter:image" content="https://kanibaru1.github.io/kanibaru-guild/image_7937c46c.jpg"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="かにばる">
+<title>かにばる｜モンハンアウトランダーズ ギルド管理サイト</title>
 <style>
 
 :root{--bg:#170d13;--panel:#24131d;--panel2:#2d1924;--line:#68404e;--pink:#f59aaa;--gold:#d5b15d;--text:#f8edf0;--muted:#c7aeb7;--green:#80c9a3;--red:#e58c91}
@@ -291,6 +295,7 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 .edit-history-page-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
 @media(max-width:360px){.edit-history-filters{grid-template-columns:1fr}.edit-history-values{grid-template-columns:1fr}}
 
+.public-intro{border:1px solid var(--line);background:#241722;border-radius:12px;padding:12px;margin:14px 0;color:var(--text);font-size:14px;line-height:1.75}.public-intro>b{color:var(--gold)}.public-intro p{margin:5px 0}.public-intro .hint{font-size:11px}
 </style>
 </head>
 <body>
@@ -299,7 +304,7 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 <nav class="nav" id="nav">
 <button class="active" data-page="home">ホーム</button><button data-page="members">メンバー</button><button data-page="attendance">出欠表・予定</button><button data-page="party">PT編成</button><button data-page="arena">使用キャラ</button><button data-page="ownership">キャラ所持率</button><button data-page="theory">絵装理論値</button><button data-page="arenaDetails">今週の対戦情報</button><button data-page="ranking">戦力ランキング</button><button data-page="notices">お知らせ</button><button data-page="profile">プロフィール</button><button data-page="settings">管理設定</button><button data-page="guide">利用ガイド</button>
 </nav>
-<section id="app"><div class="panel">読み込み中…</div></section>
+<section id="app"><section class="auth-card"><h1>かにばる｜ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><b>ギルドの活動を一つのサイトで</b><p>出欠・活動予定、闘技場PT編成、使用キャラ・育成状況、対戦モンスター情報、絵装理論値を確認できます。</p><p class="hint">ギルドメンバー向けの非公式ファンサイトです。メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><p class="hint" role="status">読み込み中…</p><noscript><p>ログイン・ギルド管理機能にはJavaScriptが必要です。</p></noscript></section></section>
 <footer>© かにばる Guild Portal · Supabase共有版 · スマートフォン対応</footer>
 </main>
 <div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
@@ -390,7 +395,7 @@ async function refreshAll(){
 }
 function go(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
-function authGate(){return `<section class="auth-card"><div class="eyebrow">GUILD COMMUNITY PORTAL</div><h1>WELCOME TO <span style="color:var(--pink)">かにばる</span></h1><p class="muted" style="text-align:center;line-height:1.9">ギルドメンバー専用ポータルです。ログインすると、メンバー情報・活動予定・出欠・お知らせを共有できます。</p><button class="primary" style="width:100%;margin:8px 0" onclick="openAuth('login')">ログイン</button><button style="width:100%" onclick="openAuth('signup')">新規メンバー登録</button><button style="width:100%;margin-top:8px" onclick="go('guide')">利用ガイド</button><p class="hint">初回は新規登録後、ギルド管理者の承認をお待ちください。</p></section>`}
+function authGate(){return `<section class="auth-card"><div class="eyebrow">GUILD COMMUNITY PORTAL</div><h1><span style="color:var(--pink)">かにばる</span> ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><b>ギルドの活動を一つのサイトで</b><p>出欠・活動予定、闘技場PT編成、使用キャラ・育成状況、対戦モンスター情報、絵装理論値を確認できます。</p><p class="hint">ギルドメンバー向けの非公式ファンサイトです。メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><button class="primary" style="width:100%;margin:8px 0" onclick="openAuth('login')">ログイン</button><button style="width:100%" onclick="openAuth('signup')">新規メンバー登録</button><button style="width:100%;margin-top:8px" onclick="go('guide')">利用ガイド</button><p class="hint">初回は新規登録後、ギルド管理者の承認をお待ちください。</p></section>`}
 
 function guideMarkup(){
 const items=[
