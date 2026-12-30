@@ -250,6 +250,23 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 .reminder-targets span{background:#3b2835;padding:5px 8px;border-radius:7px;font-size:12px}
 @media(max-width:420px){.ownership-card{padding:8px}.ownership-head{gap:5px}.ownership-head .arena-avatar{width:37px;height:37px;flex-basis:37px}.ownership-head strong{font-size:12px}.ownership-rate{font-size:12px}.ownership-list{gap:7px}}
 
+
+.ownership-detail-button{width:100%;min-height:38px;font-size:12px;padding:7px;margin-top:4px}
+.ownership-detail-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ownership-detail-heading .arena-avatar{width:56px;height:56px;flex-basis:56px;border-color:#bf985e}
+.ownership-detail-heading h3{margin:0;overflow-wrap:anywhere}
+.ownership-detail-heading p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.ownership-detail-list{display:grid;gap:10px}
+.ownership-person-card{border:1px solid #68404e;border-radius:12px;padding:10px;background:#21141e;min-width:0}
+.ownership-person-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ownership-person-top b{overflow-wrap:anywhere}
+.ownership-person-top button{font-size:11px;min-height:36px;padding:6px 9px}
+.ownership-person-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 0}
+.ownership-person-stats div{background:#362331;border-radius:8px;padding:7px 4px;text-align:center;min-width:0}
+.ownership-person-stats dt{font-size:11px;color:var(--muted);margin-bottom:5px}
+.ownership-person-stats dd{margin:0;color:var(--text);font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.ownership-person-update{font-size:10px;color:var(--muted);margin:7px 0 0}
+
 </style>
 </head>
 <body>
@@ -357,7 +374,7 @@ const items=[
 ['出欠表・活動予定','出欠表・予定で活動日を確認し、参加（○）・未定（△）・欠席（×）を選択します。自分の出欠を変更できます。履歴は表示期間で切り替えます。管理者は未回答の登録メンバーへ出欠リマインダーを送信できます。'],
 ['闘技場：使用予定キャラ','使用キャラから第1〜4戦のキャラをアイコンで選択し、保存します。今週の対戦情報では弱点・武器ボーナス・環境生態を確認できます。情報が変わったら承認済みメンバーが更新できます。'],
 ['PT編成','開催日を選び、新規PTで最大4人を選択します。未配置の出席者から自動編成の候補も作れます。編成を編集からPT専用メモを保存でき、PTは画像保存で共有できます。承認済みメンバー全員が編成を編集できます。削除は作成者と管理者のみ可能です。'],
-['メンバー・育成状況','メンバー一覧で名前をタップすると育成状況を確認できます。自分のページで「キャラ追加」を押してアイコンから選択し、心得の凸状況・銘刻・絵装評価を登録します。キャラ所持率一覧では育成登録者数とメンバー別の凸状況を確認できます。絵装理論値ではLv.1とLv.10を比較できます。'],
+['メンバー・育成状況','メンバー一覧で名前をタップすると育成状況を確認できます。自分のページで「キャラ追加」を押してアイコンから選択し、心得の凸状況・銘刻・絵装評価を登録します。キャラ所持率一覧では育成登録者数とメンバー別の心得・銘刻・絵装状況を確認できます。絵装理論値ではLv.1とLv.10を比較できます。'],
 ['お知らせ・プッシュ通知','管理設定から通知を受け取るを選び、ブラウザの通知を許可してください。AndroidではChromeでの通知許可も確認してください。'],
 ['困ったとき','パスワードを忘れた場合は、ギルド管理者に再設定を依頼してください。表示が更新されない場合は画面を再読み込みしてください。']
 ];
@@ -456,7 +473,8 @@ async function disablePush(){try{const reg=await navigator.serviceWorker.getRegi
 
 
 function setTheoryLevel(level){theoryLevel=level;render()}
-function openGrowthPage(id){growthSearch='';selectedGrowthMemberId=id;page='growth';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='members'));render();window.scrollTo(0,0)}
+let growthReturnPage='members';
+function openGrowthPage(id,source='members'){growthReturnPage=source==='ownership'?'ownership':'members';growthSearch='';selectedGrowthMemberId=id;page='growth';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===growthReturnPage));render();window.scrollTo(0,0)}
 
 const GROWTH_KOKORO=['無凸','1凸','2凸','3凸','4凸','5凸','完凸'];
 const GROWTH_ESOU=['◎','〇','△','✕'];
@@ -478,7 +496,7 @@ function filterGrowthCards(query=''){growthSearch=query;const r=growthRecords.fi
 }
 function renderGrowthPage(){
  const gm=members.find(m=>m.id===selectedGrowthMemberId),record=growthRecords.find(x=>x.user_id===selectedGrowthMemberId),rows=growthList(record),editable=gm?.id===user?.id;
- $('app').innerHTML='<section class="panel growth-collection"><div class="growth-head"><div><h2>'+esc(gm?.display_name||'メンバー')+' の育成状況</h2></div><button onclick="go(\'members\')">← メンバー一覧</button></div><div class="growth-summary"><strong>登録 '+rows.length+' / 20体</strong><small>最終更新：'+(record?.updated_at?esc(new Date(record.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})):'未更新')+'</small></div><div class="growth-progress" aria-hidden="true"><span style="width:'+Math.min(100,rows.length*5)+'%"></span></div><div class="growth-toolbar"><input class="workspace-search" aria-label="育成キャラを検索" placeholder="キャラ名・武器などで検索" id="growthSearch" value="'+esc(growthSearch)+'" oninput="filterGrowthCards(this.value)">'+(editable?'<button class="primary" '+(rows.length>=20?'disabled':'')+' onclick="openGrowthEditor()">＋ キャラ追加</button>':'')+'</div>'+(editable?'':'<p class="hint">閲覧専用：編集は本人のみ可能です。</p>')+'<div class="growth-cards" id="growthCards"></div></section>';filterGrowthCards(growthSearch)
+ $('app').innerHTML='<section class="panel growth-collection"><div class="growth-head"><div><h2>'+esc(gm?.display_name||'メンバー')+' の育成状況</h2></div><button onclick="returnFromGrowth()">← '+(growthReturnPage==='ownership'?'キャラ所持率':'メンバー一覧')+'</button></div><div class="growth-summary"><strong>登録 '+rows.length+' / 20体</strong><small>最終更新：'+(record?.updated_at?esc(new Date(record.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})):'未更新')+'</small></div><div class="growth-progress" aria-hidden="true"><span style="width:'+Math.min(100,rows.length*5)+'%"></span></div><div class="growth-toolbar"><input class="workspace-search" aria-label="育成キャラを検索" placeholder="キャラ名・武器などで検索" id="growthSearch" value="'+esc(growthSearch)+'" oninput="filterGrowthCards(this.value)">'+(editable?'<button class="primary" '+(rows.length>=20?'disabled':'')+' onclick="openGrowthEditor()">＋ キャラ追加</button>':'')+'</div>'+(editable?'':'<p class="hint">閲覧専用：編集は本人のみ可能です。</p>')+'<div class="growth-cards" id="growthCards"></div></section>';filterGrowthCards(growthSearch)
 }
 function growthPickerSummary(name){return name?arenaAvatar(arenaCharacterInfo(name))+'<b>'+esc(name)+'</b>':'<b>キャラクターを選択</b>'}
 function openGrowthEditor(index=-1){
@@ -669,8 +687,24 @@ function ownershipData(){
 }
 function renderOwnershipList(){
  const el=$('ownershipCards');if(!el)return;const data=ownershipData(),q=growthNorm(ownershipQuery).toLowerCase(),rows=data.rows.filter(r=>growthNorm([r.c.name,r.c.weapon,r.c.element].join(' ')).toLowerCase().includes(q));if(ownershipSort==='count')rows.sort((a,b)=>b.count-a.count||a.index-b.index);
- el.innerHTML=rows.map(({c,holders,count,rate})=>'<article class="ownership-card"><div class="ownership-head">'+arenaAvatar(c)+'<div><strong>'+esc(c.name)+'</strong><br><small>'+esc(c.weapon+'・'+c.element+'属性')+'</small></div></div><div class="ownership-rate"><b>'+(data.total?rate+'%':'—')+'</b><small>'+count+' / '+data.total+'人</small></div><div class="ownership-meter" aria-hidden="true"><span style="width:'+rate+'%"></span></div><details><summary>育成登録者 '+count+'人</summary>'+(holders.map(({m,g})=>'<div class="ownership-holder"><b>'+esc(m.display_name)+'</b><span>'+esc([growthKokoro(g.kokoro),growthEsou(g.esou)].filter(Boolean).join(' / ')||'未設定')+'</span></div>').join('')||'<p class="hint">登録者なし</p>')+'</details></article>').join('')||'<div class="empty" style="grid-column:1/-1">該当するキャラがいません</div>'
+ el.innerHTML=rows.map(({c,index,count,rate})=>'<article class="ownership-card"><div class="ownership-head">'+arenaAvatar(c)+'<div><strong>'+esc(c.name)+'</strong><br><small>'+esc(c.weapon+'・'+c.element+'属性')+'</small></div></div><div class="ownership-rate"><b>'+(data.total?rate+'%':'—')+'</b><small>'+count+' / '+data.total+'人</small></div><div class="ownership-meter" aria-hidden="true"><span style="width:'+rate+'%"></span></div><button type="button" class="ownership-detail-button" onclick="openOwnershipGrowth('+index+')">育成状況を見る（'+count+'人）</button></article>').join('')||'<div class="empty" style="grid-column:1/-1">該当するキャラがいません</div>'
 }
+
+function openOwnershipGrowth(index){
+ const d=ownershipData(),row=d.rows.find(r=>r.index===index);if(!row)return;
+ const {c,holders,count,rate}=row,level=v=>GROWTH_KOKORO.indexOf(growthKokoro(v));
+ const sorted=holders.slice().sort((a,b)=>level(b.g.kokoro)-level(a.g.kokoro)||a.m.display_name.localeCompare(b.m.display_name,'ja'));
+ show('<div class="ownership-detail-heading">'+arenaAvatar(c)+'<div><h3>'+esc(c.name)+' の育成状況</h3><p>育成登録 '+count+' / '+d.total+'人'+(d.total?'（'+rate+'%）':'')+'</p></div></div><div class="ownership-detail-list">'+(sorted.map(({m,g})=>{
+ const k=growthKokoro(g.kokoro),e=growthEsou(g.esou),cls=({'◎':'best','〇':'good','△':'mid','✕':'bad'})[e]||'',record=growthRecords.find(r=>r.user_id===m.id);
+ return '<article class="ownership-person-card"><div class="ownership-person-top"><b>'+esc(m.display_name)+'</b><button data-member-id="'+esc(m.id)+'" onclick="openGrowthFromOwnership(this.dataset.memberId)">育成ページ ›</button></div><dl class="ownership-person-stats"><div><dt>心得</dt><dd>'+growthBadge(k,k==='完凸'?'max':k&&k!=='無凸'?'level':'')+'</dd></div><div><dt>銘刻</dt><dd>'+esc(g.meikoku||'—')+'</dd></div><div><dt>絵装</dt><dd>'+growthBadge(e,cls)+'</dd></div></dl><p class="ownership-person-update">最終更新：'+(record?.updated_at?esc(new Date(record.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})):'未更新')+'</p></article>'
+ }).join('')||'<div class="empty">このキャラの育成登録者はまだいません。</div>')+'</div><div class="dialog-foot"><button onclick="closeDialog()">閉じる</button></div>')
+}
+function openGrowthFromOwnership(id){
+ const m=members.find(x=>x.id===id);if(!m||m.is_guest)return;close();openGrowthPage(m.id,'ownership')
+}
+function returnFromGrowth(){go(growthReturnPage==='ownership'?'ownership':'members')}
+Object.assign(window,{openOwnershipGrowth,openGrowthFromOwnership,returnFromGrowth});
+
 function filterOwnership(q){ownershipQuery=q;renderOwnershipList()}
 function sortOwnership(v){ownershipSort=v;renderOwnershipList()}
 function renderOwnershipPage(){
