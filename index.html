@@ -1754,11 +1754,22 @@ function grCompare(entries,accounts,guests){
  for(const row of rows)if(row.account&&used.get(row.account.id)>1)row.status='review';
  return rows;
 }
-const grLabels={missing:'未登録候補',review:'要確認',pending:'承認待ち',registered:'登録済み',all:'全員'};
+const grLabels={missing:'未登録候補',review:'要確認',pending:'承認待ち',registered:'登録済み',all:'全員',unlinked:'サイト側未照合'};
+function grUnlinked(v){
+ const linked=new Set(v.rows.filter(r=>r.account&&['registered','pending'].includes(r.status)).map(r=>r.account.id));
+ return v.accounts.filter(a=>['approved','pending'].includes(a.approval_status)&&!linked.has(a.id)).map(a=>{
+  const candidates=v.rows.filter(r=>!['registered','pending'].includes(r.status)&&(r.account?.id===a.id||r.candidates.some(c=>c.id===a.id)));
+  return {account:a,candidates};
+ }).sort((a,b)=>a.candidates.length>0&&b.candidates.length===0?1:a.candidates.length===0&&b.candidates.length>0?-1:a.account.display_name.localeCompare(b.account.display_name,'ja'));
+}
+function grUnlinkedVisible(v){
+ const q=grNorm(v.query);
+ return grUnlinked(v).filter(r=>!q||[r.account.display_name,...r.candidates.map(c=>c.name)].some(s=>grNorm(s).includes(q)));
+}
 function grActive(v){return grView===v&&!!$('grPanel')&&$('modal').classList.contains('show')&&isAdmin()&&user?.id===v.userId}
-async function openGameRoster(){
+async function openGameRoster(initialFilter='missing'){
  if(!isAdmin())return;
- const v={userId:user.id,filter:'missing',query:'',data:null,entries:[],accounts:[],guests:[]};grView=v;
+ const v={userId:user.id,filter:Object.hasOwn(grLabels,initialFilter)?initialFilter:'missing',query:'',data:null,entries:[],accounts:[],guests:[]};grView=v;
  show('<div id="grPanel"><h3>ゲーム内メンバー照合</h3><p class="hint">最新の登録状況を確認中…</p><button onclick="closeDialog()">閉じる</button></div>');
  try{
   const [r,p,g,a]=await Promise.all([
@@ -1779,13 +1790,23 @@ async function openGameRoster(){
 }
 function grRender(v=grView){
  if(!grActive(v)||!v.data)return;
- const count=s=>s==='all'?v.rows.length:v.rows.filter(r=>r.status===s).length;
- $('grPanel').innerHTML='<h3>ゲーム内メンバー照合</h3><p class="hint">名簿更新：'+esc(new Date(v.data.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}))+'<br>ゲーム名とサイトの登録名を照合します。名前違いは要確認として表示します。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0">'+['all','registered','missing','pending','review'].map(s=>'<button class="'+(v.filter===s?'primary':'gold')+'" onclick="grFilter(\''+s+'\')" aria-pressed="'+(v.filter===s)+'"><b style="font-size:18px">'+count(s)+'</b> '+grLabels[s]+'</button>').join('')+'</div><div class="field"><label for="grSearch">名前検索</label><input id="grSearch" placeholder="ゲーム名・サイト名" value="'+esc(v.query)+'" oninput="grSearchChange(this.value)"></div><div class="actions"><button onclick="grCopy()">表示中の名前をコピー</button><button onclick="openGameRoster()">再照合</button><button class="gold" onclick="grEdit()">名簿を編集</button></div><div id="grRows" style="display:grid;gap:8px;margin:12px 0"></div><button onclick="closeDialog()">閉じる</button>';
+ const count=s=>s==='unlinked'?grUnlinked(v).length:s==='all'?v.rows.length:v.rows.filter(r=>r.status===s).length;
+ $('grPanel').innerHTML='<h3>ゲーム内メンバー照合</h3><p class="hint">名簿更新：'+esc(new Date(v.data.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}))+'<br>ゲーム名とサイトの登録名を照合します。名前が似ている人は要確認、ゲーム名が分からないサイト登録者は「サイト側未照合」で確認できます。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0">'+['all','registered','missing','pending','review','unlinked'].map(s=>'<button class="'+(v.filter===s?'primary':'gold')+'" onclick="grFilter(\''+s+'\')" aria-pressed="'+(v.filter===s)+'"><b style="font-size:18px">'+count(s)+'</b> '+grLabels[s]+'</button>').join('')+'</div><div class="field"><label for="grSearch">名前検索</label><input id="grSearch" placeholder="ゲーム名・サイト名" value="'+esc(v.query)+'" oninput="grSearchChange(this.value)"></div><div class="actions"><button onclick="grCopy()">表示中の名前をコピー</button><button onclick="grReload()">再照合</button><button class="gold" onclick="grEdit()">名簿を編集</button></div><div id="grRows" style="display:grid;gap:8px;margin:12px 0"></div><button onclick="closeDialog()">閉じる</button>';
  grRenderRows(v);
 }
 function grVisible(v){const q=grNorm(v.query);return v.rows.filter(r=>(v.filter==='all'||r.status===v.filter)&&(!q||[r.name,r.alias,r.account?.display_name,...r.candidates.map(a=>a.display_name)].some(s=>grNorm(s).includes(q))))}
 function grRenderRows(v=grView){
  if(!grActive(v)||!$('grRows'))return;
+ if(v.filter==='unlinked'){
+  const rows=grUnlinkedVisible(v);
+  const noCandidate=grUnlinked(v).filter(r=>!r.candidates.length).length;
+  $('grRows').innerHTML='<p class="hint">サイトに登録済み、または承認待ちで、ゲーム内の名前との一致が未確定の人です。候補なし：'+noCandidate+'名。名前が全く違う場合は本人に確認してから紐付けてください。</p>'+ (rows.map(r=>{
+   const index=v.accounts.indexOf(r.account);
+   const details=r.candidates.length?'ゲーム名候補：'+esc(r.candidates.map(c=>c.name).join('、')):'ゲーム名の候補なし';
+   return '<div class="member"><div class="member-top"><b style="overflow-wrap:anywhere">'+esc(r.account.display_name)+'</b><span class="tag" style="color:'+(r.candidates.length?'#fde68a':'#fca5a5')+'">'+(r.candidates.length?'候補あり':'候補なし')+'</span></div><p class="hint">'+(r.account.approval_status==='pending'?'承認待ち':'サイト登録済み')+' / '+details+'</p><div class="actions"><button class="gold" onclick="grReverseLink('+index+')">ゲーム名を指定</button></div></div>';
+  }).join('')||'<p class="hint">該当するサイト登録者はいません。</p>');
+  return;
+ }
  $('grRows').innerHTML=grVisible(v).map(r=>{
   const status=grLabels[r.status],color={missing:'#fca5a5',review:'#fde68a',pending:'#93c5fd',registered:'#86efac'}[r.status];
   const details=r.account?'サイト名：'+esc(r.account.display_name)+(r.account.approval_status==='rejected'?'（却下済み）':''):r.candidates.length?'一致候補：'+esc(r.candidates.map(a=>a.display_name).join('、')):'一致する登録名なし';
@@ -1794,7 +1815,7 @@ function grRenderRows(v=grView){
 }
 function grFilter(s){if(!grActive(grView)||!Object.hasOwn(grLabels,s))return;grView.filter=s;grRender()}
 function grSearchChange(q){if(!grActive(grView))return;grView.query=q;grRenderRows()}
-async function grCopy(){if(!grActive(grView))return;const names=grVisible(grView).map(r=>r.name).join('\n');if(!names)return notify('表示中のメンバーはいません。');try{await navigator.clipboard.writeText(names);notify('名前をコピーしました。')}catch{notify('コピーできませんでした。ブラウザの設定をご確認ください。')}}
+async function grCopy(){if(!grActive(grView))return;const names=(grView.filter==='unlinked'?grUnlinkedVisible(grView).map(r=>r.account.display_name):grVisible(grView).map(r=>r.name)).join('\n');if(!names)return notify('表示中のメンバーはいません。');try{await navigator.clipboard.writeText(names);notify('名前をコピーしました。')}catch{notify('コピーできませんでした。ブラウザの設定をご確認ください。')}}
 function grEdit(){
  const v=grView;if(!grActive(v))return;
  $('grPanel').innerHTML='<h3>ゲーム内名簿の編集</h3><p class="hint">1行に1名を入力。退団した人は行を削除、新規加入者は追記してください。サイトのアカウント・出欠データは変更されません。</p><div class="field"><label for="grNames">ゲーム内の名前</label><textarea id="grNames" rows="13" style="width:100%">'+esc(v.entries.map(e=>e.name).join('\n'))+'</textarea></div><p id="grEditError" class="error"></p><div class="actions"><button onclick="grRender()">戻る</button><button class="primary" id="grSaveBtn" onclick="grSaveNames()">名簿を保存</button></div>';
@@ -1816,8 +1837,27 @@ function grSaveAlias(i){
  const v=grView;if(!grActive(v)||!v.entries[i]||!$('grAlias'))return;
  const alias=$('grAlias').value;
  if(alias&&v.accounts.filter(a=>grNorm(a.display_name)===grNorm(alias)).length!==1){$('grEditError').textContent='登録名が一意ではありません。';return}
+ if(alias&&v.rows.some(r=>r.index!==i&&r.account&&grNorm(r.account.display_name)===grNorm(alias))){$('grEditError').textContent='このサイト名は別のゲーム名と一致しています。先に既存の指定を確認してください。';return}
  if(alias&&!confirm('同一人物であることを確認しましたか？'))return;
  grSave(v,v.entries.map((e,j)=>j===i?{name:e.name,...(alias?{siteName:alias}:{})}:e));
+}
+function grReload(){if(grActive(grView))openGameRoster(grView.filter)}
+function grReverseLink(i){
+ const v=grView;if(!grActive(v)||!v.accounts[i])return;
+ const a=v.accounts[i];const item=grUnlinked(v).find(r=>r.account.id===a.id);if(!item)return;
+ const available=v.rows.filter(r=>!r.account||r.account.id===a.id);
+ const suggested=new Set(item.candidates.map(r=>r.index));
+ available.sort((x,y)=>Number(suggested.has(y.index))-Number(suggested.has(x.index))||x.name.localeCompare(y.name,'ja'));
+ $('grPanel').innerHTML='<h3>ゲーム名を指定</h3><p>サイト登録名：<b>'+esc(a.display_name)+'</b></p><p class="hint">本人にゲーム名を確認してから選んでください。既に他のサイト名と一致している人は対象外です。</p><div class="field"><label for="grGameTarget">ゲーム内の名前</label><select id="grGameTarget"><option value="">選択してください</option>'+available.map(r=>'<option value="'+r.index+'">'+esc(r.name)+(suggested.has(r.index)?'（候補）':'')+'</option>').join('')+'</select></div><p id="grEditError" class="error"></p><div class="actions"><button onclick="grRender()">戻る</button><button id="grSaveBtn" class="primary" onclick="grReverseSave('+i+')" '+(!available.length?'disabled':'')+'>紐付けて保存</button></div>';
+}
+function grReverseSave(i){
+ const v=grView;if(!grActive(v)||!v.accounts[i]||!$('grGameTarget'))return;
+ const a=v.accounts[i],value=$('grGameTarget').value,idx=Number(value),r=v.rows[idx];
+ if(value===''||!r||!grUnlinked(v).some(x=>x.account.id===a.id)||r.account&&r.account.id!==a.id){$('grEditError').textContent='紐付けるゲーム内の名前を選んでください。';return}
+ if(v.accounts.filter(b=>grNorm(b.display_name)===grNorm(a.display_name)).length!==1){$('grEditError').textContent='サイト登録名が一意ではありません。';return}
+ if(v.rows.some(x=>x.index!==idx&&x.account?.id===a.id)){$('grEditError').textContent='このサイト名は別のゲーム名と一致しています。先に既存の指定を確認してください。';return}
+ if(!confirm(a.display_name+' と '+r.name+' は同一人物ですか？'))return;
+ grSave(v,v.entries.map((e,j)=>j===idx?{name:e.name,siteName:a.display_name}:e));
 }
 async function grSave(v,entries){
  if(!grActive(v)||v.saving)return;
@@ -1825,11 +1865,11 @@ async function grSave(v,entries){
  try{
   const r=await supabase.from('game_roster').update({entries,updated_at:new Date().toISOString()}).eq('id',1).eq('updated_at',v.data.updated_at).select('entries,updated_at').maybeSingle();
   if(r.error)throw r.error;if(!r.data)throw new Error('名簿が他の管理者によって更新されたか、権限がありません。再取得してください。');
-  if(grActive(v)){notify('ゲーム内名簿を保存しました。');await openGameRoster()}
+  if(grActive(v)){notify('ゲーム内名簿を保存しました。');await openGameRoster(v.filter)}
  }catch(e){if(grActive(v)&&$('grEditError'))$('grEditError').textContent=e.message||'保存に失敗しました。'}
  finally{v.saving=false;if(btn?.isConnected)btn.disabled=false}
 }
-Object.assign(window,{openGameRoster,grFilter,grSearchChange,grCopy,grEdit,grRender,grSaveNames,grLink,grSaveAlias});
+Object.assign(window,{openGameRoster,grFilter,grSearchChange,grCopy,grEdit,grRender,grSaveNames,grLink,grSaveAlias,grReload,grReverseLink,grReverseSave});
 
 function showRefreshError(e){
  console.error(e);
