@@ -353,16 +353,24 @@ function setBusy(v){busy=v;document.querySelectorAll('button').forEach(b=>{if(b.
 function show(html){$('dialog').innerHTML=html;$('modal').classList.add('show')}
 function close(){ $('modal').classList.remove('show') }
 function openAuth(mode='login'){
- show(`<h3 id="authTitle">${mode==='signup'?'新規登録':'ログイン'}</h3><div class="field"><label>ユーザー名（2〜24文字）</label><input id="authUsername" maxlength="24" autocomplete="username" placeholder="ユーザー名"></div><div class="field"><label>パスワード（8文字以上）</label><input id="authPassword" type="password" minlength="8" maxlength="72" autocomplete="${mode==='signup'?'new-password':'current-password'}" placeholder="パスワード"></div><p id="authError" class="error"></p><div class="dialog-foot"><button onclick="closeDialog()">閉じる</button><button class="primary" id="authSubmit" onclick="submitAuth('${mode}')">${mode==='signup'?'登録する':'ログイン'}</button></div><p class="hint">${mode==='signup'?'ユーザー名とパスワードだけで登録できます。ユーザー名は後から変更できません。':'登録済みのユーザー名とパスワードを入力してください。'}</p><button class="gold" style="width:100%" onclick="openAuth('${mode==='signup'?'login':'signup'}')">${mode==='signup'?'ログイン画面へ':'新規登録はこちら'}</button>`);
+ show(`<h3 id="authTitle">${mode==='signup'?'新規登録':'ログイン'}</h3><div class="field"><label>ユーザー名（2〜24文字）</label><input id="authUsername" maxlength="24" autocomplete="username" placeholder="ユーザー名"></div><div class="field"><label>パスワード（8文字以上）</label><input id="authPassword" type="password" minlength="8" maxlength="72" autocomplete="${mode==='signup'?'new-password':'current-password'}" placeholder="パスワード"></div><p id="authError" class="error"></p><div class="dialog-foot"><button onclick="closeDialog()">閉じる</button><button class="primary" id="authSubmit" onclick="submitAuth('${mode}')">${mode==='signup'?'登録する':'ログイン'}</button></div><p class="hint">${mode==='signup'?'ユーザー名は英数字・日本語・_・-・. が使えます。ユーザー名とパスワードだけで登録できます。ユーザー名は後から変更できません。':'登録済みのユーザー名とパスワードを入力してください。'}</p><button class="gold" style="width:100%" onclick="openAuth('${mode==='signup'?'login':'signup'}')">${mode==='signup'?'ログイン画面へ':'新規登録はこちら'}</button>`);
 }
 async function submitAuth(mode){
  const username=$('authUsername').value.trim(),password=$('authPassword').value;
  if(!username||!password){$('authError').textContent='ユーザー名とパスワードを入力してください。';return}
- if(mode==='signup'&&(password.length<8)){$('authError').textContent='パスワードは8文字以上にしてください。';return}
+ const normalized=username.normalize('NFKC').toLocaleLowerCase('ja-JP');
+ if(!/^[\p{L}\p{N}_.-]{2,24}$/u.test(normalized)){$('authError').textContent='ユーザー名は2〜24文字で、英数字・日本語・_・-・. が使えます。';return}
+ if(password.length<8||password.length>72){$('authError').textContent='パスワードは8〜72文字で入力してください。';return}
  setBusy(true);$('authError').textContent='';
  try{
   const {data,error}=await supabase.functions.invoke('username-auth',{body:{action:mode==='signup'?'signup':'login',username,password}});
-  if(error)throw error;
+  if(error){
+   let message='通信に失敗しました。時間をおいて再度お試しください。';
+   if(error.context&&typeof error.context.json==='function'){
+    try{const details=await error.context.json();if(typeof details?.error==='string'&&details.error.trim())message=details.error.slice(0,300)}catch{}
+   }
+   throw new Error(message);
+  }
   if(data?.error)throw new Error(data.error);
   if(data?.pending){close();notify('登録申請を受け付けました。管理者の承認後、登録したユーザー名とパスワードでログインしてください。');return}
   if(data?.session?.access_token&&data?.session?.refresh_token){
