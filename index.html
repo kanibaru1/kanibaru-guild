@@ -425,7 +425,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 .guild-monster-portrait{display:grid;place-items:center;width:100%;height:100%;aspect-ratio:1;border-radius:12px;background-color:transparent;background-size:200% 200%;background-repeat:no-repeat;overflow:hidden;box-shadow:none;color:var(--gold);font-size:25px}
 .guild-monster-portrait::after{content:"🐾";opacity:.55}
 .guild-monster-portrait[data-kg-ready="true"]::after{content:none}
-.guild-monster-portrait[data-kg-pos="0"]{background-position:0 0}.guild-monster-portrait[data-kg-pos="1"]{background-position:100% 0}.guild-monster-portrait[data-kg-pos="2"]{background-position:0 100%}.guild-monster-portrait[data-kg-pos="3"]{background-position:100% 100%}.guild-monster-portrait[data-kg-sheet="6"]{background-position:center!important}.guild-monster-portrait[data-kg-sheet="7"]{background-position-y:center!important}.guild-monster-portrait[data-kg-sheet="8"],.guild-monster-portrait[data-kg-sheet="10"]{background-position:center!important}.guild-monster-portrait[data-kg-sheet="9"][data-kg-pos="0"]{background-position:0 50%!important}.guild-monster-portrait[data-kg-sheet="9"][data-kg-pos="2"]{background-position:100% 50%!important}
+.guild-monster-portrait[data-kg-pos="0"]{background-position:0 0}.guild-monster-portrait[data-kg-pos="1"]{background-position:100% 0}.guild-monster-portrait[data-kg-pos="2"]{background-position:0 100%}.guild-monster-portrait[data-kg-pos="3"]{background-position:100% 100%}.guild-monster-portrait[data-kg-sheet="6"]{background-position:center!important}.guild-monster-portrait[data-kg-sheet="7"]{background-position-y:center!important}.guild-monster-portrait[data-kg-sheet="8"],.guild-monster-portrait[data-kg-sheet="10"]{background-position:center!important}.guild-monster-portrait[data-kg-sheet="9"][data-kg-pos="0"]{background-position:0 50%!important}.guild-monster-portrait[data-kg-sheet="9"][data-kg-pos="2"]{background-position:100% 50%!important}.guild-monster-portrait[data-kg-sheet="11"][data-kg-pos="0"]{background-position:0 50%!important}.guild-monster-portrait[data-kg-sheet="11"][data-kg-pos="1"]{background-position:50% 50%!important}.guild-monster-portrait[data-kg-sheet="11"][data-kg-pos="2"]{background-position:100% 50%!important}
 :root[data-kg-theme="hunter"] .guild-monster-figure{width:clamp(54px,19vw,112px);height:auto;aspect-ratio:1;max-width:100%}
 .guild-monster-figure::before{display:none}
 .guild-shelf-actions{display:flex;justify-content:flex-end;margin-top:8px}.guild-shelf-actions button{font-size:12px;padding:6px 12px;min-height:36px}
@@ -507,7 +507,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 <section id="app"><section class="auth-card"><h1>かにばる｜ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><h2>かにばるのギルドポータルについて</h2><p>モンハンアウトランダーズで仲間と活動するための非公式ギルド管理サイトです。活動予定から闘技大会の準備まで、メンバー同士で情報を共有できます。</p><h3>出欠管理・闘技場PT編成</h3><p>活動日の出欠を登録し、参加メンバーで4人のパーティを編成できます。闘技大会の第1〜4戦の使用予定キャラや、モンスターの弱点・武器ボーナスを確認できます。</p><h3>キャラ育成・絵装理論値</h3><p>心得の凸状況、銘刻、絵装の評価を登録し、キャラの所持状況や育成状況を共有できます。絵装理論値ではLv.1とLv.10の能力値を比較できます。</p><p class="hint">メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><p class="hint">登録済みのメンバーはログインボタンから利用できます。</p><noscript><p>ログイン・ギルド管理機能にはJavaScriptが必要です。</p></noscript></section></section>
 <footer>© かにばる Guild Portal · Supabase共有版 · スマートフォン対応</footer>
 </main>
-<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div><dialog id="kgMonsterDialog" aria-labelledby="kgMonsterTitle"><div class="kg-picker-head"><h2 id="kgMonsterTitle">ミニモンスター変更</h2><button type="button" data-kg-close aria-label="閉じる">✕ 閉じる</button></div><p class="hint">変更する枠を選び、好きなモンスターをタップ。（確定済み6体）</p><div class="kg-monster-slots" role="group" aria-label="変更する枠"></div><input id="kgMonsterSearch" type="search" placeholder="モンスター名で検索" aria-label="モンスター名で検索"><div class="kg-monster-picker-grid"></div><p class="hint">リオレイアは2種類からランダムに表示し、20秒ごと・タップ時に切り替わります。</p><div class="kg-picker-bottom"><button type="button" data-kg-reset>初期配置に戻す</button><span role="status" aria-live="polite"></span></div></dialog>
+<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div><dialog id="kgMonsterDialog" aria-labelledby="kgMonsterTitle"><div class="kg-picker-head"><h2 id="kgMonsterTitle">ミニモンスター変更</h2><button type="button" data-kg-close aria-label="閉じる">✕ 閉じる</button></div><p class="hint">変更する枠を選び、好きなモンスターをタップ。（確定済み7体）</p><div class="kg-monster-slots" role="group" aria-label="変更する枠"></div><input id="kgMonsterSearch" type="search" placeholder="モンスター名で検索" aria-label="モンスター名で検索"><div class="kg-monster-picker-grid"></div><p class="hint">リオレイア（2種）・ジンオウガ（3種）はランダムに表示し、20秒ごと・タップ時に別のポーズへ切り替わります。</p><div class="kg-picker-bottom"><button type="button" data-kg-reset>初期配置に戻す</button><span role="status" aria-live="polite"></span></div></dialog>
 <script>
 
 (function(){
@@ -553,13 +553,13 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 
 
 (function(){
- const catalog=[{"id":"100201","name":"リオレウス","sheet":6,"pos":0},{"id":"110201","name":"プケプケ","sheet":8,"pos":0},{"id":"110701","name":"クルルヤック","sheet":7,"pos":0},{"id":"110101","name":"ドスジャグラス","sheet":7,"pos":1},{"id":"110901","name":"トビカガチ","sheet":10,"pos":0},{"id":"100101","name":"リオレイア","sheet":9,"pos":0,"variants":[0,2]}];
+ const catalog=[{"id":"100201","name":"リオレウス","sheet":6,"pos":0},{"id":"110201","name":"プケプケ","sheet":8,"pos":0},{"id":"110701","name":"クルルヤック","sheet":7,"pos":0},{"id":"110101","name":"ドスジャグラス","sheet":7,"pos":1},{"id":"110901","name":"トビカガチ","sheet":10,"pos":0},{"id":"100101","name":"リオレイア","sheet":9,"pos":0,"variants":[0,2]},{"id":"105701","name":"ジンオウガ","sheet":11,"pos":0,"variants":[0,1,2]}];
  const byId=new Map(catalog.map(m=>[m.id,m]));
  const defaults=['100201','110201','110701','110101'];
  const key='kanibaru.appearance.monsters.v1';
  function readSelection(){try{const a=JSON.parse(localStorage.getItem(key));if(Array.isArray(a)&&a.length===4&&a.every(id=>byId.has(id)))return a}catch(e){}return defaults.slice()}
  let selection=readSelection(),slot=0,category='すべて',query='';
- const randomPose=()=>Math.random()<.5?0:2;let poses=Array.from({length:4},randomPose);
+ function choosePose(id,current){const m=byId.get(id);if(!m?.variants?.length)return m?.pos??0;const alternatives=m.variants.filter(pos=>pos!==current);const pool=alternatives.length?alternatives:m.variants;return pool[Math.floor(Math.random()*pool.length)]}let poses=selection.map(id=>choosePose(id));
  const sheetState=new Map();
  const dialog=document.getElementById('kgMonsterDialog');
  const root=document.documentElement;
@@ -567,7 +567,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
  function ensureSheet(n){
    if(sheetState.has(n))return;
    const allSheets=[...new Set(catalog.map(m=>m.sheet))];
-   allSheets.forEach(k=>sheetState.set(k,'loading'));const link=document.createElement('link');link.rel='stylesheet';link.href='./hunter-mascots-v3.css';
+   allSheets.forEach(k=>sheetState.set(k,'loading'));const link=document.createElement('link');link.rel='stylesheet';link.href='./hunter-mascots-v3.css?v=4';
    link.onload=()=>{allSheets.forEach(k=>sheetState.set(k,'ready'));syncSheets()};link.onerror=()=>{allSheets.forEach(k=>sheetState.set(k,'failed'));syncSheets();if(dialog.open)status('画像を読み込めませんでした。名前で選択できます。')};document.head.append(link);
  }
  function applyPortrait(p,m,slotIndex){p.dataset.kgPortrait=m.id;p.dataset.kgSheet=m.sheet;p.dataset.kgPos=m.variants?poses[slotIndex]:m.pos;p.dataset.kgReady=String(sheetState.get(m.sheet)==='ready')}
@@ -591,16 +591,16 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-kg-slot')){slot=Number(b.dataset.kgSlot);renderSlots();renderGrid();dialog.querySelector('[data-kg-slot="'+slot+'"]').focus()}
   else if(b.hasAttribute('data-kg-category')){category=b.dataset.kgCategory;renderGrid()}
-  else if(b.hasAttribute('data-kg-pick')&&byId.has(b.dataset.kgPick)){const id=b.dataset.kgPick;selection[slot]=id;poses[slot]=randomPose();const saved=save();renderShelf();renderSlots();dialog.querySelectorAll('[data-kg-pick]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.kgPick===id)));status(saved?'保存しました：'+byId.get(id).name:'この画面だけ変更しました。')}
-  else if(b.hasAttribute('data-kg-reset')){selection=defaults.slice();poses=Array.from({length:4},randomPose);const saved=save();renderShelf();renderSlots();renderGrid();status(saved?'初期配置に戻しました。':'この画面だけ初期配置に戻しました。')}
+  else if(b.hasAttribute('data-kg-pick')&&byId.has(b.dataset.kgPick)){const id=b.dataset.kgPick;selection[slot]=id;poses[slot]=choosePose(id);const saved=save();renderShelf();renderSlots();dialog.querySelectorAll('[data-kg-pick]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.kgPick===id)));status(saved?'保存しました：'+byId.get(id).name:'この画面だけ変更しました。')}
+  else if(b.hasAttribute('data-kg-reset')){selection=defaults.slice();poses=selection.map(id=>choosePose(id));const saved=save();renderShelf();renderSlots();renderGrid();status(saved?'初期配置に戻しました。':'この画面だけ初期配置に戻しました。')}
   else if(b.hasAttribute('data-kg-close'))dialog.close();
  });
  document.addEventListener('click',e=>{if(e.target.closest?.('[data-kg-monster-picker]')&&!dialog.open)openPicker()});
- window.addEventListener('storage',e=>{if(e.key===key||e.key===null){selection=readSelection();renderShelf();if(dialog.open){renderSlots();renderGrid()}}});
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null){selection=readSelection();poses=selection.map(id=>choosePose(id));renderShelf();if(dialog.open){renderSlots();renderGrid()}}});
  window.kgMonsterThemeSync=renderShelf;renderShelf();
- function nextPose(i){if(byId.get(selection[i])?.variants){poses[i]=poses[i]===0?2:0;renderShelf()}}
+ function nextPose(i){if(byId.get(selection[i])?.variants){poses[i]=choosePose(selection[i],poses[i]);renderShelf()}}
  document.addEventListener('click',e=>{const b=e.target.closest?.('.guild-monster-row .guild-monster-button');if(b){const i=Array.from(document.querySelectorAll('.guild-monster-row .guild-monster-button')).indexOf(b);if(i>=0)nextPose(i)}});
- setInterval(()=>{if(root.dataset.kgTheme!=='hunter'||document.hidden||dialog.open||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;let changed=false;selection.forEach((id,i)=>{if(byId.get(id)?.variants){poses[i]=poses[i]===0?2:0;changed=true}});if(changed)renderShelf()},20000);
+ setInterval(()=>{if(root.dataset.kgTheme!=='hunter'||document.hidden||dialog.open||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;let changed=false;selection.forEach((id,i)=>{if(byId.get(id)?.variants){poses[i]=choosePose(id,poses[i]);changed=true}});if(changed)renderShelf()},20000);
 })();
 
 </script>
