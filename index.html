@@ -1088,7 +1088,7 @@ function render(){
  if(page==='home')dashboardLoadCounts();
  if(page==='notices')dashboardMarkNotices();
  if(page==='arena')renderArenaPage();
- if(page==='settings')$('app').innerHTML=`<section class="panel"><h2>⚙ 管理設定</h2><p>ログイン中：<b>${esc(profile.display_name)}</b></p><p>権限：<b>${isAdmin()?'管理者':'メンバー'}</b></p>${window.guildThemeSettingsMarkup()}<div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">管理者がお知らせを投稿したとき、スマホに通知を届けます。</p><div class="actions"><button class="primary" onclick="enablePush()">通知を受け取る</button><button onclick="disablePush()">通知を停止</button></div><p class="hint">通知の許可を求められたら「許可」を選んでね。</p></div><div class="member" style="margin:14px 0"><h3>Discord連携</h3><p class="hint">Discordから育成状況・出欠・闘技場の使用キャラを登録できます。</p><button class="primary" onclick="openDiscordLink()">Discord連携設定</button>${isAdmin()?'<button class="gold" onclick="openNotificationConfig()">Discord自動通知設定</button><button class="party-share-button" onclick="openPartyShareConfig()">PT共有先設定</button>':''}</div>${isAdmin()?'<h3>公開・運用管理</h3><div class="admin-tools-buttons"><button class="gold" onclick="openRegistrationRequests()">登録申請・承認</button><button class="gold" onclick="openRegistrationNotification()">登録申請通知設定</button><button class="primary" onclick="openBackups()">データのバックアップ</button><button class="gold" onclick="openEditHistory()">編集履歴</button></div><h3>👥 メンバー管理</h3><p class="hint">登録済みアカウントの管理者権限やメンバー情報を管理できます。</p><div style="display:grid;gap:10px">'+members.filter(m=>!m.is_guest).map(m=>`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':'メンバー'}</span></div><p>武器：${esc(m.weapon||'未登録')} / 戦力：${Number(m.power||0).toLocaleString()}</p>${m.id===user.id?'<span class="pill">自分のアカウント</span>':`<div class="actions"><button onclick="editMember('${m.id}')">情報を編集</button><button onclick="toggleAdmin('${m.id}',${!m.is_admin})">${m.is_admin?'管理者を解除':'管理者に追加'}</button><button class="danger" onclick="removeMember('${m.id}','${esc(m.display_name)}')">メンバー削除</button></div>`}<div class="actions"><button onclick="resetMemberPassword('${m.id}')">🔑 パスワード再設定</button></div></div>`).join('')+'</div><h3 style="margin-top:24px">👤 仮メンバー</h3><p class="hint">名前だけで追加したメンバーです。本人がアカウント登録したら「アカウントと紐付け」から統合できます。</p><button class="primary" onclick="addGuestForm()">＋ 仮メンバーを追加</button><div style="display:grid;gap:10px;margin-top:10px">'+guestMembers.filter(g=>!g.linked_user_id).map(g=>`<div class="member"><div class="member-top"><b>${esc(g.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><div class="actions"><button onclick="editGuestForm('${g.id}')">名前を編集</button><button onclick="linkGuestForm('${g.id}')">アカウントと紐付け</button><button class="danger" onclick="deleteGuestMember('${g.id}')">削除</button></div></div>`).join('')+'</div>':'<p class="hint">管理者専用の設定です。管理者に問い合わせてください。</p>'}<div class="actions"><button onclick="logout()">ログアウト</button></div></section>`;
+ if(page==='settings')$('app').innerHTML=`<section class="panel"><h2>⚙ 管理設定</h2><p>ログイン中：<b>${esc(profile.display_name)}</b></p><p>権限：<b>${isAdmin()?'管理者':'メンバー'}</b></p>${window.guildThemeSettingsMarkup()}<div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">管理者がお知らせを投稿したとき、スマホに通知を届けます。</p><div class="actions"><button class="primary" onclick="enablePush()">通知を受け取る</button><button onclick="disablePush()">通知を停止</button></div><p class="hint">通知の許可を求められたら「許可」を選んでね。</p></div><div class="member" style="margin:14px 0"><h3>Discord連携</h3><p class="hint">Discordから育成状況・出欠・闘技場の使用キャラを登録できます。</p><button class="primary" onclick="openDiscordLink()">Discord連携設定</button>${isAdmin()?'<button class="gold" onclick="openNotificationConfig()">Discord自動通知設定</button><button class="party-share-button" onclick="openPartyShareConfig()">PT共有先設定</button>':''}</div>${isAdmin()?'<h3>公開・運用管理</h3><div class="admin-tools-buttons"><button class="gold" onclick="openRegistrationRequests()">登録申請・承認</button><button class="gold" onclick="openGameRoster()">ゲーム内メンバー照合</button><button class="gold" onclick="openRegistrationNotification()">登録申請通知設定</button><button class="primary" onclick="openBackups()">データのバックアップ</button><button class="gold" onclick="openEditHistory()">編集履歴</button></div><h3>👥 メンバー管理</h3><p class="hint">登録済みアカウントの管理者権限やメンバー情報を管理できます。</p><div style="display:grid;gap:10px">'+members.filter(m=>!m.is_guest).map(m=>`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':'メンバー'}</span></div><p>武器：${esc(m.weapon||'未登録')} / 戦力：${Number(m.power||0).toLocaleString()}</p>${m.id===user.id?'<span class="pill">自分のアカウント</span>':`<div class="actions"><button onclick="editMember('${m.id}')">情報を編集</button><button onclick="toggleAdmin('${m.id}',${!m.is_admin})">${m.is_admin?'管理者を解除':'管理者に追加'}</button><button class="danger" onclick="removeMember('${m.id}','${esc(m.display_name)}')">メンバー削除</button></div>`}<div class="actions"><button onclick="resetMemberPassword('${m.id}')">🔑 パスワード再設定</button></div></div>`).join('')+'</div><h3 style="margin-top:24px">👤 仮メンバー</h3><p class="hint">名前だけで追加したメンバーです。本人がアカウント登録したら「アカウントと紐付け」から統合できます。</p><button class="primary" onclick="addGuestForm()">＋ 仮メンバーを追加</button><div style="display:grid;gap:10px;margin-top:10px">'+guestMembers.filter(g=>!g.linked_user_id).map(g=>`<div class="member"><div class="member-top"><b>${esc(g.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><div class="actions"><button onclick="editGuestForm('${g.id}')">名前を編集</button><button onclick="linkGuestForm('${g.id}')">アカウントと紐付け</button><button class="danger" onclick="deleteGuestMember('${g.id}')">削除</button></div></div>`).join('')+'</div>':'<p class="hint">管理者専用の設定です。管理者に問い合わせてください。</p>'}<div class="actions"><button onclick="logout()">ログアウト</button></div></section>`;
 }
 function memberCards(ms){return ms.map(m=>m.is_guest?`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><p class="growth-status">サイト未登録・名前のみ</p>${isAdmin()?`<div class="actions"><button onclick="editGuestForm('${m.id}')">名前を編集</button><button class="danger" onclick="deleteGuestMember('${m.id}')">削除</button></div>`:''}</div>`:`<div class="member growth-click" role="button" tabindex="0" onclick="openGrowthPage('${m.id}')"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':esc(m.role||'メンバー')}</span></div><p>使用武器：${esc(m.weapon||'未登録')}　/　戦力：${Number(m.power||0).toLocaleString()}</p><p class="growth-status">タップして育成状況を確認 →</p>${m.id===user.id?`<div class="actions"><button onclick="event.stopPropagation();openOwnMemberEdit()">自分の情報を編集</button></div>`:isAdmin()?`<div class="actions"><button onclick="event.stopPropagation();editMember('${m.id}')">武器・戦力を編集</button></div>`:''}</div>`).join('')||'<div class="empty">メンバーがいません</div>'}
 function filterMembers(){const q=$('memberSearch').value.toLowerCase();$('memberGrid').innerHTML=memberCards(members.filter(m=>(m.display_name+m.weapon).toLowerCase().includes(q)))}
@@ -1719,6 +1719,117 @@ async function aiApply(){
  finally{aiBusy=false;if(b)b.disabled=false}
 }
 Object.assign(window,{aiCopyPrompt,aiPreview,aiCancel,aiApply});
+
+
+/* Admin-only game member registration comparison. Roster data stays in Supabase. */
+let grView=null;
+const grNorm=s=>String(s??'').normalize('NFKC').trim().toLowerCase();
+const grKana=s=>grNorm(s).replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const grLoose=s=>grKana(s).replace(/[\s@._!~・ー\-]/g,'');
+function grDistance(a,b){
+ let row=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]!==b[j-1]));row=next}
+ return row[b.length];
+}
+function grSimilar(a,b){
+ a=grLoose(a);b=grLoose(b);
+ if(!a||!b)return false;
+ if(a===b)return true;
+ const min=Math.min(a.length,b.length);
+ return min>=3&&(grDistance(a,b)<=1||(min>=3&&a.slice(0,2)===b.slice(0,2)&&grDistance(a,b)<=2));
+}
+function grCompare(entries,accounts,guests){
+ const rows=entries.map((entry,index)=>{
+  const name=String(entry.name||''),alias=String(entry.siteName||''),target=grNorm(alias||name);
+  const exact=accounts.filter(a=>grNorm(a.display_name)===target);
+  const candidates=accounts.filter(a=>grSimilar(name,a.display_name));
+  const guest=guests.some(g=>!g.linked_user_id&&grNorm(g.display_name)===grNorm(name));
+  let status='missing',account=null;
+  if(exact.length===1){account=exact[0];status=account.approval_status==='approved'?'registered':account.approval_status==='pending'?'pending':'review'}
+  else if(exact.length>1||candidates.length||alias)status='review';
+  return {index,name,alias,account,candidates,guest,status};
+ });
+ const used=new Map();
+ for(const row of rows)if(row.account){const id=row.account.id;used.set(id,(used.get(id)||0)+1)}
+ for(const row of rows)if(row.account&&used.get(row.account.id)>1)row.status='review';
+ return rows;
+}
+const grLabels={missing:'未登録候補',review:'要確認',pending:'承認待ち',registered:'登録済み',all:'全員'};
+function grActive(v){return grView===v&&!!$('grPanel')&&$('modal').classList.contains('show')&&isAdmin()&&user?.id===v.userId}
+async function openGameRoster(){
+ if(!isAdmin())return;
+ const v={userId:user.id,filter:'missing',query:'',data:null,entries:[],accounts:[],guests:[]};grView=v;
+ show('<div id="grPanel"><h3>ゲーム内メンバー照合</h3><p class="hint">最新の登録状況を確認中…</p><button onclick="closeDialog()">閉じる</button></div>');
+ try{
+  const [r,p,g,a]=await Promise.all([
+   supabase.from('game_roster').select('entries,updated_at').eq('id',1).single(),
+   supabase.from('profiles').select('id,display_name,approval_status').eq('approval_status','approved'),
+   supabase.from('guest_members').select('id,display_name,linked_user_id'),
+   adminRequest({action:'list_requests'})
+  ]);
+  for(const x of [r,p,g])if(x.error)throw x.error;
+  if(!Array.isArray(a.requests))throw new Error('申請一覧を取得できませんでした。');
+  if(!Array.isArray(r.data?.entries))throw new Error('メンバー名簿を取得できませんでした。');
+  if(!grActive(v))return;
+  v.data=r.data;v.entries=r.data.entries.filter(e=>e&&typeof e.name==='string');
+  v.accounts=[...new Map([...p.data,...a.requests].map(a=>[a.id,a])).values()];v.guests=g.data||[];
+  v.rows=grCompare(v.entries,v.accounts,v.guests);
+  grRender(v);
+ }catch(e){if(grActive(v))$('grPanel').innerHTML='<h3>ゲーム内メンバー照合</h3><p class="error">取得に失敗しました。'+esc(e.message||'通信状態をご確認ください。')+'</p><div class="actions"><button onclick="openGameRoster()">再取得</button><button onclick="closeDialog()">閉じる</button></div>'}
+}
+function grRender(v=grView){
+ if(!grActive(v)||!v.data)return;
+ const count=s=>s==='all'?v.rows.length:v.rows.filter(r=>r.status===s).length;
+ $('grPanel').innerHTML='<h3>ゲーム内メンバー照合</h3><p class="hint">名簿更新：'+esc(new Date(v.data.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}))+'<br>ゲーム名とサイトの登録名を照合します。名前違いは要確認として表示します。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0">'+['all','registered','missing','pending','review'].map(s=>'<button class="'+(v.filter===s?'primary':'gold')+'" onclick="grFilter(\''+s+'\')" aria-pressed="'+(v.filter===s)+'"><b style="font-size:18px">'+count(s)+'</b> '+grLabels[s]+'</button>').join('')+'</div><div class="field"><label for="grSearch">名前検索</label><input id="grSearch" placeholder="ゲーム名・サイト名" value="'+esc(v.query)+'" oninput="grSearchChange(this.value)"></div><div class="actions"><button onclick="grCopy()">表示中の名前をコピー</button><button onclick="openGameRoster()">再照合</button><button class="gold" onclick="grEdit()">名簿を編集</button></div><div id="grRows" style="display:grid;gap:8px;margin:12px 0"></div><button onclick="closeDialog()">閉じる</button>';
+ grRenderRows(v);
+}
+function grVisible(v){const q=grNorm(v.query);return v.rows.filter(r=>(v.filter==='all'||r.status===v.filter)&&(!q||[r.name,r.alias,r.account?.display_name,...r.candidates.map(a=>a.display_name)].some(s=>grNorm(s).includes(q))))}
+function grRenderRows(v=grView){
+ if(!grActive(v)||!$('grRows'))return;
+ $('grRows').innerHTML=grVisible(v).map(r=>{
+  const status=grLabels[r.status],color={missing:'#fca5a5',review:'#fde68a',pending:'#93c5fd',registered:'#86efac'}[r.status];
+  const details=r.account?'サイト名：'+esc(r.account.display_name)+(r.account.approval_status==='rejected'?'（却下済み）':''):r.candidates.length?'一致候補：'+esc(r.candidates.map(a=>a.display_name).join('、')):'一致する登録名なし';
+  return '<div class="member"><div class="member-top"><b style="overflow-wrap:anywhere">'+esc(r.name)+'</b><span class="tag" style="color:'+color+'">'+status+'</span></div><p class="hint" style="overflow-wrap:anywhere">'+details+(r.guest?' / 仮メンバー登録あり':'')+(r.alias?' / 手動指定：'+esc(r.alias):'')+'</p><div class="actions"><button onclick="grLink('+r.index+')">サイト名を指定</button></div></div>';
+ }).join('')||'<p class="hint">該当するメンバーはいません。</p>';
+}
+function grFilter(s){if(!grActive(grView)||!Object.hasOwn(grLabels,s))return;grView.filter=s;grRender()}
+function grSearchChange(q){if(!grActive(grView))return;grView.query=q;grRenderRows()}
+async function grCopy(){if(!grActive(grView))return;const names=grVisible(grView).map(r=>r.name).join('\n');if(!names)return notify('表示中のメンバーはいません。');try{await navigator.clipboard.writeText(names);notify('名前をコピーしました。')}catch{notify('コピーできませんでした。ブラウザの設定をご確認ください。')}}
+function grEdit(){
+ const v=grView;if(!grActive(v))return;
+ $('grPanel').innerHTML='<h3>ゲーム内名簿の編集</h3><p class="hint">1行に1名を入力。退団した人は行を削除、新規加入者は追記してください。サイトのアカウント・出欠データは変更されません。</p><div class="field"><label for="grNames">ゲーム内の名前</label><textarea id="grNames" rows="13" style="width:100%">'+esc(v.entries.map(e=>e.name).join('\n'))+'</textarea></div><p id="grEditError" class="error"></p><div class="actions"><button onclick="grRender()">戻る</button><button class="primary" id="grSaveBtn" onclick="grSaveNames()">名簿を保存</button></div>';
+}
+function grSaveNames(){
+ const v=grView;if(!grActive(v)||!$('grNames'))return;
+ const names=$('grNames').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ if(names.length>500||names.some(s=>s.length>80)||new Set(names.map(grNorm)).size!==names.length){$('grEditError').textContent='500名以内、1名80文字以内、重複なしで入力してください。';return}
+ if(!confirm('ゲーム内名簿を'+names.length+'名に更新しますか？'))return;
+ const old=new Map(v.entries.map(e=>[grNorm(e.name),e]));
+ grSave(v,names.map(name=>({name,...(old.get(grNorm(name))?.siteName?{siteName:old.get(grNorm(name)).siteName}:{})})));
+}
+function grLink(i){
+ const v=grView;if(!grActive(v)||!v.rows[i])return;
+ const r=v.rows[i];
+ $('grPanel').innerHTML='<h3>サイトの登録名を指定</h3><p>ゲーム名：<b>'+esc(r.name)+'</b></p><p class="hint">同一人物だと確認できた場合だけ、サイトの登録名を指定してください。アカウントの変更・作成は行いません。</p><div class="field"><label for="grAlias">サイト登録名</label><select id="grAlias"><option value="">自動照合に戻す</option>'+v.accounts.slice().sort((a,b)=>a.display_name.localeCompare(b.display_name,'ja')).map((a)=>'<option value="'+esc(a.display_name)+'" '+(r.alias===a.display_name?'selected':'')+'>'+esc(a.display_name)+'（'+esc(a.approval_status==='approved'?'登録済み':a.approval_status==='pending'?'承認待ち':'却下済み')+'）</option>').join('')+'</select></div><p id="grEditError" class="error"></p><div class="actions"><button onclick="grRender()">戻る</button><button id="grSaveBtn" class="primary" onclick="grSaveAlias('+i+')">保存</button></div>';
+}
+function grSaveAlias(i){
+ const v=grView;if(!grActive(v)||!v.entries[i]||!$('grAlias'))return;
+ const alias=$('grAlias').value;
+ if(alias&&v.accounts.filter(a=>grNorm(a.display_name)===grNorm(alias)).length!==1){$('grEditError').textContent='登録名が一意ではありません。';return}
+ if(alias&&!confirm('同一人物であることを確認しましたか？'))return;
+ grSave(v,v.entries.map((e,j)=>j===i?{name:e.name,...(alias?{siteName:alias}:{})}:e));
+}
+async function grSave(v,entries){
+ if(!grActive(v)||v.saving)return;
+ v.saving=true;const btn=$('grSaveBtn');if(btn)btn.disabled=true;
+ try{
+  const r=await supabase.from('game_roster').update({entries,updated_at:new Date().toISOString()}).eq('id',1).eq('updated_at',v.data.updated_at).select('entries,updated_at').maybeSingle();
+  if(r.error)throw r.error;if(!r.data)throw new Error('名簿が他の管理者によって更新されたか、権限がありません。再取得してください。');
+  if(grActive(v)){notify('ゲーム内名簿を保存しました。');await openGameRoster()}
+ }catch(e){if(grActive(v)&&$('grEditError'))$('grEditError').textContent=e.message||'保存に失敗しました。'}
+ finally{v.saving=false;if(btn?.isConnected)btn.disabled=false}
+}
+Object.assign(window,{openGameRoster,grFilter,grSearchChange,grCopy,grEdit,grRender,grSaveNames,grLink,grSaveAlias});
 
 function showRefreshError(e){
  console.error(e);
