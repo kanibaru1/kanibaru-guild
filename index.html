@@ -553,7 +553,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 
 
 (function(){
- const catalog=[{"id":"100201","name":"リオレウス","sheet":6,"pos":0},{"id":"110201","name":"プケプケ","sheet":8,"pos":0},{"id":"110701","name":"クルルヤック","sheet":7,"pos":0},{"id":"110101","name":"ドスジャグラス","sheet":7,"pos":1},{"id":"110901","name":"トビカガチ","sheet":10,"pos":0},{"id":"100101","name":"リオレイア","sheet":9,"pos":0,"variants":[0,2]},{"id":"105701","name":"ジンオウガ","sheet":11,"pos":0,"variants":[0,1,2]}];
+ const catalog=[{"id":"100201","name":"リオレウス","sheet":6,"pos":0},{"id":"110201","name":"プケプケ","sheet":8,"pos":0},{"id":"110701","name":"クルルヤック","sheet":7,"pos":0},{"id":"110101","name":"ドスジャグラス","sheet":7,"pos":1},{"id":"110901","name":"トビカガチ","sheet":10,"pos":0},{"id":"100101","name":"リオレイア","sheet":9,"pos":0,"variants":[0,2]},{"id":"105701","name":"ジンオウガ","sheet":11,"pos":0,"variants":[0,1,2]},{"id":"111601","name":"ドドガマル","sheet":12,"pos":0,"variants":[0,1,2]}];
  const byId=new Map(catalog.map(m=>[m.id,m]));
  const defaults=['100201','110201','110701','110101'];
  const key='kanibaru.appearance.monsters.v1';
@@ -567,7 +567,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
  function ensureSheet(n){
    if(sheetState.has(n))return;
    const allSheets=[...new Set(catalog.map(m=>m.sheet))];
-   allSheets.forEach(k=>sheetState.set(k,'loading'));const link=document.createElement('link');link.rel='stylesheet';link.href='./hunter-mascots-v3.css?v=4';
+   allSheets.forEach(k=>sheetState.set(k,'loading'));const link=document.createElement('link');link.rel='stylesheet';link.href='./hunter-mascots-v3.css?v=5';
    link.onload=()=>{allSheets.forEach(k=>sheetState.set(k,'ready'));syncSheets()};link.onerror=()=>{allSheets.forEach(k=>sheetState.set(k,'failed'));syncSheets();if(dialog.open)status('画像を読み込めませんでした。名前で選択できます。')};document.head.append(link);
  }
  function applyPortrait(p,m,slotIndex){p.dataset.kgPortrait=m.id;p.dataset.kgSheet=m.sheet;p.dataset.kgPos=m.variants?poses[slotIndex]:m.pos;p.dataset.kgReady=String(sheetState.get(m.sheet)==='ready')}
