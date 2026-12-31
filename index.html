@@ -502,7 +502,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 <div class="theme-strip"><button type="button" class="theme-quick-button" id="kgThemeQuick" data-kg-theme-toggle aria-label="外観：標準。次のテーマに切り替え">外観：標準 ・ 切替</button></div>
 <section class="guild-monster-shelf" aria-label="ハンターズギルドのミニモンスター"><h2 class="guild-shelf-title">かにばる集会所</h2><div class="guild-monster-row"><button type="button" class="guild-monster-button" data-kg-monster="100201" aria-label="リオレウスをタップして遊ぶ"><span class="guild-monster-figure"><span class="guild-monster-portrait" data-kg-portrait="100201" aria-hidden="true"></span></span><span class="guild-monster-name">リオレウス</span></button><button type="button" class="guild-monster-button" data-kg-monster="110201" aria-label="プケプケをタップして遊ぶ"><span class="guild-monster-figure"><span class="guild-monster-portrait" data-kg-portrait="110201" aria-hidden="true"></span></span><span class="guild-monster-name">プケプケ</span></button><button type="button" class="guild-monster-button" data-kg-monster="110701" aria-label="クルルヤックをタップして遊ぶ"><span class="guild-monster-figure"><span class="guild-monster-portrait" data-kg-portrait="110701" aria-hidden="true"></span></span><span class="guild-monster-name">クルルヤック</span></button><button type="button" class="guild-monster-button" data-kg-monster="110101" aria-label="ドスジャグラスをタップして遊ぶ"><span class="guild-monster-figure"><span class="guild-monster-portrait" data-kg-portrait="110101" aria-hidden="true"></span></span><span class="guild-monster-name">ドスジャグラス</span></button></div><div class="guild-shelf-actions"><button type="button" data-kg-monster-picker>モンスター変更</button></div></section>
 <nav class="nav" id="nav">
-<button class="active" data-page="home">ホーム</button><button data-page="members">メンバー</button><button data-page="attendance">出欠表・予定</button><button data-page="party">PT編成</button><button data-page="arena">使用キャラ</button><button data-page="ownership">キャラ所持率</button><button data-page="theory">絵装理論値</button><button data-page="arenaDetails">今週の対戦情報</button><button data-page="ranking">戦力ランキング</button><button data-page="notices">お知らせ</button><button data-page="board">掲示板</button><button data-page="polls">アンケート</button><button data-page="settings">管理設定</button><button data-page="guide">利用ガイド</button>
+<button class="active" data-page="home">ホーム</button><button data-page="members">メンバー</button><button data-page="attendance">出欠表・予定</button><button data-page="party">PT編成</button><button data-page="arena">使用キャラ</button><button data-page="ownership">キャラ所持率</button><button data-page="theory">絵装理論値</button><button data-page="arenaDetails">今週の対戦情報</button><button data-page="ranking">戦力ランキング</button><button data-page="notices">お知らせ</button><button data-page="board">掲示板</button><button data-page="polls">アンケート</button><button data-page="settings">管理設定</button><button data-page="chatgpt">ChatGPT連携</button><button data-page="guide">利用ガイド</button>
 </nav>
 <section id="app"><section class="auth-card"><h1>かにばる｜ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><h2>かにばるのギルドポータルについて</h2><p>モンハンアウトランダーズで仲間と活動するための非公式ギルド管理サイトです。活動予定から闘技大会の準備まで、メンバー同士で情報を共有できます。</p><h3>出欠管理・闘技場PT編成</h3><p>活動日の出欠を登録し、参加メンバーで4人のパーティを編成できます。闘技大会の第1〜4戦の使用予定キャラや、モンスターの弱点・武器ボーナスを確認できます。</p><h3>キャラ育成・絵装理論値</h3><p>心得の凸状況、銘刻、絵装の評価を登録し、キャラの所持状況や育成状況を共有できます。絵装理論値ではLv.1とLv.10の能力値を比較できます。</p><p class="hint">メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><p class="hint">登録済みのメンバーはログインボタンから利用できます。</p><noscript><p>ログイン・ギルド管理機能にはJavaScriptが必要です。</p></noscript></section></section>
 <footer>© かにばる Guild Portal · Supabase共有版 · スマートフォン対応</footer>
@@ -718,7 +718,8 @@ const items=[
 ['ギルド掲示板','掲示板では攻略情報・募集・質問・雑談を投稿できます。スレッドを開いて返信、画像添付、いいねができます。自分の投稿は編集・削除でき、管理者は固定や削除ができます。未読はスレッドを開くと解除されます。'],
 ['お知らせ・プッシュ通知','管理設定から通知を受け取るを選び、ブラウザの通知を許可してください。AndroidではChromeでの通知許可も確認してください。'],
 ['Discord連携','管理設定のDiscord連携設定で連携コードを発行し、かにばるのDiscordサーバーで /連携 を実行します。コードは10分間有効です。連携後は /育成、/出欠、/闘技場 などが利用できます。一般メンバーは自分の情報だけを変更できます。'],
-['困ったとき','パスワードを忘れた場合は、ギルド管理者に再設定を依頼してください。表示が更新されない場合は画面を再読み込みしてください。']
+['ChatGPT連携','メニューのChatGPT連携で指示文をコピーし、ChatGPTから返されたJSONを貼り付けます。変更内容を確認して保存すると登録が更新されます。サイト改修の提案は開発用指示文とGitHubの変更申請をご利用ください。'],
+ ['困ったとき','パスワードを忘れた場合は、ギルド管理者に再設定を依頼してください。表示が更新されない場合は画面を再読み込みしてください。']
 ];
 return '<section class="panel guide-page"><div class="workspace-head"><h2>利用ガイド</h2><button onclick="go(\'home\')">ホームへ</button></div><p class="hint">かにばるのサイトを使う手順</p>'+items.map((it,i)=>'<details class="workspace-fold" '+(i===0?'open':'')+'><summary>'+esc(it[0])+'</summary><div class="workspace-fold-body"><p>'+esc(it[1])+'</p></div></details>').join('')+(isAdmin()?'<details class="workspace-fold"><summary>管理者向け：承認・バックアップ</summary><div class="workspace-fold-body"><p>管理設定の「登録申請」でギルドメンバー本人か確認して承認します。「バックアップ」で運用データの保存とJSONダウンロードができます。バックアップは外部に公開しないでください。「編集履歴」では操作したメンバー・日時・変更前後の情報を確認できます。</p></div></details>':'')+'</section>'}
 let adminToolBusy=false;
@@ -1043,11 +1044,12 @@ function render(){
  window.updatePwaInstallVisibility?.(page);
  if(!user){$('userLabel').textContent='';$('loginBtn').textContent='ログイン';$('loginBtn').onclick=()=>openAuth('login');$('app').innerHTML=page==='guide'?guideMarkup():authGate();return}
  if(!profile){$('app').innerHTML='<div class="panel">プロフィールを準備しています。数秒後に再読み込みしてください。</div>';return}
+ if(page==='chatgpt'){if(!aiAllowed()){$('app').innerHTML='<section class="panel">登録承認後にご利用ください。</section>';return}renderAiPage();return}
  if(page==='guide'){$('app').innerHTML=guideMarkup();return}
  if(page==='board'){boardRender();return}
  if(page==='polls'){pollRender();return}
  const count=members.length,accounts=members.filter(m=>!m.is_guest),avg=accounts.length?Math.round(accounts.reduce((s,m)=>s+Number(m.power||0),0)/accounts.length):0;
- if(page==='home')$('app').innerHTML=`${dashboardMarkup()}<div class="stats"><div class="stat"><small>登録メンバー</small><strong>${count} 人</strong></div><div class="stat"><small>活動予定</small><strong>${activities.length} 件</strong></div><div class="stat"><small>平均戦力</small><strong>${avg.toLocaleString()}</strong></div><div class="stat"><small>お知らせ</small><strong>${notices.length} 件</strong></div></div><section class="panel"><h2>📢 最新のお知らせ</h2>${notices.slice(0,3).map(n=>`<div class="notice"><span class="tag">${esc(n.category)}</span><small class="muted"> ${fmtDate(n.created_at?.slice(0,10))}</small><b>　${esc(n.title)}</b><p>${esc(n.body)}</p></div>`).join('')||'<div class="empty">お知らせはありません</div>'}</section><section class="panel"><h2>🗓 次回の活動予定</h2>${sortedActivities().filter(a=>a.event_date>=japanDate()).slice(0,3).map(e=>`<div class="notice"><b>${esc(e.title)}</b><p>${fmtDate(e.event_date)} ・ ${esc(e.details)}</p></div>`).join('')||'<div class="empty">予定はまだ登録されていません</div>'}</section>`;
+ if(page==='home')$('app').innerHTML=`${dashboardMarkup()}<section class="panel"><div class="workspace-head"><h2>ChatGPT連携</h2><button class="primary" onclick="go('chatgpt')">開く</button></div><p class="hint">育成・出欠・PT編成をチャッピーに相談して更新できます。</p></section><div class="stats"><div class="stat"><small>登録メンバー</small><strong>${count} 人</strong></div><div class="stat"><small>活動予定</small><strong>${activities.length} 件</strong></div><div class="stat"><small>平均戦力</small><strong>${avg.toLocaleString()}</strong></div><div class="stat"><small>お知らせ</small><strong>${notices.length} 件</strong></div></div><section class="panel"><h2>📢 最新のお知らせ</h2>${notices.slice(0,3).map(n=>`<div class="notice"><span class="tag">${esc(n.category)}</span><small class="muted"> ${fmtDate(n.created_at?.slice(0,10))}</small><b>　${esc(n.title)}</b><p>${esc(n.body)}</p></div>`).join('')||'<div class="empty">お知らせはありません</div>'}</section><section class="panel"><h2>🗓 次回の活動予定</h2>${sortedActivities().filter(a=>a.event_date>=japanDate()).slice(0,3).map(e=>`<div class="notice"><b>${esc(e.title)}</b><p>${fmtDate(e.event_date)} ・ ${esc(e.details)}</p></div>`).join('')||'<div class="empty">予定はまだ登録されていません</div>'}</section>`;
  if(page==='members')$('app').innerHTML=`<section class="panel"><div class="member-top"><h2>👥 メンバー一覧</h2>${isAdmin()?'<button class="primary" onclick="addGuestForm()">＋ 名前だけのメンバー追加</button>':''}</div><p class="hint">👤 仮メンバー＝まだサイトのアカウントを持っていないメンバーです。</p><div class="toolbar"><input id="memberSearch" placeholder="名前・武器で検索" oninput="filterMembers()"></div><div class="grid" id="memberGrid">${memberCards(members)}</div></section>`;
 
 
@@ -1609,6 +1611,114 @@ async function discordChangeLink(action){
 async function copyDiscordCode(){const v=$('discordCode');if(!v)return;v.select();try{await navigator.clipboard.writeText(v.value);$('discordLinkMessage').textContent='コードをコピーしました。'}catch{$('discordLinkMessage').textContent='選択したコードを長押ししてコピーしてください。'}}
 async function discordRegisterCommands(){if(!isAdmin()||discordLinkBusy)return;const msg=$('discordLinkMessage');if(!msg)return;discordLinkBusy=true;msg.textContent='Discordへ登録中…';try{const d=await discordSiteRequest('register');if(msg.isConnected)msg.textContent='コマンド '+d.count+' 件を登録しました。Discordで /ヘルプ を試してください。'}catch(e){if(msg.isConnected)msg.textContent=e.message}finally{discordLinkBusy=false}}
 Object.assign(window,{openDiscordLink,discordChangeLink,copyDiscordCode,discordRegisterCommands});
+
+
+/* ChatGPT copy-and-review bridge. No AI API or credentials are involved. */
+let aiDraft=null,aiBusy=false;
+const aiRepo='https://github.com/kanibaru1/kanibaru-guild';
+function aiAllowed(){return !!user&&profile?.id===user.id&&profile.approval_status==='approved'}
+function aiPrompt(){
+ return [
+ 'あなたは「かにばる」ギルド管理サイトの操作補助です。ユーザーの日本語の依頼から、次のいずれかのJSONオブジェクトを1件だけ生成してください。実際の更新はユーザーがサイトで確認・保存します。実行したと主張しないでください。',
+ '不明な項目・キャラ名・日付・PT名は質問し、推測しない。日付は日本時間の YYYY-MM-DD。指定されていないフィールドは省略（空文字にしない）。パスワード、トークン、個人情報を要求しない。返答はJSONのみ（コードブロック可）。',
+ '育成: {"type":"growth","character":"ユーミア","kokoro":"3凸","meikoku":"全銘刻","esou":"◎"}。character必須。kokoro/meikoku/esouの最低1つを指定。所持だけ追加するなら {"type":"growth","character":"ユーミア"}。心得: '+GROWTH_KOKORO.join('、')+'。絵装: '+GROWTH_ESOU.join('、')+'。銘刻は40文字以内。管理者のみ他人の表示名を member に指定可能。本人はmemberを省略。',
+ '出欠: {"type":"attendance","date":"'+japanDate()+'","event":"闘技場","status":"参加"}。date必須、同じ日に複数の予定がある場合eventに正確な予定名を指定。statusは参加・未定・不参加のいずれか。管理者のみ他人の表示名をmemberに指定可能。',
+ '新規PT: {"type":"party_create","name":"チーム名","members":["名前A","名前B","名前C","名前D"],"memo":"作戦メモ"}。メンバーは正確な表示名（自分は「自分」と指定可能）1〜4名。',
+ 'PT編集: {"type":"party_update","name":"現在のPT名","members":["名前A","名前B"],"memo":"作戦メモ","new_name":"新しいPT名"}。変更する項目のみ指定、name必須。PTは開催日別ではなく共有の現行PT。削除・権限変更・登録承認などは対象外。',
+ '登録可能なキャラ: '+ARENA_CHARACTERS.map(c=>c.name).join('、'),
+ 'ユーザーの依頼: （ここに依頼を書いてください）'
+ ].join('\n');
+}
+const aiDevPrompt='かにばるギルド管理サイト '+aiRepo+' の改善に協力してください。最初に公開リポジトリを調べ、要望・変更範囲・テスト方法を整理してください。自分のGitHubアカウントのForkと作業ブランチで変更し、元リポジトリのmain宛てにPull Requestを作成してください。mainへ直接書き込まない、DB本番変更・秘密情報の取得や公開をしない、他人のデザインやゲーム素材の複製をしない。既存機能・スマホ表示・権限・監査履歴を維持し、テストと変更概要をPRに記載してください。画像は利用できる権利を持つものか独自作品のみ。管理者のレビュー・承認後に公開します。要望: ';
+function aiPageMarkup(){
+ return '<section class="panel guild-workspace"><div class="workspace-head"><h2>ChatGPT連携</h2><button onclick="go(\'home\')">ホームへ</button></div><p class="hint">無料版ChatGPTでも利用できるコピー・確認方式です。ChatGPTへのログインや利用上限は各自のアカウントに準じます。サイトからAIへ自動送信しません。</p><div class="member" style="margin:12px 0"><h3>1. チャッピーに依頼する</h3><p>専用の指示文をコピーしてChatGPTに貼り付け、最後に「ユーミアを3凸にして」「明日の闘技場に参加」などの依頼を追加してください。</p><div class="actions"><button class="primary" onclick="aiCopyPrompt(\'operation\')">指示文をコピー</button><a class="gold" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTを開く ↗</a></div></div><div class="member" style="margin:12px 0"><h3>2. 変更を確認して反映</h3><p>返ってきたJSONを貼り付けて、変更案を確認してください。自分の育成・出欠、共有PTの作成と編集に対応しています。'+(isAdmin()?' 管理者は他の登録メンバーの育成・出欠も変更できます。':'')+'</p><label for="aiInput">ChatGPTの返答</label><textarea id="aiInput" rows="6" maxlength="12000" style="font-family:monospace;font-size:16px" placeholder=\'{"type":"growth","character":"ユーミア","kokoro":"3凸"}\'></textarea><div class="actions"><button class="primary" onclick="aiPreview()">変更案を確認</button></div><details class="workspace-fold"><summary>自分の育成状況をChatGPTに相談する</summary><div class="workspace-fold-body"><p class="hint">自分の登録済み育成データだけをコピーできます。必要な場合だけ自分でChatGPTに共有してください。</p><button onclick="aiCopyPrompt(\'mygrowth\')">自分の育成状況をコピー</button></div></details></div><div class="member" style="margin:12px 0"><h3>サイトの改善に参加する</h3><p>新機能やイラストの追加・不具合修正はGitHubで変更案を提出します。自分のGitHubアカウントでForkし、Pull Requestを作成してください。管理者の確認後に公開されます。ChatGPTのGitHub操作の可否は利用プラン・権限により異なります。</p><div class="actions"><button class="gold" onclick="aiCopyPrompt(\'development\')">開発用指示文をコピー</button><a href="'+aiRepo+'/fork" target="_blank" rel="noopener noreferrer">GitHubでFork ↗</a><a href="'+aiRepo+'/pulls" target="_blank" rel="noopener noreferrer">変更申請・確認 ↗</a><a href="'+aiRepo+'/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">開発ガイド ↗</a></div></div><p class="hint" id="aiMessage" role="status" aria-live="polite"></p></section>';
+}
+function renderAiPage(){const previous=$('aiInput'),raw=previous?.dataset.actor===user.id?previous.value:'';if(previous&&previous.dataset.actor===user.id)return;$('app').innerHTML=aiPageMarkup();$('aiInput').dataset.actor=user.id;$('aiInput').value=raw}
+async function aiCopyPrompt(mode){
+ if(!aiAllowed())return notify('承認済みアカウントでログインしてください。');
+ let value=mode==='development'?aiDevPrompt:mode==='mygrowth'?'私の育成状況（かにばる、本人が共有したデータ）:\n'+JSON.stringify(growthList(growthRecords.find(x=>x.user_id===user.id)).map(c=>({name:c.name,kokoro:c.kokoro,meikoku:c.meikoku,esou:c.esou})),null,2):aiPrompt();
+ try{await navigator.clipboard.writeText(value);notify('コピーしました。ChatGPTに貼り付けてください。')}catch{show('<h3>指示文をコピー</h3><textarea id="aiCopyText" readonly rows="12">'+esc(value)+'</textarea><p class="hint">テキストを長押しして全選択・コピーしてください。</p><button onclick="closeDialog()">閉じる</button>');$('aiCopyText')?.select()}
+}
+function aiError(t){throw new Error(t)}
+function aiText(v,label,max=80){if(typeof v!=='string'||!v.trim()||v.trim().length>max)aiError(label+'を1〜'+max+'文字で指定してください。');return v.trim()}
+function aiKeys(o,allowed){if(Object.keys(o).some(k=>!allowed.includes(k)))aiError('未対応の項目が含まれています。指示文を確認してください。')}
+function aiNorm(v){return String(v??'').normalize('NFKC').trim().toLowerCase()}
+function aiUnique(list,match,label){const a=list.filter(match);if(a.length!==1)aiError(label+(a.length?'が複数あります。正確な名前を確認してください。':'が見つかりません。'));return a[0]}
+function aiMember(v,guest=false){
+ if(v===undefined||v==='自分')return profile;
+ const name=aiText(v,'メンバー名',40);
+ return aiUnique(members.filter(m=>m.is_guest?guest:m.approval_status==='approved'),m=>aiNorm(m.display_name)===aiNorm(name),'メンバー「'+name+'」')
+}
+function aiTarget(o){
+ const m=aiMember(o.member,false);
+ if(!m||m.is_guest||(!isAdmin()&&m.id!==user.id))aiError('他の人の情報を変更できるのは管理者だけです。');
+ return m;
+}
+function aiParse(raw){
+ if(typeof raw!=='string'||raw.length>12000)aiError('変更案が長すぎます。');
+ let s=raw.trim();const fenced=s.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);if(fenced)s=fenced[1];
+ let o;try{o=JSON.parse(s)}catch{aiError('JSON部分だけを貼り付けてください。')}
+ if(!o||typeof o!=='object'||Array.isArray(o))aiError('1件のJSONオブジェクトを貼り付けてください。');
+ return o;
+}
+function aiPlan(o){
+ if(!aiAllowed())aiError('承認済みアカウントでログインしてください。');
+ if(o.type==='growth'){
+  aiKeys(o,['type','member','character','kokoro','meikoku','esou']);
+  const m=aiTarget(o),name=aiText(o.character,'キャラ名'),c=aiUnique(ARENA_CHARACTERS,x=>aiNorm(x.name)===aiNorm(name),'キャラ「'+name+'」'),rec=growthRecords.find(x=>x.user_id===m.id);
+  const rows=growthList(rec).map(x=>({...x})),matches=rows.filter(x=>aiNorm(x.name)===aiNorm(c.name));if(matches.length>1)aiError('重複登録があります。通常の育成画面から確認してください。');
+  const old=matches[0],next={...(old||{name:c.name,kokoro:'',meikoku:'',esou:''})};
+  if(Object.hasOwn(o,'kokoro')){if(typeof o.kokoro!=='string'||!['',...GROWTH_KOKORO].includes(growthKokoro(o.kokoro)))aiError('心得は無凸〜5凸・完凸から指定してください。');next.kokoro=growthKokoro(o.kokoro)}
+  if(Object.hasOwn(o,'meikoku')){if(typeof o.meikoku!=='string'||o.meikoku.trim().length>40)aiError('銘刻は40文字以内で指定してください。');next.meikoku=o.meikoku.trim()}
+  if(Object.hasOwn(o,'esou')){if(typeof o.esou!=='string'||!['',...GROWTH_ESOU].includes(growthEsou(o.esou)))aiError('絵装は◎・〇・△・✕から指定してください。');next.esou=growthEsou(o.esou)}
+  if(old){if(JSON.stringify(old)===JSON.stringify(next))aiError('変更の必要はありません。');rows[rows.indexOf(old)]=next}else{if(rows.length>=20)aiError('登録は20体までです。');rows.push(next)}
+  const desc=x=>x?['心得 '+(x.kokoro||'未設定'),'銘刻 '+(x.meikoku||'未設定'),'絵装 '+(x.esou||'未設定')].join(' / '):'未登録';
+  return {type:o.type,actor:user.id,member:m.id,exists:!!rec,version:rec?.updated_at??null,rows,title:m.display_name+'：'+c.name,before:desc(old),after:desc(next)};
+ }
+ if(o.type==='attendance'){
+  aiKeys(o,['type','member','date','event','status']);const m=aiTarget(o),date=aiText(o.date,'日付',10);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))aiError('日付はYYYY-MM-DDで指定してください。');
+  const event=o.event===undefined?null:aiText(o.event,'活動名',120);
+  const a=aiUnique(activities,x=>x.event_date===date&&(!event||aiNorm(x.title)===aiNorm(event)),date+'の活動予定');
+  if(typeof o.status!=='string')aiError('出欠を指定してください。');const status=o.status==='欠席'?'不参加':o.status==='出席'?'参加':o.status;if(!ATT_STATES.some(x=>x.value===status))aiError('参加・未定・不参加を指定してください。');
+  const old=attendance.find(x=>x.activity_id===a.id&&x.member_id===m.id);if(old?.status===status)aiError('すでに同じ出欠が登録されています。');
+  return {type:o.type,actor:user.id,member:m.id,event:a.id,exists:!!old,version:old?.updated_at??null,status,title:m.display_name+'：'+date+' '+a.title,before:old?.status||'未回答',after:status};
+ }
+ if(o.type==='party_create'||o.type==='party_update'){
+  const create=o.type==='party_create';aiKeys(o,create?['type','name','members','memo']:['type','name','members','memo','new_name']);
+  const name=aiText(o.name,'PT名'),p=create?null:aiUnique(parties,x=>aiNorm(x.name)===aiNorm(name),'PT「'+name+'」');
+  const newName=o.new_name===undefined?name:aiText(o.new_name,'新しいPT名');if(parties.some(x=>x.id!==p?.id&&aiNorm(x.name)===aiNorm(newName)))aiError('同じ名前のPTがあります。');
+  let ids=p?.member_ids||[];if(o.members!==undefined){if(!Array.isArray(o.members)||o.members.length<1||o.members.length>4)aiError('PTは1〜4人を指定してください。');ids=o.members.map(n=>{if(typeof n!=='string')aiError('正確なメンバー名を指定してください。');return aiMember(n,true).id})}
+  if(!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!members.some(m=>m.id===id)))aiError('有効なメンバーを重複なしで1〜4人指定してください。');
+  if(ids.some(id=>parties.some(x=>x.id!==p?.id&&(x.member_ids||[]).includes(id))))aiError('別のPTに配置済みのメンバーがいます。先にPT編成画面で確認してください。');
+  let memo=p?.memo||'';if(Object.hasOwn(o,'memo')){if(typeof o.memo!=='string'||o.memo.length>1000)aiError('メモは1000文字以内で指定してください。');memo=o.memo.trim()}
+  const desc=(n,i,m)=>n+' / '+i.map(id=>members.find(x=>x.id===id)?.display_name||'不明').join('、')+' / メモ：'+(m||'なし');
+  const values={name:newName,member_ids:ids,memo};
+  if(p&&p.name===newName&&JSON.stringify(p.member_ids)===JSON.stringify(ids)&&(p.memo||'')===memo)aiError('変更の必要はありません。');
+  return {type:o.type,actor:user.id,id:p?.id||null,old:p?{name:p.name,member_ids:p.member_ids,memo:p.memo}:null,values,title:create?'新規PT作成':'共有PT編集',before:p?desc(p.name,p.member_ids,p.memo):'未作成',after:desc(newName,ids,memo)};
+ }
+ aiError('対応していない操作です。育成・出欠・PTの作成または編集を指定してください。')
+}
+async function aiPreview(){
+ if(aiBusy||!aiAllowed())return;const raw=$('aiInput')?.value||'';aiBusy=true;aiDraft=null;
+ try{const o=aiParse(raw);await refreshAll();const p=aiPlan(o);aiDraft={o,p,raw};show('<h3>変更内容を確認</h3><p><b>'+esc(p.title)+'</b></p><div class="member"><small class="muted">変更前</small><p style="overflow-wrap:anywhere;white-space:pre-wrap">'+esc(p.before)+'</p></div><div class="member" style="margin-top:8px"><small class="muted">変更後</small><p style="overflow-wrap:anywhere;white-space:pre-wrap">'+esc(p.after)+'</p></div><p class="hint">保存を押すまでデータは変更されません。</p><div id="aiApplyMessage" class="error" role="status"></div><div class="dialog-foot"><button onclick="aiCancel()">キャンセル</button><button id="aiApplyButton" class="primary" onclick="aiApply()">確認して保存</button></div>')}catch(e){notify(e.message||String(e));if($('aiInput'))$('aiInput').value=raw}finally{aiBusy=false}
+}
+function aiCancel(){if(aiBusy)return;const raw=aiDraft?.raw;aiDraft=null;close();if($('aiInput')&&raw)$('aiInput').value=raw}
+async function aiApply(){
+ if(aiBusy||!aiDraft||!aiAllowed())return;aiBusy=true;const d=aiDraft,b=$('aiApplyButton');if(b)b.disabled=true;let saved=false;
+ try{
+  await refreshAll();const p=aiPlan(d.o);if(JSON.stringify(p)!==JSON.stringify(d.p))aiError('確認後にデータが変わりました。変更案を作り直してください。');
+  let q;const now=new Date().toISOString();
+  if(p.type==='growth'){const v={characters:p.rows,updated_at:now};q=p.exists?supabase.from('member_growth').update(v).eq('user_id',p.member):supabase.from('member_growth').insert({user_id:p.member,...v});if(p.exists)q=p.version?q.eq('updated_at',p.version):q.is('updated_at',null);q=q.select('user_id')}
+  else if(p.type==='attendance'){const v={status:p.status,updated_at:now};q=p.exists?supabase.from('attendance').update(v).eq('activity_id',p.event).eq('member_id',p.member):supabase.from('attendance').insert({activity_id:p.event,member_id:p.member,...v});if(p.exists)q=p.version?q.eq('updated_at',p.version):q.is('updated_at',null);q=q.select('member_id')}
+  else if(p.type==='party_create'){q=supabase.from('guild_parties').insert({...p.values,created_by:user.id}).select('id')}
+  else if(p.type==='party_update'){q=supabase.from('guild_parties').update(p.values).eq('id',p.id).eq('name',p.old.name).eq('member_ids','{'+p.old.member_ids.join(',')+'}');q=p.old.memo===null?q.is('memo',null):q.eq('memo',p.old.memo);q=q.select('id')}
+  const {data,error}=await q;if(error)throw error;if(!data?.length)aiError('保存できませんでした。変更案を作り直してください。');
+  saved=true;aiDraft=null;close();if($('aiInput'))$('aiInput').value='';await refreshAll();notify('変更を保存しました。')
+ }catch(e){if(saved){notify('保存は完了しました。再読み込みして確認してください。')}else{aiDraft=null;close();if($('aiInput'))$('aiInput').value=d.raw;notify('保存結果を確認してください：'+(e.message||e))}}
+ finally{aiBusy=false;if(b)b.disabled=false}
+}
+Object.assign(window,{aiCopyPrompt,aiPreview,aiCancel,aiApply});
 
 function showRefreshError(e){
  console.error(e);
