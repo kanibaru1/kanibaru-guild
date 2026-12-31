@@ -304,6 +304,10 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 
 .board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.board-head h2{margin:0}.board-search{display:flex;gap:8px;margin:14px 0}.board-search input{min-width:0;flex:1}.board-categories{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.board-categories button{padding:8px 12px;font-size:13px;border-radius:20px}.board-categories button.active{background:var(--pink);color:#23111b;border-color:var(--pink);font-weight:700}.board-list{display:grid;gap:10px}.board-card{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}.board-card.is-pinned{border-color:var(--gold)}.board-card-title{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 0;font-size:17px;line-height:1.5;font-weight:750;overflow-wrap:anywhere}.board-card-title:hover{color:var(--pink)}.board-meta,.board-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}.board-meta{margin-top:8px}.board-actions{margin-top:10px}.board-actions button{padding:8px 11px;font-size:13px}.board-actions .liked{border-color:var(--pink);color:var(--pink)}.board-cat{font-size:12px;padding:4px 9px;border-radius:8px;background:#45302e;color:#f8dca0;border:1px solid #795d42;font-weight:700}.board-cat[data-cat="攻略情報"]{background:#21394a;color:#b9daee;border-color:#527489}.board-cat[data-cat="募集"]{background:#48351e;color:#f9d78a;border-color:#97723b}.board-cat[data-cat="質問"]{background:#273f36;color:#b7e5ca;border-color:#558674}.board-cat[data-cat="雑談"]{background:#473049;color:#e5bae7;border-color:#8a6490}.board-unread{color:#28111a;background:var(--pink);font-size:11px;border-radius:8px;font-weight:800;padding:3px 7px}.board-pin{color:var(--gold);font-size:12px;font-weight:700}.board-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;margin:8px 0;font-size:14px}.board-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted)}.board-photo{display:block;max-width:100%;max-height:450px;object-fit:contain;border-radius:10px;margin:10px 0;border:1px solid var(--line)}.board-replies{display:grid;gap:9px;margin:12px 0}.board-reply{padding:12px;border-left:3px solid var(--line);background:#21151e;border-radius:9px;min-width:0}.board-pagination{display:flex;justify-content:center;gap:8px;align-items:center;margin:16px 0}.board-form textarea{min-height:130px;resize:vertical}.board-form input[type=file]{width:100%;font-size:13px}.board-form input[type=checkbox]{width:auto}.board-detail-heading{overflow-wrap:anywhere;margin:8px 0 10px}.board-list button:focus-visible,.board-actions button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}@media(max-width:420px){.board-head .primary{padding:10px 12px}.board-card{padding:11px}.board-search button{padding:10px}.board-actions{gap:6px}}
 
+
+/* Personal dashboard and polls */
+.dash-panel{padding:18px;overflow:hidden}.dash-welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}.dash-welcome h1{font-size:clamp(21px,5vw,29px);margin:4px 0 0;overflow-wrap:anywhere}.dash-welcome small{color:var(--pink);font-weight:700}.dash-refresh{white-space:nowrap;font-size:12px;padding:8px 10px}.dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dash-card{border:1px solid var(--line);border-radius:15px;background:#301b29;padding:12px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px}.dash-card small{color:var(--muted);font-size:12px}.dash-card strong{font-size:19px;line-height:1.4;overflow-wrap:anywhere}.dash-card button{width:100%;margin-top:auto;font-size:13px;padding:9px 7px}.dash-card .matrix-result{font-size:12px}.dash-event-title{font-size:14px;overflow-wrap:anywhere;line-height:1.45}.dash-pt-names{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.dash-section{margin-top:16px;border:1px solid var(--line);border-radius:15px;padding:13px;background:#24151f}.dash-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.dash-section-head h3{margin:0;font-size:16px}.dash-section-head button{font-size:12px;padding:8px 10px;white-space:nowrap}.dash-rounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.dash-round{background:#1d1119;border:1px solid #543445;border-radius:11px;text-align:center;padding:8px 4px;display:grid;justify-items:center;align-content:start;gap:5px;min-width:0}.dash-round small{color:var(--muted);font-size:11px}.dash-round .arena-avatar,.dash-round .dash-empty-avatar{width:47px;height:47px;max-width:100%;border-radius:50%;display:grid;place-items:center}.dash-empty-avatar{background:#392934;color:var(--muted);border:1px dashed var(--line);font-size:22px}.dash-round b{font-size:11px;line-height:1.35;overflow-wrap:anywhere}.dash-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.dash-counts button{display:grid;justify-items:center;gap:4px;min-width:0;padding:10px 4px;background:#301b29}.dash-counts b{font-size:23px;color:var(--pink)}.dash-counts small{font-size:11px;overflow-wrap:anywhere;color:var(--muted)}.dash-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dash-quick button{flex:1;white-space:nowrap;font-size:13px}.poll-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.poll-header h2{margin:0}.poll-list{display:grid;gap:13px;margin-top:16px}.poll-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.poll-card h3{font-size:18px;margin:8px 0;overflow-wrap:anywhere}.poll-card .poll-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px}.poll-meta{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.poll-status{font-size:12px;font-weight:700;background:#203a30;color:#b8ebce;padding:4px 8px;border-radius:8px}.poll-status.closed{background:#3b3034;color:#d0c1c7}.poll-option{display:block;position:relative;padding:11px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#21151e;overflow:hidden;cursor:pointer}.poll-option.selected{border-color:var(--pink)}.poll-opt-line{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:14px;position:relative}.poll-opt-name{flex:1;min-width:0;overflow-wrap:anywhere}.poll-opt-line input[type=radio]{width:18px;height:18px;flex:0 0 auto;accent-color:var(--pink)}.poll-opt-line small{white-space:nowrap;color:var(--muted);font-size:12px}.poll-bar{height:6px;background:#4b3441;border-radius:8px;overflow:hidden;margin-top:8px}.poll-bar span{display:block;background:linear-gradient(90deg,var(--pink),var(--gold));height:100%;border-radius:8px}.poll-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.poll-actions button{font-size:13px;padding:9px 11px}.poll-actions .primary{flex:1}.poll-form textarea{resize:vertical}.poll-filter{display:flex;gap:8px;margin-top:14px}.poll-filter button{font-size:13px}.poll-form .field{margin:12px 0}.poll-form input[type=datetime-local]{min-width:0;max-width:100%}@media(max-width:360px){.dash-panel{padding:12px}.dash-card{padding:9px}.dash-round .arena-avatar,.dash-round .dash-empty-avatar{width:38px;height:38px}.dash-counts small{font-size:10px}}
+
 </style>
 
 <script>
@@ -352,7 +356,7 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 <header><div class="brand"><div class="crest"><img src="./image_7937c46c.jpg" alt="かにばる ギルドロゴ"></div><div><small>HUNTING GUILD</small><b>かにばる</b></div></div><div style="display:flex;align-items:center;gap:10px"><span id="userLabel" class="statusline"></span><button id="loginBtn" onclick="openAuth()">ログイン</button></div></header>
 <main class="wrap"><section id="pwaInstallPanel" class="pwa-install" aria-label="アプリの追加" hidden><div class="pwa-install-main"><img src="./icon-192.png" alt="" width="38" height="38"><div><b>かにばるアプリ</b><small>ホーム画面からすぐに開く</small></div><button class="gold" id="pwaInstallButton" type="button">アプリを追加</button></div><p id="pwaInstallStatus" role="status" class="hint" hidden></p></section>
 <nav class="nav" id="nav">
-<button class="active" data-page="home">ホーム</button><button data-page="members">メンバー</button><button data-page="attendance">出欠表・予定</button><button data-page="party">PT編成</button><button data-page="arena">使用キャラ</button><button data-page="ownership">キャラ所持率</button><button data-page="theory">絵装理論値</button><button data-page="arenaDetails">今週の対戦情報</button><button data-page="ranking">戦力ランキング</button><button data-page="notices">お知らせ</button><button data-page="board">掲示板</button><button data-page="settings">管理設定</button><button data-page="guide">利用ガイド</button>
+<button class="active" data-page="home">ホーム</button><button data-page="members">メンバー</button><button data-page="attendance">出欠表・予定</button><button data-page="party">PT編成</button><button data-page="arena">使用キャラ</button><button data-page="ownership">キャラ所持率</button><button data-page="theory">絵装理論値</button><button data-page="arenaDetails">今週の対戦情報</button><button data-page="ranking">戦力ランキング</button><button data-page="notices">お知らせ</button><button data-page="board">掲示板</button><button data-page="polls">アンケート</button><button data-page="settings">管理設定</button><button data-page="guide">利用ガイド</button>
 </nav>
 <section id="app"><section class="auth-card"><h1>かにばる｜ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><h2>かにばるのギルドポータルについて</h2><p>モンハンアウトランダーズで仲間と活動するための非公式ギルド管理サイトです。活動予定から闘技大会の準備まで、メンバー同士で情報を共有できます。</p><h3>出欠管理・闘技場PT編成</h3><p>活動日の出欠を登録し、参加メンバーで4人のパーティを編成できます。闘技大会の第1〜4戦の使用予定キャラや、モンスターの弱点・武器ボーナスを確認できます。</p><h3>キャラ育成・絵装理論値</h3><p>心得の凸状況、銘刻、絵装の評価を登録し、キャラの所持状況や育成状況を共有できます。絵装理論値ではLv.1とLv.10の能力値を比較できます。</p><p class="hint">メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><p class="hint">登録済みのメンバーはログインボタンから利用できます。</p><noscript><p>ログイン・ギルド管理機能にはJavaScriptが必要です。</p></noscript></section></section>
 <footer>© かにばる Guild Portal · Supabase共有版 · スマートフォン対応</footer>
@@ -422,7 +426,7 @@ async function submitAuth(mode){
   if(data?.session?.access_token&&data?.session?.refresh_token){
    const {error:sessionError}=await supabase.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
    if(sessionError)throw sessionError;
-   close();await refreshAll();
+   close();go('home');await refreshAll();
   }else{
    close();notify(data?.created?'登録しました。ログインできない場合は、登録したユーザー名とパスワードでもう一度お試しください。':'処理が完了しました。ログイン画面からお試しください。');
   }
@@ -466,6 +470,8 @@ const items=[
 ['闘技場：使用予定キャラ','使用キャラから第1〜4戦のキャラをアイコンで選択し、保存します。今週の対戦情報では弱点・武器ボーナス・環境生態を確認できます。情報が変わったら承認済みメンバーが更新できます。'],
 ['PT編成','開催日を選び、新規PTで最大4人を選択します。未配置の出席者から自動編成の候補も作れます。編成を編集からPT専用メモを保存でき、PTは画像保存で共有できます。承認済みメンバー全員が編成を編集できます。削除は作成者と管理者のみ可能です。'],
 ['メンバー・育成状況','メンバー一覧で名前をタップすると育成状況を確認できます。自分のページで「キャラ追加」を押してアイコンから選択し、心得の凸状況・銘刻・絵装評価を登録します。キャラ所持率一覧では育成登録者数とメンバー別の心得・銘刻・絵装状況を確認できます。絵装理論値ではLv.1とLv.10を比較できます。'],
+['個人ダッシュボード','ホームでは次回の活動予定と出欠、現在のPT、所持キャラ登録数、4戦の使用予定キャラ、未読掲示板・お知らせ、未投票アンケートを確認できます。'],
+['アンケート・投票','メニューのアンケートから投票します。管理者が作成・締切・削除でき、承認済みメンバーは締切まで1人1票の投票・変更・取り消しが可能です。集計は票数と割合のみ表示します。'],
 ['ギルド掲示板','掲示板では攻略情報・募集・質問・雑談を投稿できます。スレッドを開いて返信、画像添付、いいねができます。自分の投稿は編集・削除でき、管理者は固定や削除ができます。未読はスレッドを開くと解除されます。'],
 ['お知らせ・プッシュ通知','管理設定から通知を受け取るを選び、ブラウザの通知を許可してください。AndroidではChromeでの通知許可も確認してください。'],
 ['Discord連携','管理設定のDiscord連携設定で連携コードを発行し、かにばるのDiscordサーバーで /連携 を実行します。コードは10分間有効です。連携後は /育成、/出欠、/闘技場 などが利用できます。一般メンバーは自分の情報だけを変更できます。'],
@@ -680,14 +686,125 @@ async function boardSubmit(){
 }
 Object.assign(window,{boardLoadList,boardFilter,boardSearch,boardPage,boardOpen,boardMoreReplies,boardReplyImage,boardLike,boardPin,boardDelete,boardCompose,boardSubmit});
 
+
+const dashboardAllowed=()=>!!user&&profile?.approval_status==='approved';
+const voteId=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+const voteDate=v=>v?new Date(v).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+const voteData=r=>{if(r.error)throw Error(r.error.message||'通信に失敗しました。');return r.data};
+function dashboardMarkup(){
+ if(!dashboardAllowed())return '<section class="panel"><h2>個人ダッシュボード</h2><p class="hint">管理者による承認後に利用できます。</p></section>';
+ const next=sortedActivities().find(a=>a.event_date>=japanDate()),myParties=parties.filter(p=>Array.isArray(p.member_ids)&&p.member_ids.includes(user.id)),record=growthRecords.find(r=>r.user_id===user.id),owned=new Set(growthList(record).map(c=>growthNorm(c.name)).filter(Boolean)).size;
+ const roster=arenaRosters.find(r=>r.user_id===user.id),chars=Array.from({length:4},(_,i)=>String(roster?.characters?.[i]||'').trim()),filled=chars.filter(Boolean).length;
+ const attendance=next?attendanceState(attendanceValue(next.id,profile)):null;
+ const ptText=myParties.length?myParties.map(p=>'<strong>'+esc(p.name||'PT')+'</strong><span class="dash-pt-names">'+(p.member_ids||[]).filter(Boolean).length+' / 4人</span><span class="dash-pt-names">'+esc((p.member_ids||[]).filter(Boolean).map(id=>members.find(m=>m.id===id)?.display_name||'未登録').join('・'))+'</span>').join(''):'<strong>未編成</strong><span class="dash-pt-names">PT編成で確認できます</span>';
+ return '<section class="panel dash-panel"><div class="dash-welcome"><div><small>🦀 個人ダッシュボード</small><h1>おかえり、'+esc(profile.display_name)+'！</h1></div><button class="dash-refresh" onclick="dashboardRefresh()">↻ 更新</button></div><div class="dash-grid"><article class="dash-card"><small>次回の活動予定</small><strong>'+esc(next?eventDateLabel(next.event_date):'予定なし')+'</strong>'+(next?'<span class="dash-event-title">'+esc(next.title)+'</span><span class="matrix-result '+attendance.key+'">'+attendance.symbol+' '+attendance.value+'</span>':'<span class="dash-pt-names">活動が追加されると表示します</span>')+'<button class="primary" onclick="dashboardAttendance()">出欠表へ</button></article><article class="dash-card"><small>現在の所属PT</small>'+ptText+'<button onclick="go(\'party\')">PT編成へ</button></article><article class="dash-card"><small>所持キャラ登録</small><strong>'+owned+' 体</strong><span class="dash-pt-names">'+(record?.updated_at?'更新 '+esc(voteDate(record.updated_at)):'未更新')+'</span><button onclick="openGrowthPage(\''+esc(user.id)+'\',\'home\')">自分の育成状況</button></article><article class="dash-card"><small>闘技場の準備状況</small><strong>'+filled+' / 4戦</strong><span class="dash-pt-names">'+(filled===4?'全ラウンド登録済み':'未登録 '+(4-filled)+'戦')+'</span><div class="poll-bar" style="width:100%"><span style="width:'+filled*25+'%"></span></div><button onclick="go(\'arenaDetails\')">今週の対戦情報</button></article></div><div class="dash-section"><div class="dash-section-head"><h3>使用予定キャラ</h3><button class="gold" onclick="editOwnArena()">編集する</button></div><div class="dash-rounds">'+chars.map((name,i)=>'<div class="dash-round"><small>第'+(i+1)+'戦</small>'+(name?arenaAvatar(arenaCharacterInfo(name)):'<span class="dash-empty-avatar">＋</span>')+'<b>'+esc(name||'未選択')+'</b></div>').join('')+'</div></div><div class="dash-section"><div class="dash-section-head"><h3>未確認の情報</h3><small id="dashboardCountStatus" class="muted" role="status">確認中…</small></div><div class="dash-counts"><button onclick="go(\'board\')"><b id="dashboardBoardCount">—</b><small>掲示板の未読</small></button><button onclick="go(\'notices\')"><b id="dashboardNoticeCount">—</b><small>お知らせの未読</small></button><button onclick="go(\'polls\')"><b id="dashboardPollCount">—</b><small>未投票アンケート</small></button></div></div><div class="dash-quick"><button onclick="go(\'members\')">メンバー一覧</button><button onclick="go(\'ownership\')">キャラ所持率</button></div></section>';
+}
+function dashboardAttendance(){attMode='future';go('attendance')}
+async function dashboardRefresh(){try{await refreshAll()}catch(e){notify(e.message)}}
+async function dashboardLoadCounts(){
+ const el=$('dashboardCountStatus'),uid=user?.id;
+ if(!el||!dashboardAllowed())return;
+ try{
+  const counts=voteData(await supabase.rpc('kanibaru_dashboard_counts'));
+  if(!el.isConnected||page!=='home'||user?.id!==uid)return;
+  if(!counts)throw Error('確認できませんでした');
+  $('dashboardBoardCount').textContent=Number(counts.board||0)+'件';
+  $('dashboardNoticeCount').textContent=Number(counts.notices||0)+'件';
+  $('dashboardPollCount').textContent=Number(counts.polls||0)+'件';
+  el.textContent='';
+ }catch(e){if(el.isConnected)el.textContent='取得できません。更新してください。'}
+}
+let dashboardSeenBusy='',dashboardSeenLast='';
+async function dashboardMarkNotices(){
+ if(!dashboardAllowed()||!notices.length)return;
+ const uid=user.id,latest=notices.map(n=>n.created_at).filter(Boolean).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
+ if(!latest)return;
+ const key=uid+'|'+latest;if(dashboardSeenBusy===key||dashboardSeenLast===key)return;dashboardSeenBusy=key;
+ try{
+  const r=await supabase.from('guild_notice_seen').insert({user_id:uid,seen_at:latest});
+  if(r.error?.code==='23505'){const x=await supabase.from('guild_notice_seen').update({seen_at:latest}).eq('user_id',uid).lt('seen_at',latest);if(x.error)throw x.error}
+  else if(r.error)throw r.error;
+  dashboardSeenLast=key;
+ }catch(e){console.error('notice read marker',e.message)}finally{if(dashboardSeenBusy===key)dashboardSeenBusy=''}
+}
+let pollState={uid:'',offset:0,serial:0},pollBusy=false;
+function pollRender(){
+ if(!dashboardAllowed()){$('app').innerHTML='<section class="panel"><h2>アンケート・投票</h2><p class="hint">承認済みメンバーのみ利用できます。</p></section>';return}
+ if(pollState.uid!==user.id){pollState={uid:user.id,offset:0,serial:0};pollBusy=false}
+ if($('pollRoot')?.dataset.uid===user.id)return;
+ $('app').innerHTML='<section class="panel" id="pollRoot" data-uid="'+esc(user.id)+'"></section>';pollLoad();
+}
+function pollMarkup(p){
+ if(!voteId(p.id)||!Array.isArray(p.options))return '';
+ const id=p.id,total=Number(p.total_votes||0),my=Number(p.my_vote||0),active=!!p.active;
+ return '<article class="poll-card"><div class="poll-meta"><span class="poll-status '+(active?'':'closed')+'">'+(active?'投票受付中':'受付終了')+'</span>'+(active&&!my?'<span class="board-unread">未投票</span>':my?'<span class="tag">投票済み</span>':'')+'<span>'+esc(voteDate(p.created_at))+'</span></div><h3>'+esc(p.question)+'</h3>'+(p.description?'<div class="poll-text">'+esc(p.description)+'</div>':'')+'<p class="poll-meta">'+(p.ends_at?'締切：'+esc(voteDate(p.ends_at))+'（日本時間）':'締切：管理者が終了するまで')+'</p><div class="poll-meta"><b>'+total+'人が投票</b><span>集計は匿名</span></div><form id="pollForm-'+id+'" onsubmit="event.preventDefault();pollCast(\''+id+'\')">'+p.options.map((label,i)=>{
+  const n=Number(p.counts?.[i]||0),pct=total?Math.round(n*100/total):0,selected=my===i+1;
+  return '<label class="poll-option '+(selected?'selected':'')+'"><span class="poll-opt-line">'+(active?'<input type="radio" name="vote" value="'+(i+1)+'" '+(selected?'checked':'')+' aria-label="'+esc(label)+'">':'')+'<b class="poll-opt-name">'+esc(label)+(selected?' ✓':'')+'</b><small>'+n+'票 ('+pct+'%)</small></span><div class="poll-bar" aria-hidden="true"><span style="width:'+pct+'%"></span></div></label>';
+ }).join('')+(active?'<div class="poll-actions"><button type="submit" class="primary">'+(my?'投票を変更':'投票する')+'</button>'+(my?'<button type="button" onclick="pollCast(\''+id+'\',true)">投票を取り消す</button>':'')+'</div>':'')+'</form>'+(isAdmin()?'<div class="poll-actions">'+(active?'<button class="gold" onclick="pollModerate(\''+id+'\',false)">受付を終了</button>':'')+'<button class="danger" onclick="pollModerate(\''+id+'\',true)">削除</button></div>':'')+'<p class="hint" role="status" id="pollStatus-'+id+'"></p></article>';
+}
+async function pollLoad(){
+ const root=$('pollRoot'),uid=user?.id;if(!root||!dashboardAllowed())return;
+ const seq=++pollState.serial;
+ root.innerHTML='<div class="poll-header"><h2>📊 アンケート・投票</h2>'+(isAdmin()?'<button class="primary" onclick="pollCompose()">＋ 新規アンケート</button>':'')+'</div><p class="hint">1人1票。受付中は変更・取り消しできます。投票内容は集計結果のみ共有します。</p><div class="poll-header"><small class="muted">受付中のアンケートを先に表示</small><button onclick="pollLoad()">更新 ↻</button></div><div id="pollResults" class="poll-list"><p class="hint">読み込み中…</p></div>';
+ const el=$('pollResults');
+ try{
+  const list=voteData(await supabase.rpc('kanibaru_poll_list',{p_offset:pollState.offset}))||[];
+  if(!el.isConnected||page!=='polls'||user?.id!==uid||seq!==pollState.serial)return;
+  el.innerHTML=(list.length?list.map(pollMarkup).join(''):'<div class="empty">アンケートはありません。</div>')+'<div class="board-pagination">'+(pollState.offset?'<button onclick="pollPage(-1)">前へ</button>':'')+'<small class="muted">'+(Math.floor(pollState.offset/20)+1)+' ページ</small>'+(list.length===20?'<button onclick="pollPage(1)">次へ</button>':'')+'</div>';
+ }catch(e){if(el.isConnected)el.innerHTML='<p class="error">'+esc(e.message)+'</p><button onclick="pollLoad()">再試行</button>'}
+}
+function pollPage(d){pollState.offset=Math.max(0,pollState.offset+20*d);pollLoad();window.scrollTo(0,0)}
+async function pollCast(id,cancel=false){
+ if(!dashboardAllowed()||pollBusy||!voteId(id))return;
+ const el=$('pollStatus-'+id),form=$('pollForm-'+id);if(!el||!form)return;
+ const choice=cancel?null:Number(form.querySelector('input[name="vote"]:checked')?.value);
+ if(!cancel&&(!Number.isInteger(choice)||choice<1)){el.textContent='選択肢を選んでください。';return}
+ if(cancel&&!confirm('投票を取り消しますか？'))return;
+ pollBusy=true;el.textContent='保存中…';
+ try{voteData(await supabase.rpc('kanibaru_poll_vote',{p_id:id,p_choice:choice}));if(page==='polls')await pollLoad()}
+ catch(e){if(el.isConnected)el.textContent=e.message;else notify(e.message)}
+ finally{pollBusy=false}
+}
+function pollCompose(){
+ if(!dashboardAllowed()||!isAdmin()||pollBusy)return;
+ show('<div class="poll-form"><h3>新規アンケート</h3><div class="field"><label for="pollQuestion">質問（100文字まで）</label><input id="pollQuestion" maxlength="100" placeholder="例：次回の練習は何時から？"><label for="pollDescription">説明（任意）</label><textarea id="pollDescription" maxlength="1000" rows="3"></textarea><label for="pollOptions">選択肢（1行1項目、2〜8個）</label><textarea id="pollOptions" rows="5" maxlength="650" placeholder="20時&#10;21時&#10;22時"></textarea><label for="pollDeadline">締切（任意・日本時間）</label><input id="pollDeadline" type="datetime-local"><p class="hint">未入力なら管理者が終了するまで受付します。</p></div><p id="pollFormStatus" role="status" class="error"></p><div class="dialog-foot"><button onclick="closeDialog()">閉じる</button><button id="pollCreateButton" class="primary" onclick="pollCreate()">公開する</button></div></div>');
+}
+async function pollCreate(){
+ if(!dashboardAllowed()||!isAdmin()||pollBusy)return;
+ const el=$('pollFormStatus'),btn=$('pollCreateButton');if(!el||!btn)return;
+ const question=$('pollQuestion').value.trim(),description=$('pollDescription').value.trim(),options=$('pollOptions').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),end=$('pollDeadline').value;
+ if(!question){el.textContent='質問を入力してください。';return}
+ if(options.length<2||options.length>8||options.some(x=>x.length>80)||new Set(options.map(x=>x.toLowerCase())).size!==options.length){el.textContent='重複しない80文字以内の選択肢を2〜8個入力してください。';return}
+ const ends=end?new Date(end+'+09:00'):null;
+ if(ends&&(Number.isNaN(ends.getTime())||ends.getTime()<=Date.now())){el.textContent='締切は現在より後に設定してください。';return}
+ pollBusy=true;btn.disabled=true;el.textContent='公開中…';
+ try{
+  voteData(await supabase.from('guild_polls').insert({question,description,options,ends_at:ends?ends.toISOString():null}));
+  if(el.isConnected&&$('modal').classList.contains('show'))close();
+  pollState.offset=0;if(page==='polls')await pollLoad();
+ }catch(e){if(el.isConnected)el.textContent=e.message;else notify(e.message)}finally{pollBusy=false;if(btn.isConnected)btn.disabled=false}
+}
+async function pollModerate(id,remove){
+ if(!dashboardAllowed()||!isAdmin()||pollBusy||!voteId(id))return;
+ if(!confirm(remove?'アンケートと投票結果を削除しますか？':'受付を終了しますか？終了後は投票を変更できません。'))return;
+ pollBusy=true;const el=$('pollStatus-'+id);if(el)el.textContent='処理中…';
+ try{
+  const q=supabase.from('guild_polls');const r=remove?await q.delete().eq('id',id).select('id'):await q.update({closed:true}).eq('id',id).select('id');
+  if(!voteData(r)?.length)throw Error('対象が変更されたか権限がありません。');
+  if(page==='polls')await pollLoad();
+ }catch(e){if(el?.isConnected)el.textContent=e.message;else notify(e.message)}finally{pollBusy=false}
+}
+Object.assign(window,{dashboardRefresh,dashboardAttendance,pollLoad,pollPage,pollCast,pollCompose,pollCreate,pollModerate});
+
 function render(){
  window.updatePwaInstallVisibility?.(page);
  if(!user){$('userLabel').textContent='';$('loginBtn').textContent='ログイン';$('loginBtn').onclick=()=>openAuth('login');$('app').innerHTML=page==='guide'?guideMarkup():authGate();return}
  if(!profile){$('app').innerHTML='<div class="panel">プロフィールを準備しています。数秒後に再読み込みしてください。</div>';return}
  if(page==='guide'){$('app').innerHTML=guideMarkup();return}
  if(page==='board'){boardRender();return}
+ if(page==='polls'){pollRender();return}
  const count=members.length,accounts=members.filter(m=>!m.is_guest),avg=accounts.length?Math.round(accounts.reduce((s,m)=>s+Number(m.power||0),0)/accounts.length):0;
- if(page==='home')$('app').innerHTML=`<section class="hero"><div class="eyebrow">GUILD COMMUNITY PORTAL</div><h1>WELCOME TO <span>かにばる</span></h1><p>仲間と協力して、楽しく狩猟！ 活動予定やメンバー情報を共有するギルドポータルです。</p><div class="hero-actions"><button class="primary" onclick="go('attendance')">活動予定・出欠を確認</button><button onclick="go('members')">メンバーを見る</button><button class="gold" onclick="go('party')">パーティを編成</button><button onclick="go('board')">💬 ギルド掲示板</button></div></section><div class="stats"><div class="stat"><small>登録メンバー</small><strong>${count} 人</strong></div><div class="stat"><small>活動予定</small><strong>${activities.length} 件</strong></div><div class="stat"><small>平均戦力</small><strong>${avg.toLocaleString()}</strong></div><div class="stat"><small>お知らせ</small><strong>${notices.length} 件</strong></div></div><section class="panel"><h2>📢 最新のお知らせ</h2>${notices.slice(0,3).map(n=>`<div class="notice"><span class="tag">${esc(n.category)}</span><small class="muted"> ${fmtDate(n.created_at?.slice(0,10))}</small><b>　${esc(n.title)}</b><p>${esc(n.body)}</p></div>`).join('')||'<div class="empty">お知らせはありません</div>'}</section><section class="panel"><h2>🗓 次回の活動予定</h2>${activities.slice().sort((x,y)=>x.event_date.localeCompare(y.event_date)).slice(0,3).map(e=>`<div class="notice"><b>${esc(e.title)}</b><p>${fmtDate(e.event_date)} ・ ${esc(e.details)}</p></div>`).join('')||'<div class="empty">予定はまだ登録されていません</div>'}</section>`;
+ if(page==='home')$('app').innerHTML=`${dashboardMarkup()}<div class="stats"><div class="stat"><small>登録メンバー</small><strong>${count} 人</strong></div><div class="stat"><small>活動予定</small><strong>${activities.length} 件</strong></div><div class="stat"><small>平均戦力</small><strong>${avg.toLocaleString()}</strong></div><div class="stat"><small>お知らせ</small><strong>${notices.length} 件</strong></div></div><section class="panel"><h2>📢 最新のお知らせ</h2>${notices.slice(0,3).map(n=>`<div class="notice"><span class="tag">${esc(n.category)}</span><small class="muted"> ${fmtDate(n.created_at?.slice(0,10))}</small><b>　${esc(n.title)}</b><p>${esc(n.body)}</p></div>`).join('')||'<div class="empty">お知らせはありません</div>'}</section><section class="panel"><h2>🗓 次回の活動予定</h2>${sortedActivities().filter(a=>a.event_date>=japanDate()).slice(0,3).map(e=>`<div class="notice"><b>${esc(e.title)}</b><p>${fmtDate(e.event_date)} ・ ${esc(e.details)}</p></div>`).join('')||'<div class="empty">予定はまだ登録されていません</div>'}</section>`;
  if(page==='members')$('app').innerHTML=`<section class="panel"><div class="member-top"><h2>👥 メンバー一覧</h2>${isAdmin()?'<button class="primary" onclick="addGuestForm()">＋ 名前だけのメンバー追加</button>':''}</div><p class="hint">👤 仮メンバー＝まだサイトのアカウントを持っていないメンバーです。</p><div class="toolbar"><input id="memberSearch" placeholder="名前・武器で検索" oninput="filterMembers()"></div><div class="grid" id="memberGrid">${memberCards(members)}</div></section>`;
 
 
@@ -723,6 +840,8 @@ function render(){
  if(page==='ranking')$('app').innerHTML=`<section class="panel"><h2>🏆 戦力ランキング</h2><p class="muted">アカウント登録済みメンバーの戦力ランキングです。仮メンバーは対象外です。</p><table><thead><tr><th>順位</th><th>メンバー</th><th>武器</th><th>戦力</th></tr></thead><tbody>${accounts.slice().sort((x,y)=>Number(y.power||0)-Number(x.power||0)).map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.display_name)}</td><td>${esc(m.weapon)}</td><td>${Number(m.power||0).toLocaleString()}</td></tr>`).join('')}</tbody></table></section>`;
  if(page==='notices')$('app').innerHTML=`<section class="panel"><h2>📢 ギルドお知らせ</h2>${isAdmin()?'<button class="primary" onclick="noticeForm()">＋ お知らせを投稿</button>':''}<div style="display:grid;gap:10px;margin-top:14px">${notices.map(n=>`<div class="notice"><span class="tag">${esc(n.category)}</span> <small class="muted">${fmtDate(n.created_at?.slice(0,10))}</small><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${isAdmin()?`<button class="danger" onclick="deleteRow('notices','${n.id}')">削除</button>`:''}</div>`).join('')||'<div class="empty">お知らせはありません</div>'}</div></section>`;
 
+ if(page==='home')dashboardLoadCounts();
+ if(page==='notices')dashboardMarkNotices();
  if(page==='arena')renderArenaPage();
  if(page==='settings')$('app').innerHTML=`<section class="panel"><h2>⚙ 管理設定</h2><p>ログイン中：<b>${esc(profile.display_name)}</b></p><p>権限：<b>${isAdmin()?'管理者':'メンバー'}</b></p><div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">管理者がお知らせを投稿したとき、スマホに通知を届けます。</p><div class="actions"><button class="primary" onclick="enablePush()">通知を受け取る</button><button onclick="disablePush()">通知を停止</button></div><p class="hint">通知の許可を求められたら「許可」を選んでね。</p></div><div class="member" style="margin:14px 0"><h3>Discord連携</h3><p class="hint">Discordから育成状況・出欠・闘技場の使用キャラを登録できます。</p><button class="primary" onclick="openDiscordLink()">Discord連携設定</button>${isAdmin()?'<button class="gold" onclick="openNotificationConfig()">Discord自動通知設定</button><button class="party-share-button" onclick="openPartyShareConfig()">PT共有先設定</button>':''}</div>${isAdmin()?'<h3>公開・運用管理</h3><div class="admin-tools-buttons"><button class="gold" onclick="openRegistrationRequests()">登録申請・承認</button><button class="gold" onclick="openRegistrationNotification()">登録申請通知設定</button><button class="primary" onclick="openBackups()">データのバックアップ</button><button class="gold" onclick="openEditHistory()">編集履歴</button></div><h3>👥 メンバー管理</h3><p class="hint">登録済みアカウントの管理者権限やメンバー情報を管理できます。</p><div style="display:grid;gap:10px">'+members.filter(m=>!m.is_guest).map(m=>`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':'メンバー'}</span></div><p>武器：${esc(m.weapon||'未登録')} / 戦力：${Number(m.power||0).toLocaleString()}</p>${m.id===user.id?'<span class="pill">自分のアカウント</span>':`<div class="actions"><button onclick="editMember('${m.id}')">情報を編集</button><button onclick="toggleAdmin('${m.id}',${!m.is_admin})">${m.is_admin?'管理者を解除':'管理者に追加'}</button><button class="danger" onclick="removeMember('${m.id}','${esc(m.display_name)}')">メンバー削除</button></div>`}<div class="actions"><button onclick="resetMemberPassword('${m.id}')">🔑 パスワード再設定</button></div></div>`).join('')+'</div><h3 style="margin-top:24px">👤 仮メンバー</h3><p class="hint">名前だけで追加したメンバーです。本人がアカウント登録したら「アカウントと紐付け」から統合できます。</p><button class="primary" onclick="addGuestForm()">＋ 仮メンバーを追加</button><div style="display:grid;gap:10px;margin-top:10px">'+guestMembers.filter(g=>!g.linked_user_id).map(g=>`<div class="member"><div class="member-top"><b>${esc(g.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><div class="actions"><button onclick="editGuestForm('${g.id}')">名前を編集</button><button onclick="linkGuestForm('${g.id}')">アカウントと紐付け</button><button class="danger" onclick="deleteGuestMember('${g.id}')">削除</button></div></div>`).join('')+'</div>':'<p class="hint">管理者専用の設定です。管理者に問い合わせてください。</p>'}<div class="actions"><button onclick="logout()">ログアウト</button></div></section>`;
 }
@@ -767,7 +886,7 @@ async function disablePush(){try{const reg=await navigator.serviceWorker.getRegi
 
 function setTheoryLevel(level){theoryLevel=level;render()}
 let growthReturnPage='members';
-function openGrowthPage(id,source='members'){growthReturnPage=source==='ownership'?'ownership':'members';growthSearch='';selectedGrowthMemberId=id;page='growth';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===growthReturnPage));render();window.scrollTo(0,0)}
+function openGrowthPage(id,source='members'){growthReturnPage=source==='ownership'?'ownership':source==='home'?'home':'members';growthSearch='';selectedGrowthMemberId=id;page='growth';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===growthReturnPage));render();window.scrollTo(0,0)}
 
 const GROWTH_KOKORO=['無凸','1凸','2凸','3凸','4凸','5凸','完凸'];
 const GROWTH_ESOU=['◎','〇','△','✕'];
@@ -789,7 +908,7 @@ function filterGrowthCards(query=''){growthSearch=query;const r=growthRecords.fi
 }
 function renderGrowthPage(){
  const gm=members.find(m=>m.id===selectedGrowthMemberId),record=growthRecords.find(x=>x.user_id===selectedGrowthMemberId),rows=growthList(record),editable=gm?.id===user?.id;
- $('app').innerHTML='<section class="panel growth-collection"><div class="growth-head"><div><h2>'+esc(gm?.display_name||'メンバー')+' の育成状況</h2></div><button onclick="returnFromGrowth()">← '+(growthReturnPage==='ownership'?'キャラ所持率':'メンバー一覧')+'</button></div><div class="growth-summary"><strong>登録 '+rows.length+' / 20体</strong><small>最終更新：'+(record?.updated_at?esc(new Date(record.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})):'未更新')+'</small></div><div class="growth-progress" aria-hidden="true"><span style="width:'+Math.min(100,rows.length*5)+'%"></span></div><div class="growth-toolbar"><input class="workspace-search" aria-label="育成キャラを検索" placeholder="キャラ名・武器などで検索" id="growthSearch" value="'+esc(growthSearch)+'" oninput="filterGrowthCards(this.value)">'+(editable?'<button class="primary" '+(rows.length>=20?'disabled':'')+' onclick="openGrowthEditor()">＋ キャラ追加</button>':'')+'</div>'+(editable?'':'<p class="hint">閲覧専用：編集は本人のみ可能です。</p>')+'<div class="growth-cards" id="growthCards"></div></section>';filterGrowthCards(growthSearch)
+ $('app').innerHTML='<section class="panel growth-collection"><div class="growth-head"><div><h2>'+esc(gm?.display_name||'メンバー')+' の育成状況</h2></div><button onclick="returnFromGrowth()">← '+(growthReturnPage==='ownership'?'キャラ所持率':growthReturnPage==='home'?'ホーム':'メンバー一覧')+'</button></div><div class="growth-summary"><strong>登録 '+rows.length+' / 20体</strong><small>最終更新：'+(record?.updated_at?esc(new Date(record.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})):'未更新')+'</small></div><div class="growth-progress" aria-hidden="true"><span style="width:'+Math.min(100,rows.length*5)+'%"></span></div><div class="growth-toolbar"><input class="workspace-search" aria-label="育成キャラを検索" placeholder="キャラ名・武器などで検索" id="growthSearch" value="'+esc(growthSearch)+'" oninput="filterGrowthCards(this.value)">'+(editable?'<button class="primary" '+(rows.length>=20?'disabled':'')+' onclick="openGrowthEditor()">＋ キャラ追加</button>':'')+'</div>'+(editable?'':'<p class="hint">閲覧専用：編集は本人のみ可能です。</p>')+'<div class="growth-cards" id="growthCards"></div></section>';filterGrowthCards(growthSearch)
 }
 function growthPickerSummary(name){return name?arenaAvatar(arenaCharacterInfo(name))+'<b>'+esc(name)+'</b>':'<b>キャラクターを選択</b>'}
 function openGrowthEditor(index=-1){
@@ -1036,7 +1155,7 @@ function openOwnershipGrowth(index){
 function openGrowthFromOwnership(id){
  const m=members.find(x=>x.id===id);if(!m||m.is_guest)return;close();openGrowthPage(m.id,'ownership')
 }
-function returnFromGrowth(){go(growthReturnPage==='ownership'?'ownership':'members')}
+function returnFromGrowth(){go(growthReturnPage==='ownership'?'ownership':growthReturnPage==='home'?'home':'members')}
 Object.assign(window,{openOwnershipGrowth,openGrowthFromOwnership,returnFromGrowth});
 
 function filterOwnership(q){ownershipQuery=q;renderOwnershipList()}
