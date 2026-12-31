@@ -297,6 +297,7 @@ footer{text-align:center;color:#8e737d;font-size:12px;padding:25px}
 @media(max-width:360px){.edit-history-filters{grid-template-columns:1fr}.edit-history-values{grid-template-columns:1fr}}
 
 .public-intro{border:1px solid var(--line);background:#241722;border-radius:12px;padding:12px;margin:14px 0;color:var(--text);font-size:14px;line-height:1.75}.public-intro>b,.public-intro h2,.public-intro h3{color:var(--gold)}.public-intro h2{font-size:16px;margin:0 0 7px}.public-intro h3{font-size:14px;margin:12px 0 4px}.public-intro p{margin:5px 0}.public-intro .hint{font-size:11px}
+.ownership-my-count{font-weight:700;color:var(--gold);margin:8px 0}.ownership-pick-status{font-size:10px;font-weight:700;color:var(--muted)}.ownership-pick.selected .ownership-pick-status{color:var(--gold)}.ownership-existing:disabled{opacity:.75}.ownership-self{display:inline-block;font-size:10px;color:var(--muted);margin-top:3px}.ownership-self.registered{color:#a7e8b6}.ownership-page .workspace-head{flex-wrap:wrap}.ownership-page .workspace-head button{min-height:42px}
 </style>
 </head>
 <body>
@@ -771,7 +772,7 @@ function ownershipData(){
 }
 function renderOwnershipList(){
  const el=$('ownershipCards');if(!el)return;const data=ownershipData(),q=growthNorm(ownershipQuery).toLowerCase(),rows=data.rows.filter(r=>growthNorm([r.c.name,r.c.weapon,r.c.element].join(' ')).toLowerCase().includes(q));if(ownershipSort==='count')rows.sort((a,b)=>b.count-a.count||a.index-b.index);
- el.innerHTML=rows.map(({c,index,count,rate})=>'<article class="ownership-card"><div class="ownership-head">'+arenaAvatar(c)+'<div><strong>'+esc(c.name)+'</strong><br><small>'+esc(c.weapon+'・'+c.element+'属性')+'</small></div></div><div class="ownership-rate"><b>'+(data.total?rate+'%':'—')+'</b><small>'+count+' / '+data.total+'人</small></div><div class="ownership-meter" aria-hidden="true"><span style="width:'+rate+'%"></span></div><button type="button" class="ownership-detail-button" onclick="openOwnershipGrowth('+index+')">育成状況を見る（'+count+'人）</button></article>').join('')||'<div class="empty" style="grid-column:1/-1">該当するキャラがいません</div>'
+ el.innerHTML=rows.map(({c,index,count,rate,holders})=>'<article class="ownership-card"><div class="ownership-head">'+arenaAvatar(c)+'<div><strong>'+esc(c.name)+'</strong><br><small>'+esc(c.weapon+'・'+c.element+'属性')+'</small><br><span class="ownership-self '+(holders.some(x=>x.m.id===user?.id)?'registered':'')+'">'+(holders.some(x=>x.m.id===user?.id)?'✓ 自分：登録済み':'自分：未登録')+'</span></div></div><div class="ownership-rate"><b>'+(data.total?rate+'%':'—')+'</b><small>'+count+' / '+data.total+'人</small></div><div class="ownership-meter" aria-hidden="true"><span style="width:'+rate+'%"></span></div><button type="button" class="ownership-detail-button" onclick="openOwnershipGrowth('+index+')">育成状況を見る（'+count+'人）</button></article>').join('')||'<div class="empty" style="grid-column:1/-1">該当するキャラがいません</div>'
 }
 
 function openOwnershipGrowth(index){
@@ -791,8 +792,53 @@ Object.assign(window,{openOwnershipGrowth,openGrowthFromOwnership,returnFromGrow
 
 function filterOwnership(q){ownershipQuery=q;renderOwnershipList()}
 function sortOwnership(v){ownershipSort=v;renderOwnershipList()}
+
+let ownershipEditor=null;
+function openMyOwnership(){
+ if(!user||!profile||growthSaving)return;
+ const record=growthRecords.find(x=>x.user_id===user.id),rows=growthList(record);
+ ownershipEditor={memberId:user.id,exists:!!record,version:record?.updated_at||null,rows:rows.map(x=>({...x})),selected:new Set()};
+ show('<h3>自分の所持キャラ登録</h3><p class="hint">所持しているキャラをまとめて選択できます。登録済みのキャラや育成状況は変更しません。</p><p id="myOwnershipCount" class="ownership-my-count" role="status"></p><input id="myOwnershipQuery" class="arena-picker-search" type="search" placeholder="キャラ名・武器・属性で検索" aria-label="登録するキャラを検索" oninput="renderMyOwnership()"><div id="myOwnershipGrid" class="arena-picker-grid"></div><p id="myOwnershipError" class="error" role="alert"></p><div class="dialog-foot"><button onclick="closeDialog()">キャンセル</button><button id="myOwnershipSave" class="primary" onclick="saveMyOwnership()">登録する</button></div>');
+ renderMyOwnership();
+}
+function renderMyOwnership(){
+ const e=ownershipEditor,el=$('myOwnershipGrid');if(!e||!el||e.memberId!==user?.id)return;
+ const owned=new Set(e.rows.map(x=>growthNorm(x.name))),q=growthNorm($('myOwnershipQuery').value).toLowerCase(),limit=Math.max(0,20-e.rows.length);
+ $('myOwnershipCount').textContent='登録済み '+e.rows.length+'体 ＋ 選択中 '+e.selected.size+'体 / 20体';
+ $('myOwnershipSave').disabled=growthSaving||!e.selected.size;
+ el.innerHTML=ARENA_CHARACTERS.map((c,i)=>({c,i})).filter(({c})=>growthNorm([c.name,c.weapon,c.element].join(' ')).toLowerCase().includes(q)).map(({c,i})=>{
+  const existing=owned.has(growthNorm(c.name)),selected=e.selected.has(i),disabled=existing||growthSaving||(!selected&&e.selected.size>=limit);
+  return '<button type="button" class="arena-pick-card ownership-pick '+(selected||existing?'selected':'')+(existing?' ownership-existing':'')+'" '+(disabled?'disabled':'')+' aria-pressed="'+(selected||existing)+'" aria-label="'+esc(c.name+(existing?' 登録済み':selected?' 選択中':' 未登録'))+'" onclick="toggleMyOwnership('+i+')">'+arenaAvatar(c)+'<span class="arena-char-name">'+esc(c.name)+'</span><span class="ownership-pick-status">'+(existing?'✓ 登録済み':selected?'✓ 選択中':'＋ 追加')+'</span></button>'
+ }).join('')||'<div class="empty">該当するキャラがいません</div>';
+}
+function toggleMyOwnership(index){
+ const e=ownershipEditor,c=ARENA_CHARACTERS[index];if(!e||!c||growthSaving||e.memberId!==user?.id||e.rows.some(x=>growthNorm(x.name)===growthNorm(c.name)))return;
+ if(e.selected.has(index))e.selected.delete(index);else if(e.rows.length+e.selected.size<20)e.selected.add(index);
+ renderMyOwnership();
+}
+async function saveMyOwnership(){
+ const e=ownershipEditor,err=$('myOwnershipError');if(!e||!err||growthSaving||!e.selected.size||e.memberId!==user?.id||!profile)return;
+ const rows=e.rows.map(x=>({...x})),seen=new Set(rows.map(x=>growthNorm(x.name)));
+ for(const i of e.selected){const c=ARENA_CHARACTERS[i];if(c&&!seen.has(growthNorm(c.name))){rows.push({name:c.name,kokoro:'',meikoku:'',esou:''});seen.add(growthNorm(c.name))}}
+ const added=rows.length-e.rows.length;if(!added||rows.length>20){err.textContent='20体まで登録できます。';return}
+ growthSaving=true;renderMyOwnership();err.textContent='';
+ let saved=false;
+ try{
+  const values={characters:rows,updated_at:new Date().toISOString()};
+  let request=e.exists?supabase.from('member_growth').update(values).eq('user_id',e.memberId):supabase.from('member_growth').insert({user_id:e.memberId,...values});
+  if(e.exists)request=e.version?request.eq('updated_at',e.version):request.is('updated_at',null);
+  const {data,error}=await request.select('user_id').maybeSingle();if(error)throw error;if(!data)throw new Error('別の端末で更新されました。閉じて再読み込みしてから登録してください。');
+  saved=true;growthRecords=[...growthRecords.filter(x=>x.user_id!==e.memberId),{user_id:e.memberId,...values}];
+  if(err.isConnected&&$('modal').classList.contains('show'))close();ownershipEditor=null;
+  if(page==='ownership')renderOwnershipPage();
+  await refreshAll();notify(added+'体の所持キャラを登録しました。');
+ }catch(ex){if(saved)notify('登録は完了しました。表示を再読み込みしてください。');else if(err.isConnected)err.textContent='登録できませんでした：'+ex.message;else notify('登録結果を確認してください：'+ex.message)}
+ finally{growthSaving=false;if(ownershipEditor===e&&err.isConnected)renderMyOwnership()}
+}
+Object.assign(window,{openMyOwnership,renderMyOwnership,toggleMyOwnership,saveMyOwnership});
+
 function renderOwnershipPage(){
- const d=ownershipData();$('app').innerHTML='<section class="panel ownership-page"><div class="workspace-head"><h2>キャラ所持率一覧</h2></div><p class="hint">育成状況に登録されたキャラを集計（対象：承認済み登録メンバー '+d.total+'人）。未登録は未所持とは限りません。仮メンバーは除外しています。</p><div class="growth-toolbar"><input class="workspace-search" type="search" placeholder="キャラ名・武器・属性" aria-label="キャラ検索" value="'+esc(ownershipQuery)+'" oninput="filterOwnership(this.value)"><select class="workspace-select" aria-label="並び替え" onchange="sortOwnership(this.value)"><option value="count" '+(ownershipSort==='count'?'selected':'')+'>登録者数順</option><option value="catalog" '+(ownershipSort==='catalog'?'selected':'')+'>キャラ一覧順</option></select></div><div id="ownershipCards" class="ownership-list"></div></section>';renderOwnershipList()
+ const d=ownershipData();$('app').innerHTML='<section class="panel ownership-page"><div class="workspace-head"><h2>キャラ所持率一覧</h2><button class="primary" onclick="openMyOwnership()">＋ 自分の所持キャラ登録</button></div><p class="hint">育成状況に登録されたキャラを集計（対象：承認済み登録メンバー '+d.total+'人）。未登録は未所持とは限りません。仮メンバーは除外しています。</p><div class="growth-toolbar"><input class="workspace-search" type="search" placeholder="キャラ名・武器・属性" aria-label="キャラ検索" value="'+esc(ownershipQuery)+'" oninput="filterOwnership(this.value)"><select class="workspace-select" aria-label="並び替え" onchange="sortOwnership(this.value)"><option value="count" '+(ownershipSort==='count'?'selected':'')+'>登録者数順</option><option value="catalog" '+(ownershipSort==='catalog'?'selected':'')+'>キャラ一覧順</option></select></div><div id="ownershipCards" class="ownership-list"></div></section>';renderOwnershipList()
 }
 Object.assign(window,{openAutoParty,saveAutoParty,openReminder,updateReminderPreview,sendReminder,filterOwnership,sortOwnership});
 
