@@ -510,7 +510,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 <section id="app"><section class="auth-card"><h1>かにばる｜ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><h2>かにばるのギルドポータルについて</h2><p>モンハンアウトランダーズで仲間と活動するための非公式ギルド管理サイトです。活動予定から闘技大会の準備まで、メンバー同士で情報を共有できます。</p><h3>出欠管理・闘技場PT編成</h3><p>活動日の出欠を登録し、参加メンバーで4人のパーティを編成できます。闘技大会の第1〜4戦の使用予定キャラや、モンスターの弱点・武器ボーナスを確認できます。</p><h3>キャラ育成・絵装理論値</h3><p>心得の凸状況、銘刻、絵装の評価を登録し、キャラの所持状況や育成状況を共有できます。絵装理論値ではLv.1とLv.10の能力値を比較できます。</p><p class="hint">メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><p class="hint">登録済みのメンバーはログインボタンから利用できます。</p><noscript><p>ログイン・ギルド管理機能にはJavaScriptが必要です。</p></noscript></section></section>
 <footer>© かにばる Guild Portal · Supabase共有版 · スマートフォン対応</footer>
 </main>
-<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div><dialog id="kgMonsterDialog" aria-labelledby="kgMonsterTitle"><div class="kg-picker-head"><h2 id="kgMonsterTitle">ミニモンスター変更</h2><button type="button" data-kg-close aria-label="閉じる">✕ 閉じる</button></div><p class="hint">変更する枠を選び、好きなモンスターをタップ。（確定済み10体）</p><div class="kg-monster-slots" role="group" aria-label="変更する枠"></div><input id="kgMonsterSearch" type="search" placeholder="モンスター名で検索" aria-label="モンスター名で検索"><div class="kg-monster-picker-grid"></div><p class="hint">リオレイア（2種）・ジンオウガ・ドドガマル・オドガロン・クシャルダオラ（各3種）はランダムに表示し、20秒ごと・タップ時に別のポーズへ切り替わります。</p><div class="kg-picker-bottom"><button type="button" data-kg-reset>初期配置に戻す</button><span role="status" aria-live="polite"></span></div></dialog>
+<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div><dialog id="kgMonsterDialog" aria-labelledby="kgMonsterTitle"><div class="kg-picker-head"><h2 id="kgMonsterTitle">ミニモンスター変更</h2><button type="button" data-kg-close aria-label="閉じる">✕ 閉じる</button></div><p class="hint">変更する枠を選び、好きなモンスターをタップ。（確定済み11体）</p><div class="kg-monster-slots" role="group" aria-label="変更する枠"></div><input id="kgMonsterSearch" type="search" placeholder="モンスター名で検索" aria-label="モンスター名で検索"><div class="kg-monster-picker-grid"></div><p class="hint">リオレイア（2種）・ジンオウガ・ドドガマル・オドガロン・クシャルダオラ・イビルジョー（各3種）はランダムに表示し、20秒ごと・タップ時に別のポーズへ切り替わります。</p><div class="kg-picker-bottom"><button type="button" data-kg-reset>初期配置に戻す</button><span role="status" aria-live="polite"></span></div></dialog>
 <script>
 
 (function(){
@@ -556,7 +556,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 
 
 (function(){
- const catalog=[{"id":"100201","name":"リオレウス","sheet":6,"pos":0},{"id":"110201","name":"プケプケ","sheet":8,"pos":0},{"id":"110701","name":"クルルヤック","sheet":7,"pos":0},{"id":"110101","name":"ドスジャグラス","sheet":7,"pos":1},{"id":"110901","name":"トビカガチ","sheet":10,"pos":0},{"id":"100101","name":"リオレイア","sheet":9,"pos":0,"variants":[0,2]},{"id":"105701","name":"ジンオウガ","sheet":11,"pos":0,"variants":[0,1,2]},{"id":"111601","name":"ドドガマル","sheet":12,"pos":0,"variants":[0,1,2]},{"id":"111301","name":"オドガロン","sheet":13,"pos":0,"variants":[0,1,2]},{"id":"102401","name":"クシャルダオラ","sheet":14,"pos":0,"variants":[0,1,2]}];
+ const catalog=[{"id":"100201","name":"リオレウス","sheet":6,"pos":0},{"id":"110201","name":"プケプケ","sheet":8,"pos":0},{"id":"110701","name":"クルルヤック","sheet":7,"pos":0},{"id":"110101","name":"ドスジャグラス","sheet":7,"pos":1},{"id":"110901","name":"トビカガチ","sheet":10,"pos":0},{"id":"100101","name":"リオレイア","sheet":9,"pos":0,"variants":[0,2]},{"id":"105701","name":"ジンオウガ","sheet":11,"pos":0,"variants":[0,1,2]},{"id":"111601","name":"ドドガマル","sheet":12,"pos":0,"variants":[0,1,2]},{"id":"111301","name":"オドガロン","sheet":13,"pos":0,"variants":[0,1,2]},{"id":"102401","name":"クシャルダオラ","sheet":14,"pos":0,"variants":[0,1,2]},{"id":"deviljho","name":"イビルジョー","sheet":15,"pos":0,"variants":[0,1,2]}];
  const byId=new Map(catalog.map(m=>[m.id,m]));
  const defaults=['100201','110201','110701','110101'];
  const key='kanibaru.appearance.monsters.v1';
@@ -570,7 +570,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
  function ensureSheet(n){
    if(sheetState.has(n))return;
    const allSheets=[...new Set(catalog.map(m=>m.sheet))];
-   allSheets.forEach(k=>sheetState.set(k,'loading'));const link=document.createElement('link');link.rel='stylesheet';link.href='./hunter-mascots-v3.css?v=7';
+   allSheets.forEach(k=>sheetState.set(k,'loading'));const link=document.createElement('link');link.rel='stylesheet';link.href='./hunter-mascots-v3.css?v=8';
    link.onload=()=>{allSheets.forEach(k=>sheetState.set(k,'ready'));syncSheets()};link.onerror=()=>{allSheets.forEach(k=>sheetState.set(k,'failed'));syncSheets();if(dialog.open)status('画像を読み込めませんでした。名前で選択できます。')};document.head.append(link);
  }
  function applyPortrait(p,m,slotIndex){p.dataset.kgPortrait=m.id;p.dataset.kgSheet=m.sheet;p.dataset.kgPos=m.variants?poses[slotIndex]:m.pos;p.dataset.kgReady=String(sheetState.get(m.sheet)==='ready')}
