@@ -1,0 +1,23 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>Roster OCR engine</title><script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script><script>
+let running=false;
+addEventListener('message',async e=>{
+ if(e.source!==parent||e.data?.type!=='scan'||running)return;
+ const {token,crops}=e.data;if(!Array.isArray(crops)||crops.length>5||!crops.length||!crops.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(s=>typeof s==='string'&&s.startsWith('data:image/png;base64,'))))return;
+ running=true;let worker;const send=(type,extra)=>parent.postMessage({type,token,...extra},e.origin);
+ try{
+ if(!window.Tesseract)throw Error('OCRエンジンを読み込めませんでした。');
+ worker=await Tesseract.createWorker(['jpn','eng'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0',cacheMethod:'none'});
+ const rows=[];
+ for(const [name,points] of crops){
+ await worker.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:''});
+ const a=await worker.recognize(name);
+ await worker.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:'0123456789,'});
+ const b=await worker.recognize(points);
+ rows.push({name:a.data.text.replace(/[\r\n]/g,'').trim(),points:b.data.text.replace(/[^\d,]/g,''),conf:a.data.confidence});
+ send('progress',{done:rows.length});
+ }
+ send('done',{rows});
+ }catch(err){send('error',{error:err.message||String(err)})}finally{if(worker)await worker.terminate();running=false}
+});
+parent.postMessage({type:'ready'},'*');
+</script></html>
