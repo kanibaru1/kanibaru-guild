@@ -587,15 +587,28 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 :root[data-kg-monster-visibility="on"]:is([data-kg-theme="standard"],[data-kg-theme="blood"]) .guild-monster-button{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;padding:6px 2px 5px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
 .kg-monster-visibility-field{margin:12px 0}
 #kgThemeDialog .kg-monster-visibility-field select{width:100%;min-height:44px}
+
+/* Compact BGM player: hide controls without replacing the audio element. */
+.kg-bgm[data-folded="true"]{padding:5px 10px;margin:5px 0 9px;gap:4px}
+.kg-bgm .kg-bgm-title{min-width:0;overflow-wrap:anywhere}
+.kg-bgm-details{display:grid;gap:8px;min-width:0}
+.kg-bgm-details[hidden]{display:none!important}
+.kg-bgm-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.kg-bgm-detail-heading .kg-bgm-track{margin:0;min-width:0}
+.kg-bgm-detail-heading button{flex-shrink:0;padding:7px 10px;font-size:12px;min-height:38px}
+.kg-bgm[data-folded="true"]:not([data-bgm-error="true"]) .kg-bgm-status{display:none}
+.kg-bgm #kgBgmFold{min-width:64px}
+@media(max-width:340px){.kg-bgm[data-folded="true"]{padding-inline:8px}.kg-bgm .kg-bgm-buttons{gap:4px}.kg-bgm .kg-bgm-buttons button{padding-inline:6px}}
 </style>
 </head>
 <body>
 <header><div class="brand"><div class="crest"><img src="./image_7937c46c.jpg" alt="かにばる ギルドロゴ"></div><div><small>HUNTING GUILD</small><b>かにばる</b></div></div><div style="display:flex;align-items:center;gap:10px"><span id="userLabel" class="statusline"></span><button id="loginBtn" onclick="openAuth()">ログイン</button></div></header>
 <main class="wrap"><section id="pwaInstallPanel" class="pwa-install" aria-label="アプリの追加" hidden><div class="pwa-install-main"><img src="./icon-192.png" alt="" width="38" height="38"><div><b>かにばるアプリ</b><small>ホーム画面からすぐに開く</small></div><button class="gold" id="pwaInstallButton" type="button">アプリを追加</button></div><p id="pwaInstallStatus" role="status" class="hint" hidden></p></section>
 <div class="theme-strip"><button type="button" class="theme-quick-button" id="kgThemeQuick" data-kg-theme-toggle aria-haspopup="dialog" aria-label="外観：標準。11種類から選択">外観：標準 ・ 選ぶ ▾</button></div>
-<section class="kg-bgm" aria-label="かにばるBGMプレーヤー">
- <div class="kg-bgm-heading"><div><div class="kg-bgm-title">♪ 集会所BGM</div><span id="kgBgmTrack" class="kg-bgm-track" aria-live="polite">ランダム再生 · 全4曲</span></div><div class="kg-bgm-buttons"><button type="button" class="primary" id="kgBgmPlay" aria-pressed="false">▶ 再生</button><button type="button" id="kgBgmNext" aria-label="次の曲">次へ ⏭</button></div></div>
- <div class="kg-bgm-options"><label for="kgBgmMode">再生モード<select id="kgBgmMode"><option value="random">シャッフル（全4曲）</option><option value="guild-bgm">狩人たちの集会所</option><option value="tavern">狩人たちの酒場</option><option value="adventure">未知なる大地へ</option><option value="hunt">大型モンスターとの対峙</option></select></label><label for="kgBgmVolume">音量<div class="kg-bgm-volume-line"><input id="kgBgmVolume" type="range" min="0" max="100" step="1" value="25"><output id="kgBgmVolumeValue" for="kgBgmVolume">25%</output></div></label></div>
+<section class="kg-bgm" id="kgBgmPanel" data-folded="true" aria-label="かにばるBGMプレーヤー">
+ <div class="kg-bgm-heading"><div class="kg-bgm-title">♪ 集会所BGM</div><div class="kg-bgm-buttons"><button type="button" class="primary" id="kgBgmPlay" aria-pressed="false">▶ 再生</button><button type="button" id="kgBgmFold" aria-expanded="false" aria-controls="kgBgmDetails">詳細 ▾</button></div></div>
+ <div id="kgBgmDetails" class="kg-bgm-details" hidden><div class="kg-bgm-detail-heading"><span id="kgBgmTrack" class="kg-bgm-track" aria-live="polite">ランダム再生 · 全4曲</span><button type="button" id="kgBgmNext" aria-label="次の曲">次へ ⏭</button></div>
+ <div class="kg-bgm-options"><label for="kgBgmMode">再生モード<select id="kgBgmMode"><option value="random">シャッフル（全4曲）</option><option value="guild-bgm">狩人たちの集会所</option><option value="tavern">狩人たちの酒場</option><option value="adventure">未知なる大地へ</option><option value="hunt">大型モンスターとの対峙</option></select></label><label for="kgBgmVolume">音量<div class="kg-bgm-volume-line"><input id="kgBgmVolume" type="range" min="0" max="100" step="1" value="25"><output id="kgBgmVolumeValue" for="kgBgmVolume">25%</output></div></label></div></div>
  <p id="kgBgmStatus" class="kg-bgm-status" role="status">再生ボタンを押すと音楽が流れます。</p><audio id="kgBgmAudio" preload="none" playsinline></audio>
 </section>
 <section class="guild-monster-shelf" aria-label="ハンターズギルドのミニモンスター"><h2 class="guild-shelf-title">かにばる集会所</h2><div class="guild-monster-row"><button type="button" class="guild-monster-button" data-kg-monster="100201" aria-label="リオレウスをタップして遊ぶ"><span class="guild-monster-figure"><span class="guild-monster-portrait" data-kg-portrait="100201" aria-hidden="true"></span></span><span class="guild-monster-name">リオレウス</span></button><button type="button" class="guild-monster-button" data-kg-monster="110201" aria-label="プケプケをタップして遊ぶ"><span class="guild-monster-figure"><span class="guild-monster-portrait" data-kg-portrait="110201" aria-hidden="true"></span></span><span class="guild-monster-name">プケプケ</span></button><button type="button" class="guild-monster-button" data-kg-monster="110701" aria-label="クルルヤックをタップして遊ぶ"><span class="guild-monster-figure"><span class="guild-monster-portrait" data-kg-portrait="110701" aria-hidden="true"></span></span><span class="guild-monster-name">クルルヤック</span></button><button type="button" class="guild-monster-button" data-kg-monster="110101" aria-label="ドスジャグラスをタップして遊ぶ"><span class="guild-monster-figure"><span class="guild-monster-portrait" data-kg-portrait="110101" aria-hidden="true"></span></span><span class="guild-monster-name">ドスジャグラス</span></button></div><div class="guild-shelf-actions"><button type="button" data-kg-monster-picker>モンスター変更</button></div></section>
@@ -2205,12 +2218,18 @@ refreshAll().catch(showRefreshError);
  const tracks=[{id:'guild-bgm',title:'狩人たちの集会所'},{id:'tavern',title:'狩人たちの酒場'},{id:'adventure',title:'未知なる大地へ'},{id:'hunt',title:'大型モンスターとの対峙'}];
  const byId=new Map(tracks.map(t=>[t.id,t])),audio=document.getElementById('kgBgmAudio'),play=document.getElementById('kgBgmPlay'),next=document.getElementById('kgBgmNext'),mode=document.getElementById('kgBgmMode'),volume=document.getElementById('kgBgmVolume'),out=document.getElementById('kgBgmVolumeValue'),title=document.getElementById('kgBgmTrack'),status=document.getElementById('kgBgmStatus');
  if(!audio||!play||!next||!mode||!volume||!out||!title||!status)return;
+ const panel=document.getElementById('kgBgmPanel'),foldButton=document.getElementById('kgBgmFold'),details=document.getElementById('kgBgmDetails'),foldKey='kanibaru.bgm.folded.v1';
+ let folded=true;try{folded=localStorage.getItem(foldKey)!=='false'}catch{}
+ function setFolded(value,save=true){folded=Boolean(value);if(panel&&foldButton&&details){panel.dataset.folded=String(folded);details.hidden=folded;foldButton.textContent=folded?'詳細 ▾':'閉じる ▴';foldButton.setAttribute('aria-expanded',String(!folded))}if(save){try{localStorage.setItem(foldKey,String(folded))}catch{}}}
+ foldButton?.addEventListener('click',()=>setFolded(!folded));
+ window.addEventListener('storage',e=>{if(e.key===foldKey||e.key===null){try{setFolded(localStorage.getItem(foldKey)!=='false',false)}catch{}}});
+ setFolded(folded,false);
  const prefKey='kanibaru.bgm.v1';let prefs={volume:25,mode:'random'};try{const v=JSON.parse(localStorage.getItem(prefKey));if(v&&Number.isFinite(v.volume))prefs.volume=Math.min(100,Math.max(0,Math.round(v.volume)));if(v&&(v.mode==='random'||byId.has(v.mode)))prefs.mode=v.mode}catch{}
  let bag=[],current=null,desired=false,attempt=0,ctx=null,gain=null,source=null;
  function save(){try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}}
  function shuffle(ids){const result=ids.slice();for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
  function choose(){if(prefs.mode!=='random')return prefs.mode;if(!bag.length){bag=shuffle(tracks.map(t=>t.id));if(bag[0]===current&&bag.length>1){[bag[0],bag[1]]=[bag[1],bag[0]]}}if(bag[0]===current&&bag.length>1)[bag[0],bag[1]]=[bag[1],bag[0]];return bag.shift()}
- function sync(){play.textContent=desired?'⏸ 停止':'▶ 再生';play.setAttribute('aria-pressed',String(desired));next.disabled=prefs.mode!=='random';mode.value=prefs.mode;volume.value=String(prefs.volume);out.value=prefs.volume+'%';out.textContent=prefs.volume+'%';title.textContent=current?byId.get(current).title:(prefs.mode==='random'?'ランダム再生 · 全4曲':byId.get(prefs.mode).title)}
+ function sync(){if(panel)panel.dataset.bgmError=String(/^(再生できません|音源を読み込めません)/.test(status.textContent));play.textContent=desired?'⏸ 停止':'▶ 再生';play.setAttribute('aria-pressed',String(desired));next.disabled=prefs.mode!=='random';mode.value=prefs.mode;volume.value=String(prefs.volume);out.value=prefs.volume+'%';out.textContent=prefs.volume+'%';title.textContent=current?byId.get(current).title:(prefs.mode==='random'?'ランダム再生 · 全4曲':byId.get(prefs.mode).title)}
  function applyVolume(){const v=prefs.volume/100;if(gain&&ctx){gain.gain.setTargetAtTime(v,ctx.currentTime,.04);audio.volume=1}else{try{audio.volume=v}catch{}}}
  function prepareAudio(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;try{if(C){ctx=new C();gain=ctx.createGain();gain.gain.value=prefs.volume/100;gain.connect(ctx.destination);source=ctx.createMediaElementSource(audio);source.connect(gain);audio.volume=1}}catch{if(!source){try{ctx?.close()}catch{}ctx=null;gain=null}else{try{source.connect(ctx.destination)}catch{}gain=null}}}if(ctx?.state==='suspended')ctx.resume().catch(()=>{});applyVolume()}
  function setTrack(id){if(!byId.has(id))return;current=id;audio.src='./bgm/'+id+'.mp3';audio.loop=prefs.mode!=='random';sync()}
