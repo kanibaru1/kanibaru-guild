@@ -1449,7 +1449,7 @@ Object.assign(window,{setPartyLock});
 
 function partyCards(eid){return parties.map(p=>{const ids=(p.member_ids||[]).slice(0,4),seats=Array.from({length:4},(_,i)=>members.find(m=>m.id===ids[i])),count=seats.filter(Boolean).length,canShare=!!user&&!!profile,canEdit=canShare&&!p.locked_at,canDelete=!p.locked_at&&(p.created_by===user?.id||isAdmin());return '<article class="party-sheet"><div class="party-sheet-head"><div class="party-sheet-name"><h3>'+esc(p.name)+'</h3><span class="tag">'+count+' / 4人</span>'+(p.locked_at?'<span class="tag party-lock-tag">🔒 確定済み</span>':'<span class="tag">編成中</span>')+'</div><div class="party-sheet-actions"><button class="gold" onclick="savePartyImage(\''+esc(p.id)+'\')">画像保存</button>'+(canShare?'<button class="party-share-button" onclick="openPartyShare(\''+esc(p.id)+'\')">Discordに共有</button>':'')+(canEdit?'<button onclick="openPartyEditor(\''+esc(p.id)+'\')">編成を編集</button>':'')+(canDelete?'<button class="danger" onclick="deleteRow(\'guild_parties\',\''+esc(p.id)+'\')">削除</button>':'')+(isAdmin()?'<button class="gold" '+(!p.locked_at&&count!==4?'disabled title="4人必要です"':'')+' onclick="setPartyLock(\''+esc(p.id)+'\','+(!p.locked_at)+')">'+(p.locked_at?'確定を解除':'PTを確定')+'</button>':'')+'</div></div>'+partyDiagnosis(p)+'<div class="party-members-grid">'+seats.map(m=>m?rosterMemberCard(m,eid):'<div class="roster-empty">空き枠</div>').join('')+'</div><details class="party-shared-memo" '+(p.memo?'open':'')+'><summary>PT専用メモ</summary><p>'+esc(p.memo||'メモはありません。編成を編集から追加できます。')+'</p></details></article>'}).join('')}
 
-let autoPartyDraft=null,autoPartySaving=false,reminderSending=false,ownershipQuery='',ownershipSort='count';
+let autoPartyMode='balanced',autoPartyDraft=null,autoPartySaving=false,reminderSending=false,ownershipQuery='',ownershipSort='count';
 function autoRoundRules(){
  const elements=[['火','火|炎'],['水','水'],['雷','雷|電'],['氷','氷'],['龍','龍|竜|ドラゴン']];
  return monsterRounds().map(r=>{
@@ -1457,17 +1457,21 @@ function autoRoundRules(){
  return {elements:elements.filter(x=>new RegExp(x[1]).test(weakness)).map(x=>x[0]),weapons:Object.keys(arenaWeaponIcons).filter(n=>source.includes(n)&&!(n==='ランス'&&source.includes('ガンランス')&&!source.replace(/ガンランス/g,'').includes('ランス')))}
  })
 }
+const autoPartyModes={balanced:{label:'バランス',weak:4,weapon:3,growth:1},weak:{label:'弱点優先',weak:9,weapon:2,growth:.6},weapon:{label:'武器優先',weak:2,weapon:9,growth:.6},growth:{label:'育成優先',weak:2,weapon:2,growth:3}};
 function autoMemberInfo(m,rules){
  const names=rosterFor(m)?.characters||[],data=rules.map((r,i)=>{
  const name=names[i]||'',ch=arenaCharacterInfo(name),g=growthFor(m,name),known=ARENA_CHARACTERS.some(c=>c.name===name),lvl=['無凸','1凸','2凸','3凸','4凸','5凸','完凸'].indexOf(growthKokoro(g?.kokoro));
- return {weak:known&&r.elements.includes(ch.element),weapon:known&&r.weapons.includes(ch.weapon),growth:Math.max(0,lvl),registered:!!name}
+ const esou=({'◎':3,'〇':2,'△':1,'✕':0})[growthEsou(g?.esou)]??0;
+ return {weak:known&&r.elements.includes(ch.element),weapon:known&&r.weapons.includes(ch.weapon),growth:Math.max(0,lvl)*.5+esou*.5,registered:!!name,hasGrowth:!!g,meikoku:String(g?.meikoku||'').trim()}
  });
- return {m,data,score:data.reduce((n,r)=>n+(r.weak?4:0)+(r.weapon?3:0)+r.growth*.5+(r.registered?.25:0),0)+Math.log10(Math.max(1,Number(m.power)||1))*.3}
+ const w=autoPartyModes[autoPartyMode]||autoPartyModes.balanced;
+ return {m,data,score:data.reduce((n,r)=>n+(r.weak?w.weak:0)+(r.weapon?w.weapon:0)+r.growth*w.growth+(r.registered?.25:0),0)+Math.log10(Math.max(1,Number(m.power)||1))*.3}
 }
 function autoCoverage(team){return {weak:[0,1,2,3].filter(i=>team.some(x=>x.data[i]?.weak)).length,weapon:[0,1,2,3].filter(i=>team.some(x=>x.data[i]?.weapon)).length}}
 function autoObjective(teams){
  const all=teams.flat(),avg=all.reduce((s,x)=>s+x.score,0)/Math.max(1,all.length);
- return teams.reduce((v,t)=>{const c=autoCoverage(t),mean=t.reduce((s,x)=>s+x.score,0)/Math.max(1,t.length);return v+c.weapon*5+c.weak*3-Math.abs(mean-avg)*.45},0)
+ const w=autoPartyModes[autoPartyMode]||autoPartyModes.balanced;
+ return teams.reduce((v,t)=>{const c=autoCoverage(t),mean=t.reduce((s,x)=>s+x.score,0)/Math.max(1,t.length);return v+c.weapon*w.weapon*1.7+c.weak*w.weak*1.7-Math.abs(mean-avg)*.65},0)
 }
 function createAutoCandidates(eligible,rules){
  const pool=eligible.map(m=>autoMemberInfo(m,rules)).sort((a,b)=>b.score-a.score||a.m.display_name.localeCompare(b.m.display_name,'ja'));
@@ -1494,7 +1498,7 @@ function openAutoParty(){
  if(!eligible.length)return notify('未配置の出席者がいません。');
  const teams=createAutoCandidates(eligible,autoRoundRules());
  autoPartyDraft={eventId:event.id,groups:teams.map((t,i)=>({name:'自動PT '+(i+1),member_ids:t.map(x=>x.m.id)}))};
- show('<h3>PT自動編成</h3><p class="hint">'+esc(fmtDate(event.event_date)+' '+event.title)+' ／ 未配置の出席者 '+eligible.length+'人</p><p class="hint">登録済みキャラの弱点属性・対象武器・心得の凸状況・戦力を目安に編成しました。既存PTはそのまま残します。対象武器があっても、武器ボーナスの発動条件は別途確認してください。</p><div class="auto-preview-list">'+teams.map((t,i)=>{const c=autoCoverage(t);return '<div class="auto-preview-team"><label class="workspace-label">PT名<input id="autoTeamName'+i+'" maxlength="80" value="'+esc(autoPartyDraft.groups[i].name)+'"></label><div class="auto-preview-people">'+t.map(x=>'<span>'+esc(x.m.display_name)+(x.m.is_guest?'（仮）':'')+'</span>').join('')+'</div><div class="auto-coverage"><span>'+t.length+' / 4人</span><span>弱点対応 '+c.weak+' / 4戦</span><span>対象武器 '+c.weapon+' / 4戦</span></div></div>'}).join('')+'</div><p class="hint">使用キャラが未登録の人は正確な属性・武器評価ができません。保存後に手動で微調整できます。</p><p class="error" id="autoPartyError"></p><div class="dialog-foot"><button onclick="closeDialog()">キャンセル</button><button class="primary" id="autoPartySave" onclick="saveAutoParty()">この編成を保存</button></div>')
+ show('<h3>PT自動編成</h3><p class="hint">'+esc(fmtDate(event.event_date)+' '+event.title)+' ／ 未配置の出席者 '+eligible.length+'人</p><p class="hint">登録済みキャラの弱点属性・対象武器・心得の凸・絵装評価・戦力を目安に編成しました。既存PTはそのまま残します。対象武器があっても、武器ボーナスの発動条件は別途確認してください。</p><label class="workspace-label">編成方針<select class="workspace-select" onchange="autoPartyMode=this.value;openAutoParty()">'+Object.entries(autoPartyModes).map(([key,mode])=>'<option value="'+key+'" '+(key===autoPartyMode?'selected':'')+'>'+mode.label+'</option>').join('')+'</select></label><div class="auto-preview-list">'+teams.map((t,i)=>{const c=autoCoverage(t);return '<div class="auto-preview-team"><label class="workspace-label">PT名<input id="autoTeamName'+i+'" maxlength="80" value="'+esc(autoPartyDraft.groups[i].name)+'"></label><div class="auto-preview-people">'+t.map(x=>'<span>'+esc(x.m.display_name)+(x.m.is_guest?'（仮）':'')+'</span>').join('')+'</div><div class="auto-coverage"><span>'+t.length+' / 4人</span><span>弱点対応 '+c.weak+' / 4戦</span><span>対象武器 '+c.weapon+' / 4戦</span></div><div class="hint" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px">'+[0,1,2,3].map(j=>'<span>R'+(j+1)+'：弱点 '+t.filter(x=>x.data[j]?.weak).length+'人 / 武器 '+t.filter(x=>x.data[j]?.weapon).length+'人</span>').join('')+'</div><div class="hint">育成データ登録 '+t.filter(x=>x.data.some(r=>r.hasGrowth)).length+'人 / 銘刻入力 '+t.filter(x=>x.data.some(r=>r.meikoku)).length+'人</div></div>'}).join('')+'</div><p class="hint">使用キャラ・育成が未登録の人は評価できない項目があります。銘刻は入力有無のみ表示し、効果を推測しません。保存後に手動で微調整できます。</p><p class="error" id="autoPartyError"></p><div class="dialog-foot"><button onclick="closeDialog()">キャンセル</button><button class="primary" id="autoPartySave" onclick="saveAutoParty()">この編成を保存</button></div>')
 }
 async function saveAutoParty(){
  if(!autoPartyDraft||autoPartySaving||!user||!profile)return;const d=autoPartyDraft,groups=d.groups.map((g,i)=>({...g,name:$('autoTeamName'+i)?.value.trim()||g.name}));if(!confirm(groups.length+'組のPTを追加しますか？'))return;
@@ -1926,7 +1930,7 @@ async function openGameRoster(initialFilter='missing'){
 function grRender(v=grView){
  if(!grActive(v)||!v.data)return;
  const count=s=>s==='unlinked'?grUnlinked(v).length:s==='all'?v.rows.length:v.rows.filter(r=>r.status===s).length;
- $('grPanel').innerHTML='<h3>ゲーム内メンバー照合</h3><p class="hint">名簿更新：'+esc(new Date(v.data.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}))+'<br>ゲーム名とサイトの登録名を照合します。名前が似ている人は要確認、ゲーム名が分からないサイト登録者は「サイト側未照合」で確認できます。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0">'+['all','registered','missing','pending','review','unlinked'].map(s=>'<button class="'+(v.filter===s?'primary':'gold')+'" onclick="grFilter(\''+s+'\')" aria-pressed="'+(v.filter===s)+'"><b style="font-size:18px">'+count(s)+'</b> '+grLabels[s]+'</button>').join('')+'</div><div class="field"><label for="grSearch">名前検索</label><input id="grSearch" placeholder="ゲーム名・サイト名" value="'+esc(v.query)+'" oninput="grSearchChange(this.value)"></div><div class="actions"><button onclick="grCopy()">表示中の名前をコピー</button><button onclick="grReload()">再照合</button><button class="gold" onclick="grEdit()">名簿を編集</button></div><div id="grRows" style="display:grid;gap:8px;margin:12px 0"></div><button onclick="closeDialog()">閉じる</button>';
+ $('grPanel').innerHTML='<h3>ゲーム内メンバー照合</h3><p class="hint">名簿更新：'+esc(new Date(v.data.updated_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}))+'<br>ゲーム名とサイトの登録名を照合します。名前が似ている人は要確認、ゲーム名が分からないサイト登録者は「サイト側未照合」で確認できます。</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0">'+['all','registered','missing','pending','review','unlinked'].map(s=>'<button class="'+(v.filter===s?'primary':'gold')+'" onclick="grFilter(\''+s+'\')" aria-pressed="'+(v.filter===s)+'"><b style="font-size:18px">'+count(s)+'</b> '+grLabels[s]+'</button>').join('')+'</div><div class="field"><label for="grSearch">名前検索</label><input id="grSearch" placeholder="ゲーム名・サイト名" value="'+esc(v.query)+'" oninput="grSearchChange(this.value)"></div><div class="actions"><button onclick="grCopy()">表示中の名前をコピー</button><button onclick="grReload()">再照合</button><button class="gold" onclick="grEdit()">名簿を編集</button><button class="primary" onclick="grOpenOCR()">スクショ読み取り</button></div><div id="grRows" style="display:grid;gap:8px;margin:12px 0"></div><button onclick="closeDialog()">閉じる</button>';
  grRenderRows(v);
 }
 function grVisible(v){const q=grNorm(v.query);return v.rows.filter(r=>(v.filter==='all'||r.status===v.filter)&&(!q||[r.name,r.alias,r.account?.display_name,...r.candidates.map(a=>a.display_name)].some(s=>grNorm(s).includes(q))))}
@@ -1945,7 +1949,7 @@ function grRenderRows(v=grView){
  $('grRows').innerHTML=grVisible(v).map(r=>{
   const status=grLabels[r.status],color={missing:'#fca5a5',review:'#fde68a',pending:'#93c5fd',registered:'#86efac'}[r.status];
   const details=r.account?'サイト名：'+esc(r.account.display_name)+(r.account.approval_status==='rejected'?'（却下済み）':''):r.candidates.length?'一致候補：'+esc(r.candidates.map(a=>a.display_name).join('、')):'一致する登録名なし';
-  return '<div class="member"><div class="member-top"><b style="overflow-wrap:anywhere">'+esc(r.name)+'</b><span class="tag" style="color:'+color+'">'+status+'</span></div><p class="hint" style="overflow-wrap:anywhere">'+details+(r.guest?' / 仮メンバー登録あり':'')+(r.alias?' / 手動指定：'+esc(r.alias):'')+'</p><div class="actions"><button onclick="grLink('+r.index+')">サイト名を指定</button></div></div>';
+  return '<div class="member"><div class="member-top"><b style="overflow-wrap:anywhere">'+esc(r.name)+'</b><span class="tag" style="color:'+color+'">'+status+'</span></div><p class="hint" style="overflow-wrap:anywhere">'+details+(r.guest?' / 仮メンバー登録あり':'')+(r.alias?' / 手動指定：'+esc(r.alias):'')+(Number.isInteger(v.entries[r.index]?.contribution)?' / 貢献 '+esc(v.entries[r.index].contribution)+'（'+esc(v.entries[r.index].contributionWeek||'日付未設定')+'）':'')+'</p><div class="actions"><button onclick="grLink('+r.index+')">サイト名を指定</button></div></div>';
  }).join('')||'<p class="hint">該当するメンバーはいません。</p>';
 }
 function grFilter(s){if(!grActive(grView)||!Object.hasOwn(grLabels,s))return;grView.filter=s;grRender()}
@@ -1961,20 +1965,21 @@ function grSaveNames(){
  if(names.length>500||names.some(s=>s.length>80)||new Set(names.map(grNorm)).size!==names.length){$('grEditError').textContent='500名以内、1名80文字以内、重複なしで入力してください。';return}
  if(!confirm('ゲーム内名簿を'+names.length+'名に更新しますか？'))return;
  const old=new Map(v.entries.map(e=>[grNorm(e.name),e]));
- grSave(v,names.map(name=>({name,...(old.get(grNorm(name))?.siteName?{siteName:old.get(grNorm(name)).siteName}:{})})));
+ grSave(v,names.map(name=>({...(old.get(grNorm(name))||{}),name})));
 }
 function grLink(i){
  const v=grView;if(!grActive(v)||!v.rows[i])return;
  const r=v.rows[i];
  $('grPanel').innerHTML='<h3>サイトの登録名を指定</h3><p>ゲーム名：<b>'+esc(r.name)+'</b></p><p class="hint">同一人物だと確認できた場合だけ、サイトの登録名を指定してください。アカウントの変更・作成は行いません。</p><div class="field"><label for="grAlias">サイト登録名</label><select id="grAlias"><option value="">自動照合に戻す</option>'+v.accounts.slice().sort((a,b)=>a.display_name.localeCompare(b.display_name,'ja')).map((a)=>'<option value="'+esc(a.display_name)+'" '+(r.alias===a.display_name?'selected':'')+'>'+esc(a.display_name)+'（'+esc(a.approval_status==='approved'?'登録済み':a.approval_status==='pending'?'承認待ち':'却下済み')+'）</option>').join('')+'</select></div><p id="grEditError" class="error"></p><div class="actions"><button onclick="grRender()">戻る</button><button id="grSaveBtn" class="primary" onclick="grSaveAlias('+i+')">保存</button></div>';
 }
+function grWithAlias(e,alias){const next={...e};if(alias)next.siteName=alias;else delete next.siteName;return next}
 function grSaveAlias(i){
  const v=grView;if(!grActive(v)||!v.entries[i]||!$('grAlias'))return;
  const alias=$('grAlias').value;
  if(alias&&v.accounts.filter(a=>grNorm(a.display_name)===grNorm(alias)).length!==1){$('grEditError').textContent='登録名が一意ではありません。';return}
  if(alias&&v.rows.some(r=>r.index!==i&&r.account&&grNorm(r.account.display_name)===grNorm(alias))){$('grEditError').textContent='このサイト名は別のゲーム名と一致しています。先に既存の指定を確認してください。';return}
  if(alias&&!confirm('同一人物であることを確認しましたか？'))return;
- grSave(v,v.entries.map((e,j)=>j===i?{name:e.name,...(alias?{siteName:alias}:{})}:e));
+ grSave(v,v.entries.map((e,j)=>j===i?grWithAlias(e,alias):e));
 }
 function grReload(){if(grActive(grView))openGameRoster(grView.filter)}
 function grReverseLink(i){
@@ -1992,7 +1997,7 @@ function grReverseSave(i){
  if(v.accounts.filter(b=>grNorm(b.display_name)===grNorm(a.display_name)).length!==1){$('grEditError').textContent='サイト登録名が一意ではありません。';return}
  if(v.rows.some(x=>x.index!==idx&&x.account?.id===a.id)){$('grEditError').textContent='このサイト名は別のゲーム名と一致しています。先に既存の指定を確認してください。';return}
  if(!confirm(a.display_name+' と '+r.name+' は同一人物ですか？'))return;
- grSave(v,v.entries.map((e,j)=>j===idx?{name:e.name,siteName:a.display_name}:e));
+ grSave(v,v.entries.map((e,j)=>j===idx?grWithAlias(e,a.display_name):e));
 }
 async function grSave(v,entries){
  if(!grActive(v)||v.saving)return;
@@ -2014,4 +2019,5 @@ function showRefreshError(e){
 supabase.auth.onAuthStateChange((_event,_session)=>{setTimeout(()=>refreshAll().catch(showRefreshError),0)});
 refreshAll().catch(showRefreshError);
 </script>
+<script src="./roster-ocr.js"></script>
 </body></html>
