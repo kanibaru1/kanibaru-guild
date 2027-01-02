@@ -1634,7 +1634,7 @@ function render(){
  if(page==='home')dashboardLoadCounts();
  if(page==='notices')dashboardMarkNotices();
  if(page==='arena')renderArenaPage();
- if(page==='settings')$('app').innerHTML=`<section class="panel"><h2>⚙ 管理設定</h2><p>ログイン中：<b>${esc(profile.display_name)}</b></p><p>権限：<b>${isAdmin()?'管理者':'メンバー'}</b></p>${window.guildThemeSettingsMarkup()}<div class="member" style="margin:14px 0"><h3>🦀 Android版 小窓アプリ</h3><p>かにばるPTアシスト <span class="tag">Ver.0.2.0</span></p><p class="hint">ゲーム中にPTメンバー・使用予定キャラ・今週の対戦情報を小窓で確認できます。</p><a href="./downloads/kanibaru-pt-assist-v0.2.0.apk" download="kanibaru-pt-assist-v0.2.0.apk" style="display:inline-block;box-sizing:border-box;max-width:100%;text-align:center;text-decoration:none;padding:12px 16px;border-radius:12px;background:linear-gradient(100deg,var(--kg-tone-ef8299,#ef8299),var(--kg-tone-e7bd4c,#e7bd4c));color:var(--kg-tone-28131a,#28131a);font-weight:800">Android版 APKをダウンロード</a><details style="margin-top:12px"><summary>インストール・使い方</summary><ol style="padding-left:22px;line-height:1.7"><li>Android端末でAPKをダウンロードし、インストールします。必要な場合は、この配布元からのアプリのインストールを許可してください。</li><li>サイトと同じアカウントでログインします。</li><li>「他のアプリの上に表示」を許可し、PTまたは対戦情報の小窓を開始します。</li><li>ゲームを開き、不要なときは「−」で縮小、🦀で展開します。</li></ol><p class="hint">Android専用の試用版です。旧版から上書きできない場合は、旧版をアンインストールして入れ直してください。サイトのデータは消えません。</p></details></div><div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">管理者がお知らせを投稿したとき、スマホに通知を届けます。</p><div class="actions"><button class="primary" onclick="enablePush()">通知を受け取る</button><button onclick="disablePush()">通知を停止</button></div><p class="hint">通知の許可を求められたら「許可」を選んでね。</p></div><div class="member" style="margin:14px 0"><h3>Discord連携</h3><p class="hint">Discordから育成状況・出欠・闘技場の使用キャラを登録できます。</p><button class="primary" onclick="openDiscordLink()">Discord連携設定</button>${isAdmin()?'<button class="gold" onclick="openNotificationConfig()">Discord自動通知設定</button><button class="party-share-button" onclick="openPartyShareConfig()">PT共有先設定</button><button class="guild-discord-join" onclick="openGuildDiscordInvite()">Discord招待リンク設定</button>':''}</div>${isAdmin()?'<h3>公開・運用管理</h3><div class="admin-tools-buttons"><button class="gold" onclick="openRegistrationRequests()">登録申請・承認</button><button class="gold" onclick="openDuplicateAccounts()">重複アカウント管理</button><button class="gold" onclick="openGameRoster()">ゲーム内メンバー照合</button><button class="gold" onclick="kgEmojiAdmin()">共有絵文字・スタンプ管理</button><button class="gold" onclick="openRegistrationNotification()">登録申請通知設定</button><button class="primary" onclick="openBackups()">データのバックアップ</button><button class="gold" onclick="openEditHistory()">編集履歴</button></div><h3>👥 メンバー管理</h3><p class="hint">登録済みアカウントの管理者権限やメンバー情報を管理できます。</p><div style="display:grid;gap:10px">'+members.filter(m=>!m.is_guest).map(m=>`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':'メンバー'}</span></div><p>武器：${esc(m.weapon||'未登録')} / 戦力：${Number(m.power||0).toLocaleString()}</p>${m.id===user.id?'<span class="pill">自分のアカウント</span>':`<div class="actions"><button onclick="editMember('${m.id}')">情報を編集</button><button onclick="toggleAdmin('${m.id}',${!m.is_admin})">${m.is_admin?'管理者を解除':'管理者に追加'}</button><button class="danger" onclick="removeMember('${m.id}','${esc(m.display_name)}')">メンバー削除</button></div>`}<div class="actions"><button onclick="resetMemberPassword('${m.id}')">🔑 パスワード再設定</button></div></div>`).join('')+'</div><h3 style="margin-top:24px">👤 仮メンバー</h3><p class="hint">名前だけで追加したメンバーです。本人がアカウント登録したら「アカウントと紐付け」から統合できます。</p><button class="primary" onclick="addGuestForm()">＋ 仮メンバーを追加</button><div style="display:grid;gap:10px;margin-top:10px">'+guestMembers.filter(g=>!g.linked_user_id).map(g=>`<div class="member"><div class="member-top"><b>${esc(g.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><div class="actions"><button onclick="editGuestForm('${g.id}')">名前を編集</button><button onclick="linkGuestForm('${g.id}')">アカウントと紐付け</button><button class="danger" onclick="deleteGuestMember('${g.id}')">削除</button></div></div>`).join('')+'</div>':'<p class="hint">管理者専用の設定です。管理者に問い合わせてください。</p>'}<div class="actions"><button onclick="logout()">ログアウト</button></div></section>`;
+ if(page==='settings')$('app').innerHTML=`<section class="panel"><h2>⚙ 管理設定</h2><p>ログイン中：<b>${esc(profile.display_name)}</b></p><p>権限：<b>${isAdmin()?'管理者':'メンバー'}</b></p>${window.guildThemeSettingsMarkup()}<div class="member" style="margin:14px 0"><h3>🦀 Android版 小窓アプリ</h3><p>かにばるPTアシスト <span class="tag">Ver.0.2.0</span></p><p class="hint">ゲーム中にPTメンバー・使用予定キャラ・今週の対戦情報を小窓で確認できます。</p><a href="./downloads/kanibaru-pt-assist-v0.2.0.apk" download="kanibaru-pt-assist-v0.2.0.apk" style="display:inline-block;box-sizing:border-box;max-width:100%;text-align:center;text-decoration:none;padding:12px 16px;border-radius:12px;background:linear-gradient(100deg,var(--kg-tone-ef8299,#ef8299),var(--kg-tone-e7bd4c,#e7bd4c));color:var(--kg-tone-28131a,#28131a);font-weight:800">Android版 APKをダウンロード</a><details style="margin-top:12px"><summary>インストール・使い方</summary><ol style="padding-left:22px;line-height:1.7"><li>Android端末でAPKをダウンロードし、インストールします。必要な場合は、この配布元からのアプリのインストールを許可してください。</li><li>サイトと同じアカウントでログインします。</li><li>「他のアプリの上に表示」を許可し、PTまたは対戦情報の小窓を開始します。</li><li>ゲームを開き、不要なときは「−」で縮小、🦀で展開します。</li></ol><p class="hint">Android専用の試用版です。旧版から上書きできない場合は、旧版をアンインストールして入れ直してください。サイトのデータは消えません。</p></details></div><div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">管理者がお知らせを投稿したとき、スマホに通知を届けます。</p><div class="actions"><button class="primary" onclick="enablePush()">通知を受け取る</button><button onclick="disablePush()">通知を停止</button></div><p class="hint">通知の許可を求められたら「許可」を選んでね。</p></div><div class="member" style="margin:14px 0"><h3>Discord連携</h3><p class="hint">Discordから育成状況・出欠・闘技場の使用キャラを登録できます。</p><button class="primary" onclick="openDiscordLink()">Discord連携設定</button>${isAdmin()?'<button class="gold" onclick="openNotificationConfig()">Discord自動通知設定</button><button class="party-share-button" onclick="openPartyShareConfig()">PT共有先設定</button><button class="guild-discord-join" onclick="openGuildDiscordInvite()">Discord招待リンク設定</button>':''}</div>${isAdmin()?'<h3>公開・運用管理</h3><div class="admin-tools-buttons"><button class="gold" onclick="openRegistrationRequests()">登録申請・承認</button><button class="gold" onclick="openDuplicateAccounts()">重複アカウント管理</button><button class="gold" onclick="openGameRoster()">ゲーム内メンバー照合</button><button class="primary" onclick="openGameRoster(\'all\',true)">名簿スクショ一括読み取り</button><button class="gold" onclick="kgEmojiAdmin()">共有絵文字・スタンプ管理</button><button class="gold" onclick="openRegistrationNotification()">登録申請通知設定</button><button class="primary" onclick="openBackups()">データのバックアップ</button><button class="gold" onclick="openEditHistory()">編集履歴</button></div><h3>👥 メンバー管理</h3><p class="hint">登録済みアカウントの管理者権限やメンバー情報を管理できます。</p><div style="display:grid;gap:10px">'+members.filter(m=>!m.is_guest).map(m=>`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':'メンバー'}</span></div><p>武器：${esc(m.weapon||'未登録')} / 戦力：${Number(m.power||0).toLocaleString()}</p>${m.id===user.id?'<span class="pill">自分のアカウント</span>':`<div class="actions"><button onclick="editMember('${m.id}')">情報を編集</button><button onclick="toggleAdmin('${m.id}',${!m.is_admin})">${m.is_admin?'管理者を解除':'管理者に追加'}</button><button class="danger" onclick="removeMember('${m.id}','${esc(m.display_name)}')">メンバー削除</button></div>`}<div class="actions"><button onclick="resetMemberPassword('${m.id}')">🔑 パスワード再設定</button></div></div>`).join('')+'</div><h3 style="margin-top:24px">👤 仮メンバー</h3><p class="hint">名前だけで追加したメンバーです。本人がアカウント登録したら「アカウントと紐付け」から統合できます。</p><button class="primary" onclick="addGuestForm()">＋ 仮メンバーを追加</button><div style="display:grid;gap:10px;margin-top:10px">'+guestMembers.filter(g=>!g.linked_user_id).map(g=>`<div class="member"><div class="member-top"><b>${esc(g.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><div class="actions"><button onclick="editGuestForm('${g.id}')">名前を編集</button><button onclick="linkGuestForm('${g.id}')">アカウントと紐付け</button><button class="danger" onclick="deleteGuestMember('${g.id}')">削除</button></div></div>`).join('')+'</div>':'<p class="hint">管理者専用の設定です。管理者に問い合わせてください。</p>'}<div class="actions"><button onclick="logout()">ログアウト</button></div></section>`;
 }
 function memberCards(ms){return ms.map(m=>m.is_guest?`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><p class="growth-status">サイト未登録・名前のみ</p>${isAdmin()?`<div class="actions"><button onclick="editGuestForm('${m.id}')">名前を編集</button><button class="danger" onclick="deleteGuestMember('${m.id}')">削除</button></div>`:''}</div>`:`<div class="member growth-click" role="button" tabindex="0" onclick="openGrowthPage('${m.id}')"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':esc(m.role||'メンバー')}</span></div><p>使用武器：${esc(m.weapon||'未登録')}　/　戦力：${Number(m.power||0).toLocaleString()}</p><p class="growth-status">タップして育成状況を確認 →</p>${m.id===user.id?`<div class="actions"><button onclick="event.stopPropagation();openOwnMemberEdit()">自分の情報を編集</button></div>`:isAdmin()?`<div class="actions"><button onclick="event.stopPropagation();editMember('${m.id}')">武器・戦力を編集</button></div>`:''}</div>`).join('')||'<div class="empty">メンバーがいません</div>'}
 function filterMembers(){const q=$('memberSearch').value.toLowerCase();$('memberGrid').innerHTML=memberCards(members.filter(m=>(m.display_name+m.weapon).toLowerCase().includes(q)))}
@@ -1819,9 +1819,9 @@ function currentPartyActivity(){const all=sortedActivities();return all.find(e=>
 function setPartyActivity(id){partyActivityId=id;renderPartyPage()}
 function assignedIds(){return new Set(parties.flatMap(p=>p.member_ids||[]))}
 
-function diagnosisRound(p,i,rule,r){
+function diagnosisRound(p,i,rule,r,overrides={}){
  const entries=(p.member_ids||[]).slice(0,4).map(id=>members.find(m=>m.id===id)).filter(Boolean).map(m=>{
-  const name=rosterFor(m)?.characters?.[i]||'',c=ARENA_CHARACTERS.find(c=>c.name===name),g=growthFor(m,name);
+  const name=Object.hasOwn(overrides,m.id)?overrides[m.id]:(rosterFor(m)?.characters?.[i]||''),c=ARENA_CHARACTERS.find(c=>growthNorm(c.name)===growthNorm(name)),g=growthFor(m,name);
   const weak=!rule.elements.length||!c||c.rarity==='主人公'||!c.element||c.element==='無'?null:rule.elements.includes(c.element);
   const weapon=!rule.weapons.length||!c?null:rule.weapons.includes(c.weapon);
   const filled=!!(g&&(g.kokoro||g.meikoku||g.esou));
@@ -1838,7 +1838,7 @@ function diagnosisRound(p,i,rule,r){
   if(weaponMatches.length){label=presence?'編成条件達成'+(pct?' '+pct:''):'武器一致・発動条件要確認';tone=presence?'good':'warn'}
   else {label=missing?'使用キャラ未確定':'対象武器なし';tone=missing?'neutral':'bad'}
  }else if(bonus) {label='詳細条件を確認';tone='warn'}
- return {entries,matches,unknown,weaponMatches,pct,label,tone};
+ return {entries,matches,unknown,weaponMatches,pct,label,tone,missing,complete:entries.filter(e=>e.g?.kokoro&&e.g?.meikoku&&e.g?.esou).length};
 }
 function diagnosisCandidates(e,rule){
  if(e.weak===true&&e.weapon===true)return [];
@@ -1848,11 +1848,67 @@ function diagnosisCandidates(e,rule){
   return {...x,weak,weapon,score:(weak?2:0)+(weapon?2:0)+Math.max(0,GROWTH_KOKORO.indexOf(growthKokoro(x.g.kokoro)))/20}
  }).filter(x=>(x.weak&&e.weak!==true)||(x.weapon&&e.weapon!==true)).sort((a,b)=>b.score-a.score).slice(0,2)
 }
+
+function ptOwnedChoices(e,rule){
+ const known=new Map();
+ const rows=growthList(growthRecords.find(x=>x.user_id===e.m.id));
+ for(const g of rows){
+  const c=ARENA_CHARACTERS.find(c=>growthNorm(c.name)===growthNorm(g.name));
+  if(!c||known.has(c.name))continue;
+  const weak=c.rarity!=='主人公'&&rule.elements.includes(c.element),weapon=rule.weapons.includes(c.weapon);
+  known.set(c.name,{c,g,weak,weapon});
+ }
+ return [...known.values()].sort((a,b)=>(Number(b.weak)+Number(b.weapon))-(Number(a.weak)+Number(a.weapon))||GROWTH_KOKORO.indexOf(growthKokoro(b.g.kokoro))-GROWTH_KOKORO.indexOf(growthKokoro(a.g.kokoro)));
+}
+function ptRoles(d){return ['極撃','巧作','支援','主人公'].map(t=>t+' '+d.entries.filter(e=>e.c?.type===t).length+'人').join(' / ')}
+function ptRoundNeeds(d,rule){
+ const notes=[];
+ if(d.entries.length<4)notes.push('空き枠 '+(4-d.entries.length)+'人');
+ if(d.missing)notes.push('使用キャラ未確定 '+d.missing+'人');
+ if(rule.elements.length&&!d.matches)notes.push(d.unknown?'弱点一致未確認':'弱点一致なし');
+ if(rule.weapons.length&&!d.weaponMatches.length)notes.push('対象武器の候補を確認');
+ else if(d.tone==='warn')notes.push('武器の発動条件を確認');
+ if(d.complete<d.entries.length)notes.push('育成の未入力項目 '+(d.entries.length-d.complete)+'人');
+ return notes.length?notes.join(' ／ '):'登録上の確認項目は揃っています';
+}
+function ptSimSummary(a,b,rule){
+ const weak=rule.elements.length?'弱点一致 '+a.matches+' → '+b.matches+'人':'弱点：未設定';
+ return '<div class="diagnosis-tags"><span class="diagnosis-pill neutral">'+esc(weak)+'</span><span class="diagnosis-pill '+b.tone+'">'+esc(b.label)+'</span></div><small>対象武器 '+a.weaponMatches.length+' → '+b.weaponMatches.length+'人 ／ 育成3項目入力 '+a.complete+' → '+b.complete+'人</small><small>'+esc(ptRoles(b))+'</small><p class="hint" style="margin:6px 0">'+esc(ptRoundNeeds(b,rule))+'</p>';
+}
+function ptSimulation(p,i,d,rule){
+ if(!d.entries.length)return '';
+ return '<details class="diagnosis-people" data-pt-sim data-party="'+esc(p.id)+'" data-round="'+i+'"><summary>キャラ変更シミュレーション</summary><p class="hint">育成登録済みのキャラで試算。保存はされません。</p>'+d.entries.map(e=>{
+  const choices=ptOwnedChoices(e,rule).filter(x=>growthNorm(x.c.name)!==growthNorm(e.name));
+  return '<label class="workspace-label">'+esc(e.m.display_name)+'<select data-member="'+esc(e.m.id)+'" onchange="ptSimUpdate(this)"><option value="'+esc(e.name)+'">'+esc(e.name||'未選択')+'（現在）</option>'+choices.map(x=>'<option value="'+esc(x.c.name)+'">'+esc(x.c.name+(x.weak?' ・弱点':'')+(x.weapon?' ・対象武器':'')+(x.g.kokoro?' ・'+x.g.kokoro:''))+'</option>').join('')+'</select></label>'
+ }).join('')+'<div data-pt-result>'+ptSimSummary(d,d,rule)+'</div><button type="button" onclick="ptSimReset(this)">元の編成に戻す</button></details>';
+}
+function ptSimUpdate(control){
+ const panel=control.closest('[data-pt-sim]');if(!panel)return;
+ const p=parties.find(x=>x.id===panel.dataset.party),i=Number(panel.dataset.round);
+ if(!p||!Number.isInteger(i)||i<0||i>3)return;
+ const rule=autoRoundRules()[i],r=monsterRounds()[i],base=diagnosisRound(p,i,rule,r),overrides=Object.create(null);
+ for(const select of panel.querySelectorAll('select[data-member]')){
+  const e=base.entries.find(e=>e.m.id===select.dataset.member);
+  if(e&&(select.value===e.name||ptOwnedChoices(e,rule).some(x=>x.c.name===select.value)))overrides[e.m.id]=select.value;
+ }
+ panel.querySelector('[data-pt-result]').innerHTML=ptSimSummary(base,diagnosisRound(p,i,rule,r,overrides),rule);
+}
+function ptSimReset(control){const panel=control.closest('[data-pt-sim]');if(!panel)return;panel.querySelectorAll('select[data-member]').forEach(s=>s.selectedIndex=0);ptSimUpdate(control)}
+Object.assign(window,{ptSimUpdate,ptSimReset});
+function ptDiagnosisOverview(p,rules,rounds){
+ const ds=rounds.map((r,i)=>diagnosisRound(p,i,rules[i],r)),seatCount=ds[0]?.entries.length||0;
+ const choices=ds.reduce((n,d)=>n+d.entries.filter(e=>e.c).length,0),full=ds.reduce((n,d)=>n+d.complete,0);
+ const knownWeak=ds.filter((d,i)=>rules[i].elements.length).length,knownWeapons=ds.filter((d,i)=>rules[i].weapons.length).length;
+ const weak=ds.filter(d=>d.matches>0).length,weapon=ds.filter(d=>d.weaponMatches.length).length;
+ const line=(label,n,total)=>'<div class="member" style="padding:9px;min-width:0"><small>'+label+'</small><strong style="display:block;font-size:19px">'+(total?n+' / '+total:'—')+'</strong></div>';
+ return '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0">'+line('PT人数',seatCount,4)+line('使用キャラ確定',choices,16)+line('弱点一致あり（戦）',weak,knownWeak)+line('対象武器あり（戦）',weapon,knownWeapons)+line('育成3項目入力',full,16)+'</div><p class="hint">対象武器がいることと実戦で発動することは別です。主人公の属性・未登録データは要確認。</p>';
+}
+
 function partyDiagnosis(p){
  const rules=autoRoundRules(),rounds=monsterRounds();
- return '<details class="party-diagnosis" open><summary>PT適性診断・武器ボーナス</summary><p class="hint">登録内容から編成時の適性を判定。実戦での発動や火力は保証しません。</p><div class="diagnosis-grid">'+rounds.map((r,i)=>{
+ return '<details class="party-diagnosis" open><summary>PT戦力診断・武器ボーナス</summary><p class="hint">登録データから4戦の準備状況を比較。実際の狩猟力・火力は算出していません。</p>'+ptDiagnosisOverview(p,rules,rounds)+'<div class="diagnosis-grid">'+rounds.map((r,i)=>{
  const rule=rules[i],d=diagnosisRound(p,i,rule,r),n=d.entries.length,filled=d.entries.filter(e=>e.filled).length;
- return '<article class="diagnosis-round"><div class="diagnosis-title">'+arenaMonsterArt(r.monster)+'<div><small>第'+(i+1)+'戦</small><b>'+esc(r.monster||'未設定')+'</b></div></div><div class="diagnosis-line"><span>弱点 '+esc(r.weakness||'未設定')+'</span><b class="diagnosis-pill '+(!rule.elements.length||!n?'neutral':d.matches===n?'good':d.unknown?'warn':'bad')+'">'+(rule.elements.length&&n?d.matches+' / '+n+'人':'—')+'</b></div>'+(rule.elements.length&&d.unknown?'<small class="hint">属性要確認 '+d.unknown+'人</small>':'')+'<div class="diagnosis-line"><span>武器ボーナス</span></div><b class="diagnosis-pill '+d.tone+'">'+esc(d.label)+'</b><small class="diagnosis-weapons">'+esc(rule.weapons.join('・')||'指定武器未判定')+'</small>'+(d.tone==='warn'&&d.pct?'<small class="hint">効果 '+esc(d.pct)+'（条件達成時）</small>':'')+'<div class="diagnosis-line"><span>育成入力済み</span><b>'+filled+' / '+n+'人</b></div><details class="diagnosis-people"><summary>メンバー別・候補を見る</summary>'+d.entries.map(e=>{
+ return '<article class="diagnosis-round"><div class="diagnosis-title">'+arenaMonsterArt(r.monster)+'<div><small>第'+(i+1)+'戦</small><b>'+esc(r.monster||'未設定')+'</b></div></div><div class="diagnosis-line"><span>弱点 '+esc(r.weakness||'未設定')+'</span><b class="diagnosis-pill '+(!rule.elements.length||!n?'neutral':d.matches===n?'good':d.unknown?'warn':'bad')+'">'+(rule.elements.length&&n?d.matches+' / '+n+'人':'—')+'</b></div>'+(rule.elements.length&&d.unknown?'<small class="hint">属性要確認 '+d.unknown+'人</small>':'')+'<div class="diagnosis-line"><span>武器ボーナス</span></div><b class="diagnosis-pill '+d.tone+'">'+esc(d.label)+'</b><small class="diagnosis-weapons">'+esc(rule.weapons.join('・')||'指定武器未判定')+'</small>'+(d.tone==='warn'&&d.pct?'<small class="hint">効果 '+esc(d.pct)+'（条件達成時）</small>':'')+'<div class="diagnosis-line"><span>育成入力済み</span><b>'+filled+' / '+n+'人</b></div><div class="diagnosis-line"><span>育成3項目入力</span><b>'+d.complete+' / '+n+'人</b></div><small>'+esc(ptRoles(d))+'</small><p class="hint">'+esc(ptRoundNeeds(d,rule))+'</p>'+ptSimulation(p,i,d,rule)+(r.ecology?'<details class="diagnosis-people"><summary>環境生態</summary><p>'+esc(r.ecology)+'</p></details>':'')+'<details class="diagnosis-people"><summary>メンバー別・候補を見る</summary>'+d.entries.map(e=>{
  const candidates=diagnosisCandidates(e,rule);
  return '<div class="diagnosis-person"><b>'+esc(e.m.display_name)+'</b><small>'+esc(e.name||'使用キャラ未選択')+'</small><div class="diagnosis-tags"><span class="diagnosis-pill '+(e.weak===true?'good':e.weak===false?'bad':'neutral')+'">'+(e.weak===true?'弱点一致':e.weak===false?'属性不一致':'属性要確認')+'</span><span class="diagnosis-pill '+(e.weapon===true?'good':e.weapon===false?'neutral':'neutral')+'">'+(e.weapon===true?'対象武器':e.weapon===false?'対象外':'武器未判定')+'</span></div><small>心得 '+esc(e.g?.kokoro||'—')+' / 銘刻 '+esc(e.g?.meikoku||'—')+' / 絵装 '+esc(e.g?.esou||'—')+'</small>'+(candidates.length?'<small class="diagnosis-candidate">登録済み候補：'+candidates.map(x=>esc(x.c.name)+'（'+(x.weak?'弱点':'')+(x.weak&&x.weapon?'・':'')+(x.weapon?'武器':'')+'）').join('、')+'</small>':'')+'</div>'
  }).join('')+'</details>'+(r.weaponBonus?'<details class="diagnosis-people"><summary>発動条件の原文</summary><p>'+esc(r.weaponBonus)+'</p></details>':'')+'</article>'
@@ -2446,7 +2502,7 @@ function grUnlinkedVisible(v){
  return grUnlinked(v).filter(r=>!q||[r.account.display_name,...r.candidates.map(c=>c.name)].some(s=>grNorm(s).includes(q)));
 }
 function grActive(v){return grView===v&&!!$('grPanel')&&$('modal').classList.contains('show')&&isAdmin()&&user?.id===v.userId}
-async function openGameRoster(initialFilter='missing'){
+async function openGameRoster(initialFilter='missing',startOCR=false){
  if(!isAdmin())return;
  const v={userId:user.id,filter:Object.hasOwn(grLabels,initialFilter)?initialFilter:'missing',query:'',data:null,entries:[],accounts:[],guests:[]};grView=v;
  show('<div id="grPanel"><h3>ゲーム内メンバー照合</h3><p class="hint">最新の登録状況を確認中…</p><button onclick="closeDialog()">閉じる</button></div>');
@@ -2465,6 +2521,7 @@ async function openGameRoster(initialFilter='missing'){
   v.accounts=[...new Map([...p.data,...a.requests].map(a=>[a.id,a])).values()];v.guests=g.data||[];
   v.rows=grCompare(v.entries,v.accounts,v.guests);
   grRender(v);
+  if(startOCR)grOpenOCR();
  }catch(e){if(grActive(v))$('grPanel').innerHTML='<h3>ゲーム内メンバー照合</h3><p class="error">取得に失敗しました。'+esc(e.message||'通信状態をご確認ください。')+'</p><div class="actions"><button onclick="openGameRoster()">再取得</button><button onclick="closeDialog()">閉じる</button></div>'}
 }
 function grRender(v=grView){
@@ -2554,23 +2611,99 @@ Object.assign(window,{openGameRoster,grFilter,grSearchChange,grCopy,grEdit,grRen
 /* Local, opt-in roster screenshot OCR. No image is sent to Supabase. */
 let grOCR=null;
 function grOCRActive(o){return grOCR===o&&grActive(o.v)&&!!$('grOCRPanel')}
+function grOCRDefault(){return {start:22,step:13.4,count:5,nameX:31,pointsX:64.5}}
 function grOpenOCR(){
  const v=grView;if(!grActive(v)||v.saving)return;
- const o={v,rows:[],img:null,busy:false,request:0};grOCR=o;
- $('grPanel').innerHTML='<div id="grOCRPanel"><h3>ゲーム名簿・スクショ読み取り</h3><p class="hint">ゲーム内の「冒険団／メンバー」の横長画像を選択。名前と今週の貢献を端末内で読み取ります。青枠＝名前、黄枠＝貢献。位置を合わせてから実行してください。</p><label class="workspace-label">スクリーンショット<input id="grOCRFile" type="file" accept="image/*" onchange="grOCRChoose(this)"></label><canvas id="grOCRPreview" style="display:none;width:100%;height:auto;border-radius:8px"></canvas><div id="grOCROptions" style="display:none"><label class="workspace-label">1行目の名前の位置（高さ）<input type="range" id="grOCRStart" min="16" max="29" step=".2" value="22" oninput="grOCRDraw()"></label><label class="workspace-label">行の間隔<input type="range" id="grOCRStep" min="10" max="16" step=".2" value="13.4" oninput="grOCRDraw()"></label><label class="workspace-label">読み取る行数<select id="grOCRCount" onchange="grOCRDraw()"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><button class="gold" id="grOCRRun" onclick="grOCRRun()">読み取って候補に追加</button></div><p id="grOCRStatus" class="hint" role="status"></p><label class="workspace-label">貢献データの対象日（週の目印）<input id="grOCRWeek" type="date" value="'+esc(japanDate())+'"></label><p class="hint">結果は修正可能です。追加する行だけチェックしてください。別の画像も選択できます。貢献が空欄の場合は名前のみ保存します。既存の紐付けや出欠は維持します。</p><div id="grOCRRows"></div><button onclick="grOCRAdd()">手入力の行を追加</button><p class="error" id="grEditError"></p><div class="actions"><button onclick="grRender()">戻る（未保存の候補を破棄）</button><button class="primary" id="grSaveBtn" onclick="grOCRSave()">確認して名簿に反映</button></div></div>';
+ const o={v,rows:[],img:null,busy:false,request:0,files:[],selected:-1,loading:false};grOCR=o;
+ $('grPanel').innerHTML='<div id="grOCRPanel"><h3>ゲーム名簿・スクショ一括読み取り</h3><p class="hint">冒険団／メンバーの横長画像を最大10枚選択。端末内でゲーム名と今週の貢献を読み取ります。各画像の青枠（名前）と黄枠（貢献）を確認してください。</p><label class="workspace-label">スクリーンショット（複数選択可）<input id="grOCRFile" type="file" accept="image/*" multiple onchange="grOCRChoose(this)"></label><div id="grOCRPages" style="display:none"><label class="workspace-label">確認する画像<select id="grOCRPage" onchange="grOCRSelect(Number(this.value))"></select></label></div><canvas id="grOCRPreview" style="display:none;width:100%;height:auto;border-radius:8px"></canvas><div id="grOCROptions" style="display:none"><details><summary>読み取り枠を調整（画像ごと）</summary><label class="workspace-label">1行目の高さ<input type="range" id="grOCRStart" min="15" max="30" step=".2" value="22" oninput="grOCRDraw()"></label><label class="workspace-label">行の間隔<input type="range" id="grOCRStep" min="9" max="17" step=".2" value="13.4" oninput="grOCRDraw()"></label><label class="workspace-label">名前欄の横位置<input type="range" id="grOCRNameX" min="20" max="43" step=".5" value="31" oninput="grOCRDraw()"></label><label class="workspace-label">貢献欄の横位置<input type="range" id="grOCRPointsX" min="54" max="79" step=".5" value="64.5" oninput="grOCRDraw()"></label><label class="workspace-label">読み取る行数<select id="grOCRCount" onchange="grOCRDraw()"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label></details><div class="actions"><button class="primary" id="grOCRRunAll" onclick="grOCRRun(true)">全画像を一括読み取り</button><button class="gold" id="grOCRRun" onclick="grOCRRun(false)">この画像だけ読み取り</button></div></div><p id="grOCRStatus" class="hint" role="status"></p><label class="workspace-label">貢献データの対象日（週の目印）<input id="grOCRWeek" type="date" value="'+esc(japanDate())+'"></label><p class="hint">既存名簿と一致した確度の高い候補だけ初期チェックします。新規名や誤認識候補は確認してからチェックしてください。既存のアカウント紐付け・出欠は維持されます。</p><div id="grOCRRows"></div><button id="grOCRAdd" onclick="grOCRAdd()">手入力の行を追加</button><p class="error" id="grEditError"></p><div class="actions"><button onclick="grRender()">戻る（未保存の候補を破棄）</button><button class="primary" id="grSaveBtn" onclick="grOCRSave()">確認して名簿に反映</button></div></div>';
  grOCRRows();
 }
 function grOCRReadFields(o){if(!grOCRActive(o))return;for(let i=0;i<o.rows.length;i++){const r=o.rows[i];r.name=$('grOCRName'+i)?.value??r.name;r.points=$('grOCRPoints'+i)?.value??r.points;r.use=$('grOCRUse'+i)?.checked??r.use}}
-function grOCRRows(){const o=grOCR;if(!grOCRActive(o))return;$('grOCRRows').innerHTML=o.rows.map((r,i)=>'<div class="member" style="margin:7px 0"><label style="display:flex;align-items:center;gap:8px"><input id="grOCRUse'+i+'" type="checkbox" '+(r.use?'checked':'')+' style="width:auto">反映する行 '+(i+1)+(r.conf!=null?'（認識目安 '+Math.round(r.conf)+'%）':'')+'</label><label class="workspace-label">ゲーム名<input id="grOCRName'+i+'" maxlength="80" value="'+esc(r.name)+'"></label><label class="workspace-label">今週の貢献<input id="grOCRPoints'+i+'" inputmode="numeric" placeholder="未入力でも可" value="'+esc(r.points)+'"></label></div>').join('')||'<p class="hint">まだ候補がありません。</p>'}
+function grOCRExisting(o,name){return o.v.entries.filter(e=>grNorm(e.name)===grNorm(name))}
+function grOCRRows(){
+ const o=grOCR;if(!grOCRActive(o))return;
+ const counts=new Map();for(const r of o.rows){const k=grNorm(r.name);if(k)counts.set(k,(counts.get(k)||0)+1)}
+ $('grOCRRows').innerHTML='<p class="hint">候補 '+o.rows.length+'件 ／ 初期チェックは確度の目安であり、正しさを保証しません。</p>'+o.rows.map((r,i)=>{
+  const exact=grOCRExisting(o,r.name),similar=r.name&&!exact.length?o.v.entries.filter(e=>grSimilar(e.name,r.name)).slice(0,5):[],duplicate=(counts.get(grNorm(r.name))||0)>1;
+  const review=!r.name?'名前不明':exact.length===1?'既存名簿と一致':similar.length?'類似名あり・要確認':'新規候補・要確認';
+  return '<div class="member" style="margin:7px 0"><label style="display:flex;align-items:center;gap:8px"><input id="grOCRUse'+i+'" type="checkbox" '+(r.use?'checked':'')+' style="width:auto">反映する行 '+(i+1)+'</label><small>'+esc([r.source||'手入力',r.conf!=null?'名前 '+Math.round(r.conf)+'%':'',r.pointsConf!=null?'貢献 '+Math.round(r.pointsConf)+'%':''].filter(Boolean).join(' ／ '))+'</small><p class="hint" style="margin:4px 0">'+esc(review+(duplicate?' ／ 同名候補が複数あります':''))+'</p><label class="workspace-label">ゲーム名<input id="grOCRName'+i+'" maxlength="80" value="'+esc(r.name)+'"></label>'+(similar.length?'<label class="workspace-label">既存名簿の類似候補<select onchange="grOCRUseMatch('+i+',this)"><option value="">選ぶ（自動変更なし）</option>'+similar.map(e=>'<option value="'+esc(e.name)+'">'+esc(e.name)+'</option>').join('')+'</select></label>':'')+'<label class="workspace-label">今週の貢献<input id="grOCRPoints'+i+'" inputmode="numeric" placeholder="未入力でも可" value="'+esc(r.points)+'"></label></div>'
+ }).join('');
+ if(!o.rows.length)$('grOCRRows').innerHTML='<p class="hint">まだ候補がありません。</p>';
+}
+function grOCRUseMatch(i,select){const o=grOCR;if(!grOCRActive(o)||o.busy||!select.value||!o.v.entries.some(e=>e.name===select.value))return;grOCRReadFields(o);o.rows[i].name=select.value;grOCRRows()}
 function grOCRAdd(){const o=grOCR;if(!grOCRActive(o)||o.busy)return;grOCRReadFields(o);o.rows.push({name:'',points:'',use:true});grOCRRows()}
-function grOCRChoose(input){const o=grOCR;if(!grOCRActive(o)||o.busy)return;const f=input.files?.[0];if(!f)return;if(f.size>25*1024*1024){$('grOCRStatus').textContent='25MB以下の画像を選択してください。';return}const img=new Image(),url=URL.createObjectURL(f);o.img=null;$('grOCROptions').style.display='none';$('grOCRPreview').style.display='none';img.onload=()=>{URL.revokeObjectURL(url);if(!grOCRActive(o))return;if(img.width/img.height<1.3){$('grOCRStatus').textContent='横長のメンバー画面を選択してください。';return}o.img=img;$('grOCROptions').style.display='block';$('grOCRPreview').style.display='block';$('grOCRStatus').textContent='読み取り位置を確認してください。';grOCRDraw()};img.onerror=()=>{URL.revokeObjectURL(url);if(grOCRActive(o))$('grOCRStatus').textContent='画像を開けませんでした。'};img.src=url}
-function grOCRRects(){const start=Number($('grOCRStart').value)/100,step=Number($('grOCRStep').value)/100,count=Number($('grOCRCount').value);return Array.from({length:count},(_,i)=>{const y=start+i*step;return [{x:.310,y:y-.025,w:.172,h:.056},{x:.645,y:y-.011,w:.109,h:.065}]})}
-function grOCRDraw(){const o=grOCR;if(!grOCRActive(o)||!o.img)return;const canvas=$('grOCRPreview'),w=Math.min(900,o.img.width),h=Math.round(w*o.img.height/o.img.width);canvas.width=w;canvas.height=h;const c=canvas.getContext('2d');c.drawImage(o.img,0,0,w,h);c.lineWidth=2;for(const rs of grOCRRects())rs.forEach((r,i)=>{c.strokeStyle=i?'#ffda66':'#55d6ff';c.strokeRect(r.x*w,r.y*h,r.w*w,r.h*h)})}
-function grOCRCrop(img,r){const canvas=document.createElement('canvas'),sw=img.width*r.w,sh=img.height*r.h;canvas.width=Math.round(Math.max(300,sw*3));canvas.height=Math.round(sh*canvas.width/sw);const c=canvas.getContext('2d');c.drawImage(img,img.width*r.x,img.height*r.y,sw,sh,0,0,canvas.width,canvas.height);const im=c.getImageData(0,0,canvas.width,canvas.height),d=im.data;for(let i=0;i<d.length;i+=4){const y=.299*d[i]+.587*d[i+1]+.114*d[i+2];const v=255-Math.max(0,Math.min(255,(y-55)*2.1));d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}c.putImageData(im,0,0);return canvas.toDataURL('image/png')}
-async function grOCRRun(){const o=grOCR;if(!grOCRActive(o)||!o.img||o.busy)return;grOCRReadFields(o);o.busy=true;const status=$('grOCRStatus'),run=$('grOCRRun'),save=$('grSaveBtn'),input=$('grOCRFile');run.disabled=save.disabled=input.disabled=true;status.textContent='読み取りエンジン準備中。初回は時間がかかることがあります…';const token=crypto.randomUUID?.()||String(Date.now())+Math.random(),frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.hidden=true;frame.src='./roster-ocr-engine.html';let handler,timer,watch;
- try{const crops=grOCRRects().map(rs=>rs.map(r=>grOCRCrop(o.img,r)));const result=await new Promise((resolve,reject)=>{handler=e=>{if(e.source!==frame.contentWindow||e.origin!=='null'||!e.data)return;if(e.data.type==='ready'){frame.contentWindow.postMessage({type:'scan',token,crops},'*');return}if(e.data.token!==token)return;if(e.data.type==='progress'){if(grOCRActive(o))status.textContent='読み取り中 '+e.data.done+' / '+crops.length+'行';return}if(e.data.type==='done')resolve(e.data.rows);if(e.data.type==='error')reject(new Error(e.data.error||'読み取りに失敗しました。'))};window.addEventListener('message',handler);timer=setTimeout(()=>reject(new Error('読み取りがタイムアウトしました。再試行するか手入力してください。')),240000);watch=setInterval(()=>{if(!grOCRActive(o))reject(new Error('キャンセルされました。'))},500);$('grOCRPanel').appendChild(frame)});
- if(!grOCRActive(o))return;grOCRReadFields(o);for(const r of result){o.rows.push({name:String(r.name||'').trim(),points:String(r.points||'').replace(/[,\s]/g,''),use:!!String(r.name||'').trim(),conf:Number.isFinite(r.conf)?r.conf:null})}grOCRRows();status.textContent='読み取り完了。名前・貢献を画像と見比べて修正してください。';
- }catch(e){if(grOCRActive(o))status.textContent='読み取りできませんでした。'+(e.message||'')+' 手入力も可能です。'}finally{clearTimeout(timer);clearInterval(watch);if(handler)window.removeEventListener('message',handler);frame.remove();o.busy=false;if(grOCRActive(o))run.disabled=save.disabled=input.disabled=false}
+function grOCRLoadImage(f){return new Promise((resolve,reject)=>{
+ const img=new Image(),url=URL.createObjectURL(f);
+ img.onload=()=>{URL.revokeObjectURL(url);if(img.width/img.height<1.3||img.width<300||img.height<150||img.width*img.height>40000000){reject(Error('横長のメンバー画面（4000万画素以下）を選択してください。'));return}resolve(img)};
+ img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('画像を開けませんでした。'))};img.src=url;
+})}
+function grOCRControls(o){if(!grOCRActive(o))return;for(const id of ['grOCRFile','grOCRPage','grOCRStart','grOCRStep','grOCRCount','grOCRNameX','grOCRPointsX','grOCRRun','grOCRRunAll','grSaveBtn','grOCRAdd']){const e=$(id);if(e)e.disabled=o.busy||(o.loading&&id!=='grOCRPage'&&id!=='grOCRFile');}if(!o.img){$('grOCRRun').disabled=true;$('grOCRRunAll').disabled=true}}
+function grOCRChoose(input){
+ const o=grOCR;if(!grOCRActive(o)||o.busy)return;const files=Array.from(input.files||[]);if(!files.length)return;
+ if(files.length>10||files.some(f=>f.size>25*1024*1024||!f.type.startsWith('image/'))){$('grOCRStatus').textContent='画像は最大10枚、1枚25MB以下で選択してください。';input.value='';return}
+ o.files=files.map(f=>({file:f,config:grOCRDefault()}));o.selected=-1;o.img=null;
+ $('grOCRPages').style.display='block';$('grOCRPage').innerHTML=o.files.map((p,i)=>'<option value="'+i+'">'+(i+1)+' / '+files.length+'：'+esc(p.file.name)+'</option>').join('');
+ grOCRSelect(0);
+}
+async function grOCRSelect(index){
+ const o=grOCR;if(!grOCRActive(o)||o.busy||!o.files[index])return;
+ const tok=++o.request,p=o.files[index];o.selected=index;o.img=null;o.loading=true;
+ $('grOCRPage').value=String(index);$('grOCROptions').style.display='none';$('grOCRPreview').style.display='none';$('grOCRStatus').textContent='画像を表示中…';grOCRControls(o);
+ try{
+  const img=await grOCRLoadImage(p.file);
+  if(!grOCRActive(o)||o.request!==tok)return;
+  o.img=img;for(const [key,id] of Object.entries({start:'grOCRStart',step:'grOCRStep',count:'grOCRCount',nameX:'grOCRNameX',pointsX:'grOCRPointsX'}))$(id).value=String(p.config[key]);
+  $('grOCROptions').style.display='block';$('grOCRPreview').style.display='block';$('grOCRStatus').textContent='画像 '+(index+1)+' / '+o.files.length+'：枠を確認してください。';grOCRDraw();
+ }catch(e){if(grOCRActive(o)&&o.request===tok)$('grOCRStatus').textContent=e.message}
+ finally{if(grOCRActive(o)&&o.request===tok){o.loading=false;grOCRControls(o)}}
+}
+function grOCRRects(config){
+ const start=config.start/100,step=config.step/100,count=config.count;
+ return Array.from({length:count},(_,i)=>{const y=start+i*step;return [{x:config.nameX/100,y:y-.025,w:.19,h:.056},{x:config.pointsX/100,y:y-.011,w:.109,h:.065}].map(r=>({...r,y:Math.max(0,Math.min(1-r.h,r.y))}))})
+}
+function grOCRDraw(){
+ const o=grOCR;if(!grOCRActive(o)||!o.img||!o.files[o.selected])return;
+ const config={start:Number($('grOCRStart').value),step:Number($('grOCRStep').value),count:Number($('grOCRCount').value),nameX:Number($('grOCRNameX').value),pointsX:Number($('grOCRPointsX').value)};
+ o.files[o.selected].config=config;const canvas=$('grOCRPreview'),w=Math.min(900,o.img.width),h=Math.round(w*o.img.height/o.img.width);canvas.width=w;canvas.height=h;const c=canvas.getContext('2d');c.drawImage(o.img,0,0,w,h);c.lineWidth=2;
+ for(const rs of grOCRRects(config))rs.forEach((r,i)=>{c.strokeStyle=i?'#ffda66':'#55d6ff';c.strokeRect(r.x*w,r.y*h,r.w*w,r.h*h)})
+}
+function grOCRCrop(img,r){
+ const canvas=document.createElement('canvas'),sw=img.width*r.w,sh=img.height*r.h;canvas.width=Math.round(Math.min(900,Math.max(300,sw*3)));canvas.height=Math.max(1,Math.round(sh*canvas.width/sw));const c=canvas.getContext('2d');c.drawImage(img,img.width*r.x,img.height*r.y,sw,sh,0,0,canvas.width,canvas.height);
+ const im=c.getImageData(0,0,canvas.width,canvas.height),d=im.data;for(let i=0;i<d.length;i+=4){const y=.299*d[i]+.587*d[i+1]+.114*d[i+2];const v=255-Math.max(0,Math.min(255,(y-55)*2.1));d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}c.putImageData(im,0,0);return canvas.toDataURL('image/png')
+}
+async function grOCRRun(all=false){
+ const o=grOCR;if(!grOCRActive(o)||!o.img||o.busy||o.loading)return;grOCRReadFields(o);o.busy=true;grOCRControls(o);
+ const status=$('grOCRStatus'),selected=all?o.files.map((_,i)=>i):[o.selected],crops=[],sources=[],errors=[];
+ let frame,handler,timer,watch;
+ try{
+  for(const index of selected){
+   if(!grOCRActive(o))return;
+   const p=o.files[index];status.textContent='画像を準備中 '+(selected.indexOf(index)+1)+' / '+selected.length;
+   try{
+    const img=index===o.selected&&o.img?o.img:await grOCRLoadImage(p.file);
+    if(!grOCRActive(o))return;
+    grOCRRects(p.config).forEach((rs,i)=>{const pair=rs.map(r=>grOCRCrop(img,r));crops.push(pair);sources.push('画像'+(index+1)+'・'+(i+1)+'行目（'+p.file.name+'）')});
+   }catch(err){errors.push('画像'+(index+1)+': '+err.message)}
+  }
+  if(!crops.length)throw Error('読み取りに使える画像がありません。');
+  status.textContent='OCRエンジン準備中…';
+  const token=crypto.randomUUID?.()||String(Date.now())+Math.random();frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.hidden=true;frame.src='./roster-ocr-engine.html';
+  const result=await new Promise((resolve,reject)=>{
+   handler=e=>{if(e.source!==frame.contentWindow||e.origin!=='null'||!e.data)return;if(e.data.type==='ready'){frame.contentWindow.postMessage({type:'scan',token,crops},'*');return}if(e.data.token!==token)return;
+    if(e.data.type==='progress'){if(grOCRActive(o))status.textContent='読み取り中 '+e.data.done+' / '+crops.length+'行';return}
+    if(e.data.type==='done'){if(!Array.isArray(e.data.rows)||e.data.rows.length!==crops.length)reject(Error('読み取り結果が不完全です。'));else resolve(e.data.rows)}
+    if(e.data.type==='error')reject(Error(e.data.error||'読み取りに失敗しました。'))};
+   window.addEventListener('message',handler);timer=setTimeout(()=>reject(Error('読み取りがタイムアウトしました。画像を少なくして再試行してください。')),Math.max(240000,crops.length*17000));watch=setInterval(()=>{if(!grOCRActive(o))reject(Error('キャンセルされました。'))},500);$('grOCRPanel').appendChild(frame)
+  });
+  if(!grOCRActive(o))return;grOCRReadFields(o);
+  for(const [i,r] of result.entries()){
+   const name=String(r.name||'').trim().slice(0,80),points=String(r.points||'').normalize('NFKC').replace(/[,\s]/g,''),conf=Number.isFinite(r.conf)?r.conf:null,pointsConf=Number.isFinite(r.pointsConf)?r.pointsConf:null;
+   const validPoints=/^\d{1,8}$/.test(points),use=grOCRExisting(o,name).length===1&&conf>=80&&validPoints&&pointsConf>=75;
+   o.rows.push({name,points:validPoints?points:'',use,conf,pointsConf,source:sources[i]})
+  }
+  grOCRRows();status.textContent='読み取り完了：'+result.length+'行。内容を画像と照合して修正・選択してください。'+(errors.length?' 読み取れなかった画像：'+errors.join(' / '):'');
+ }catch(e){if(grOCRActive(o))status.textContent='読み取りできませんでした。'+(e.message||'')+' 手入力も可能です。'}
+ finally{clearTimeout(timer);clearInterval(watch);if(handler)window.removeEventListener('message',handler);frame?.remove();o.busy=false;grOCRControls(o)}
 }
 function grOCRMerge(entries,rows,date){
  const next=entries.map(e=>({...e})),lookup=new Map(next.map((e,i)=>[grNorm(e.name),i])),seen=new Map();let added=0,updated=0,older=0;
@@ -2579,7 +2712,7 @@ function grOCRMerge(entries,rows,date){
 }
 function grOCRSave(){const o=grOCR;if(!grOCRActive(o)||o.busy||o.v.saving)return;grOCRReadFields(o);const date=$('grOCRWeek').value;try{if(!date)throw Error('対象日を指定してください。');const r=grOCRMerge(o.v.entries,o.rows,date);if(!r.selected)throw Error('反映する行をチェックしてください。');if(!confirm(r.selected+'名の候補を反映します。新規名 '+r.added+'件、既存名の貢献候補 '+r.updated+'件。'+(r.older?'新しい貢献データを優先し、古い入力 '+r.older+'件はスキップします。':'')+' 名簿から削除する人はいません。よろしいですか？'))return;grSave(o.v,r.next)}catch(e){$('grEditError').textContent=e.message}}
 
-Object.assign(window,{grOpenOCR,grOCRChoose,grOCRDraw,grOCRRun,grOCRAdd,grOCRSave});
+Object.assign(window,{grOpenOCR,grOCRChoose,grOCRSelect,grOCRDraw,grOCRRun,grOCRUseMatch,grOCRAdd,grOCRSave});
 const kgEmojiBuiltin=[{"id":"m100201_0","label":"リオレウス","category":"モンスター","sheet":6,"pos":0},{"id":"m110201_0","label":"プケプケ","category":"モンスター","sheet":8,"pos":0},{"id":"m110701_0","label":"クルルヤック","category":"モンスター","sheet":7,"pos":0},{"id":"m110101_1","label":"ドスジャグラス","category":"モンスター","sheet":7,"pos":1},{"id":"m110901_0","label":"トビカガチ","category":"モンスター","sheet":10,"pos":0},{"id":"m100101_0","label":"リオレイア 1","category":"モンスター","sheet":9,"pos":0},{"id":"m100101_2","label":"リオレイア 2","category":"モンスター","sheet":9,"pos":2},{"id":"m105701_0","label":"ジンオウガ 1","category":"モンスター","sheet":11,"pos":0},{"id":"m105701_1","label":"ジンオウガ 2","category":"モンスター","sheet":11,"pos":1},{"id":"m105701_2","label":"ジンオウガ 3","category":"モンスター","sheet":11,"pos":2},{"id":"m111601_0","label":"ドドガマル 1","category":"モンスター","sheet":12,"pos":0},{"id":"m111601_1","label":"ドドガマル 2","category":"モンスター","sheet":12,"pos":1},{"id":"m111601_2","label":"ドドガマル 3","category":"モンスター","sheet":12,"pos":2},{"id":"m111301_0","label":"オドガロン 1","category":"モンスター","sheet":13,"pos":0},{"id":"m111301_1","label":"オドガロン 2","category":"モンスター","sheet":13,"pos":1},{"id":"m111301_2","label":"オドガロン 3","category":"モンスター","sheet":13,"pos":2},{"id":"m102401_0","label":"クシャルダオラ 1","category":"モンスター","sheet":14,"pos":0},{"id":"m102401_1","label":"クシャルダオラ 2","category":"モンスター","sheet":14,"pos":1},{"id":"m102401_2","label":"クシャルダオラ 3","category":"モンスター","sheet":14,"pos":2},{"id":"mdeviljho_0","label":"イビルジョー 1","category":"モンスター","sheet":15,"pos":0},{"id":"mdeviljho_1","label":"イビルジョー 2","category":"モンスター","sheet":15,"pos":1},{"id":"mdeviljho_2","label":"イビルジョー 3","category":"モンスター","sheet":15,"pos":2},{"id":"m110001_0","label":"アンジャナフ 1","category":"モンスター","sheet":16,"pos":0},{"id":"m110001_1","label":"アンジャナフ 2","category":"モンスター","sheet":16,"pos":1},{"id":"m110001_2","label":"アンジャナフ 3","category":"モンスター","sheet":16,"pos":2},{"id":"m110801_0","label":"ジュラトドス 1","category":"モンスター","sheet":17,"pos":0},{"id":"m110801_1","label":"ジュラトドス 2","category":"モンスター","sheet":17,"pos":1},{"id":"m110801_2","label":"ジュラトドス 3","category":"モンスター","sheet":17,"pos":2},{"id":"m111201_0","label":"ドスギルオス 1","category":"モンスター","sheet":18,"pos":0},{"id":"m111201_1","label":"ドスギルオス 2","category":"モンスター","sheet":18,"pos":1},{"id":"m111201_2","label":"ドスギルオス 3","category":"モンスター","sheet":18,"pos":2},{"id":"m104401_0","label":"ボルボロス 1","category":"モンスター","sheet":19,"pos":0},{"id":"m104401_1","label":"ボルボロス 2","category":"モンスター","sheet":19,"pos":1},{"id":"m104401_2","label":"ボルボロス 3","category":"モンスター","sheet":19,"pos":2},{"id":"m100701_0","label":"ディアブロス 1","category":"モンスター","sheet":20,"pos":0},{"id":"m100701_1","label":"ディアブロス 2","category":"モンスター","sheet":20,"pos":1},{"id":"m100701_2","label":"ディアブロス 3","category":"モンスター","sheet":20,"pos":2},{"id":"m140001_0","label":"ルガ・エアルダ 1","category":"モンスター","sheet":21,"pos":0},{"id":"m140001_1","label":"ルガ・エアルダ 2","category":"モンスター","sheet":21,"pos":1},{"id":"m140001_2","label":"ルガ・エアルダ 3","category":"モンスター","sheet":21,"pos":2},{"id":"m_rugadark_0","label":"輝き伏せるルガ・エアルダ 1","category":"モンスター","sheet":22,"pos":0},{"id":"m_rugadark_1","label":"輝き伏せるルガ・エアルダ 2","category":"モンスター","sheet":22,"pos":1},{"id":"m_rugadark_2","label":"輝き伏せるルガ・エアルダ 3","category":"モンスター","sheet":22,"pos":2},{"id":"m_thorndragon_0","label":"ネルギガンテ 1","category":"モンスター","sheet":23,"pos":0},{"id":"m_thorndragon_1","label":"ネルギガンテ 2","category":"モンスター","sheet":23,"pos":1},{"id":"m_thorndragon_2","label":"ネルギガンテ 3","category":"モンスター","sheet":23,"pos":2},{"id":"m_thorndragon_3","label":"ネルギガンテ 4","category":"モンスター","sheet":23,"pos":3},{"id":"m_thorndragon_4","label":"ネルギガンテ 5","category":"モンスター","sheet":23,"pos":4},{"id":"m_thorndragon_5","label":"ネルギガンテ 6","category":"モンスター","sheet":23,"pos":5},{"id":"m_flashraptor_0","label":"ツィツィヤック 1","category":"モンスター","sheet":24,"pos":0},{"id":"m_flashraptor_1","label":"ツィツィヤック 2","category":"モンスター","sheet":24,"pos":1},{"id":"m_flashraptor_2","label":"ツィツィヤック 3","category":"モンスター","sheet":24,"pos":2},{"id":"w_greatsword","label":"大剣","glyph":"⚔️","category":"武器"},{"id":"w_longsword","label":"太刀","glyph":"🗡️","category":"武器"},{"id":"w_dualblades","label":"双剣","glyph":"⚔️","category":"武器"},{"id":"w_hammer","label":"ハンマー","glyph":"🔨","category":"武器"},{"id":"w_lance","label":"ランス","glyph":"🛡️","category":"武器"},{"id":"w_bow","label":"弓","glyph":"🏹","category":"武器"},{"id":"w_swordshield","label":"片手剣","glyph":"🛡️","category":"武器"},{"id":"w_chargeblade","label":"チャージアックス","glyph":"⚙️","category":"武器"},{"id":"w_heavybowgun","label":"ヘビィボウガン","glyph":"🎯","category":"武器"},{"id":"w_lightbowgun","label":"ライトボウガン","glyph":"🎯","category":"武器"},{"id":"w_switchaxe","label":"スラッシュアックス","glyph":"🪓","category":"武器"},{"id":"w_huntinghorn","label":"狩猟笛","glyph":"🎺","category":"武器"},{"id":"w_gunlance","label":"ガンランス","glyph":"💥","category":"武器"},{"id":"w_insectglaive","label":"操虫棍","glyph":"🪲","category":"武器"},{"id":"fire","label":"火","glyph":"🔥","category":"属性"},{"id":"water","label":"水","glyph":"💧","category":"属性"},{"id":"thunder","label":"雷","glyph":"⚡","category":"属性"},{"id":"ice","label":"氷","glyph":"❄️","category":"属性"},{"id":"dragon","label":"龍","glyph":"🐉","category":"属性"},{"id":"ok","label":"了解！","glyph":"👌","category":"リアクション"},{"id":"good","label":"ナイス！","glyph":"👍","category":"リアクション"},{"id":"thanks","label":"ありがとう！","glyph":"🙏","category":"リアクション"},{"id":"gg","label":"お疲れ様！","glyph":"🎉","category":"リアクション"},{"id":"love","label":"好き！","glyph":"❤️","category":"リアクション"},{"id":"wow","label":"すごい！","glyph":"😳","category":"リアクション"},{"id":"laugh","label":"笑","glyph":"🤣","category":"リアクション"},{"id":"cheer","label":"応援","glyph":"💪","category":"リアクション"},{"id":"sad","label":"どんまい","glyph":"🥲","category":"リアクション"},{"id":"sleep","label":"おやすみ","glyph":"💤","category":"リアクション"},{"id":"potion","label":"回復薬","glyph":"🧪","category":"アイテム"},{"id":"meat","label":"こんがり肉","glyph":"🍖","category":"アイテム"},{"id":"gem","label":"素材","glyph":"💎","category":"アイテム"},{"id":"bomb","label":"爆弾","glyph":"💣","category":"アイテム"},{"id":"trap","label":"罠","glyph":"🪤","category":"アイテム"}];
 
 const kgEmojiCats=['モンスター','武器','属性','リアクション','アイテム','その他'];
