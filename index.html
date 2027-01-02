@@ -458,6 +458,9 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 .kh-editor-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px;background:var(--kg-tone-160e14,#160e14);border:1px solid var(--line);border-radius:10px;max-height:210px;overflow:auto;margin:10px 0}.kh-mini{border:1px solid var(--line);background:var(--kg-tone-301b29,#301b29);border-radius:6px;padding:6px;font-size:11px;text-align:center;overflow-wrap:anywhere}.kh-layout-list{display:grid;gap:6px}.kh-layout-row{border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}.kh-row-name,.kh-row-actions{display:flex;align-items:center;gap:5px;min-width:0}.kh-row-name{flex:1}.kh-row-name label{display:flex;align-items:center;gap:5px;min-width:0;font-size:13px;overflow-wrap:anywhere}.kh-row-name input{width:18px;height:18px;flex-shrink:0}.kh-handle{touch-action:none;cursor:grab;flex-shrink:0;min-height:42px;padding:8px}.kh-row-actions{flex-shrink:0}.kh-row-actions button{min-width:34px;min-height:40px;padding:6px}.kh-row-actions select{background:var(--kg-tone-160e14,#160e14);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 3px;max-width:65px;min-height:40px}.kh-dragging{opacity:.6;border-color:var(--gold)}.kh-drop{outline:2px solid var(--gold)}.kh-editor-footer{flex-wrap:wrap}
 @media(max-width:650px){.kh-widget.kh-wide>.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-widget.kh-half>.panel{padding:10px}.kh-half .dash-counts{grid-template-columns:1fr}.kh-half .guild-ready-metrics{grid-template-columns:1fr}.kh-half .dash-rounds{grid-template-columns:1fr}.kh-layout-row{flex-wrap:wrap}.kh-row-actions{margin-left:auto}}
 @media(max-width:350px){.kh-home-grid{grid-template-columns:1fr}.kh-half{grid-column:1/-1}.kh-widget .dash-rounds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.kh-widget{display:flex;flex-direction:column;gap:5px}.kh-widget>.panel,.kh-widget>.stats,.kh-widget>.dash-card{height:auto;flex:1}.kh-tinted{border:1px solid var(--kh-accent);border-radius:15px;padding:5px;background:color-mix(in srgb,var(--kh-accent) 12%,transparent);box-shadow:inset 0 0 13px color-mix(in srgb,var(--kh-accent) 17%,transparent)}.kh-decor-head{display:flex;align-items:center;gap:8px;padding:2px 6px}.kh-pos-left{justify-content:flex-start;text-align:left}.kh-pos-center{justify-content:center;text-align:center}.kh-pos-right{justify-content:flex-end;text-align:right}.kh-art{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;max-width:100%}.kh-art .kg-emoji-art{margin:0;max-width:100%}.kh-art-small .kg-emoji-art{width:45px;height:45px;font-size:30px}.kh-art-large .kg-emoji-art{width:100px;height:100px;font-size:58px}.kh-art-mini .kg-emoji-art{width:26px;height:26px;font-size:20px}.kh-sticker-layout{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:88px}.kh-sticker-layout.kh-pos-center{flex-direction:column;align-items:center}.kh-sticker-layout.kh-pos-right{flex-direction:column;align-items:flex-end}.kh-sticker-layout.kh-pos-left{flex-direction:column;align-items:flex-start}.kh-sticker-card{display:flex;flex-direction:column;justify-content:center}.kh-mini{display:flex;align-items:center;justify-content:center;gap:5px}.kh-decor-editor{flex:0 0 100%;box-sizing:border-box;border-top:1px solid var(--line);padding:10px 0 2px;display:grid;gap:10px;min-width:0}.kh-decor-image{display:flex;align-items:center;gap:10px;min-width:0}.kh-decor-image>div{min-width:0}.kh-decor-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kh-decor-editor input,.kh-decor-editor select{width:100%;min-height:40px;border:1px solid var(--line);color:var(--text);background:var(--kg-tone-160e14,#160e14);border-radius:8px;padding:8px;box-sizing:border-box}.kh-decor-editor .workspace-label{min-width:0}.kh-picker{padding:8px;border:1px solid var(--line);border-radius:10px}.kh-picker-nav{justify-content:space-between;align-items:center}.kh-layout-row{flex-wrap:wrap}.kh-row-actions button{white-space:nowrap}.kh-picker .kg-emoji-grid{max-height:430px;overflow:auto}.kh-custom-title{overflow-wrap:anywhere}
+@media(max-width:440px){.kh-row-actions{margin-left:auto;flex-wrap:wrap}.kh-row-name{min-width:100px}.kh-decor-selects{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-picker .kg-emoji-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kh-art-large .kg-emoji-art{width:84px;height:84px;font-size:48px}}
 </style>
 
 <script>
@@ -1305,12 +1308,36 @@ const khCatalog=[
  ['event','次回の活動・出欠',true,'half'],['party','現在の所属PT',true,'half'],['growth','所持キャラ・育成',true,'half'],['arena','闘技場の準備状況',true,'half'],
  ['characters','使用予定キャラ',true,'wide'],['unread','未確認の情報',true,'wide'],['quick','メンバー・キャラ所持率',true,'wide'],
  ['readiness','ギルド準備状況',true,'wide'],['chatgpt','ChatGPT連携',true,'wide'],['stats','ギルド統計',true,'wide'],['notices','最新のお知らせ',true,'wide'],['activities','次回の活動予定一覧',true,'wide'],
- ['link_attendance','出欠表へのショートカット',false,'half','attendance','📅'],['link_party','PT編成へのショートカット',false,'half','party','⚔️'],['link_arena','対戦情報へのショートカット',false,'half','arenaDetails','🐉'],['link_characters','使用キャラへのショートカット',false,'half','arena','🛡️'],['link_theory','絵装理論値へのショートカット',false,'half','theory','📊'],['link_ranking','戦力ランキングへのショートカット',false,'half','ranking','🏆'],['link_board','掲示板へのショートカット',false,'half','board','💬'],['link_polls','アンケートへのショートカット',false,'half','polls','🗳️'],['link_discord','Discord参加へのショートカット',false,'half',null,'💬']
+ ['link_attendance','出欠表へのショートカット',false,'half','attendance','📅'],['link_party','PT編成へのショートカット',false,'half','party','⚔️'],['link_arena','対戦情報へのショートカット',false,'half','arenaDetails','🐉'],['link_characters','使用キャラへのショートカット',false,'half','arena','🛡️'],['link_theory','絵装理論値へのショートカット',false,'half','theory','📊'],['link_ranking','戦力ランキングへのショートカット',false,'half','ranking','🏆'],['link_board','掲示板へのショートカット',false,'half','board','💬'],['link_polls','アンケートへのショートカット',false,'half','polls','🗳️'],['link_discord','Discord参加へのショートカット',false,'half',null,'💬'],
+ ['sticker_1','飾りカード 1',false,'half'],['sticker_2','飾りカード 2',false,'half'],['sticker_3','飾りカード 3',false,'half'],['sticker_4','飾りカード 4',false,'half']
 ];
 const khById=new Map(khCatalog.map(c=>[c[0],c]));
+const khColors={theme:['テーマ標準',''],gold:['ゴールド','#dfbb67'],red:['レッド','#e56f79'],blue:['ブルー','#6da8e6'],green:['グリーン','#77bb96'],purple:['パープル','#b59aed'],pink:['ピンク','#f19abf'],orange:['オレンジ','#f1a76c'],white:['シルバー','#dbe4ed']};
+function khIconValid(id){return typeof id==='string'&&/^[a-z0-9_-]{1,48}$/.test(id)}
+function khDecorValues(x){const v={};if(khIconValid(x?.emoji))v.emoji=x.emoji;if(typeof x?.title==='string'&&x.title.trim())v.title=x.title.trim().slice(0,40);if(typeof x?.accent==='string'&&Object.hasOwn(khColors,x.accent)&&x.accent!=='theme')v.accent=x.accent;if(['left','center','right'].includes(x?.position))v.position=x.position;if(['small','large'].includes(x?.artSize))v.artSize=x.artSize;return v}
+function khIsSticker(id){return /^sticker_[1-4]$/.test(id)}
+function khTitle(x){return x.title||khById.get(x.id)[1]}
+function khArt(x,mini=false){
+ const e=x.emoji?kgEmojiFind(x.emoji):null;if(!e)return '';
+ return '<span class="kh-art '+(mini?'kh-art-mini':(x.artSize||(khIsSticker(x.id)?'large':'small'))==='large'?'kh-art-large':'kh-art-small')+'">'+kgEmojiArt(e,true)+'</span>'
+}
+function khAccentStyle(x){const color=khColors[x.accent]?.[1];return color?' style="--kh-accent:'+color+'"':''}
+function khDecoratedWidget(x,body){
+ let header='',art=khArt(x),title=x.title||'';
+ if(khIsSticker(x.id)){
+  body='<section class="panel kh-sticker-card"><div class="kh-sticker-layout kh-pos-'+(x.position||'center')+'">'+(art||'<span class="hint">画像を選ぶとここに表示されます</span>')+(title?'<strong>'+esc(title)+'</strong>':'')+'</div></section>';
+ }else{
+  if(title){const t=document.createElement('template');t.innerHTML=body;
+   const h=t.content.querySelector('.workspace-head h2,.dash-section-head h3,h2,.dash-card > small,.kh-shortcut > button,.kh-shortcut > a');
+   if(h){h.textContent=title;body=t.innerHTML}else header='<strong class="kh-custom-title">'+esc(title)+'</strong>';
+  }
+  if(art||header)header='<div class="kh-decor-head kh-pos-'+(x.position||'right')+'">'+art+header+'</div>';
+ }
+ return '<div class="kh-widget kh-'+x.size+(x.accent?' kh-tinted':'')+'" data-kh-widget="'+x.id+'"'+khAccentStyle(x)+'>'+header+body+'</div>'
+}
 function khNormalize(value){
  const out=[],seen=new Set();
- if(Array.isArray(value))for(const x of value){if(!x||typeof x.id!=='string'||!khById.has(x.id)||seen.has(x.id))continue;const c=khById.get(x.id);seen.add(x.id);out.push({id:x.id,visible:typeof x.visible==='boolean'?x.visible:c[2],size:x.size==='half'||x.size==='wide'?x.size:c[3]})}
+ if(Array.isArray(value))for(const x of value){if(!x||typeof x.id!=='string'||!khById.has(x.id)||seen.has(x.id))continue;const c=khById.get(x.id);seen.add(x.id);out.push({id:x.id,visible:typeof x.visible==='boolean'?x.visible:c[2],size:x.size==='half'||x.size==='wide'?x.size:c[3],...khDecorValues(x)})}
  for(const c of khCatalog)if(!seen.has(c[0]))out.push({id:c[0],visible:c[2],size:c[3]});
  return out
 }
@@ -1343,8 +1370,8 @@ function khHomeMarkup(count,avg){
  ['readiness','chatgpt','stats','notices','activities'].forEach((id,i)=>cards[id]=children[i+1].outerHTML);
  for(const c of khCatalog.filter(c=>c[4]))cards[c[0]]='<article class="dash-card kh-shortcut"><button type="button" onclick="go(\''+c[4]+'\')"><span aria-hidden="true">'+c[5]+'</span> '+esc(c[1].replace('へのショートカット',''))+'</button></article>';
  cards.link_discord=discordInviteMarkup()?'<article class="dash-card kh-shortcut">'+discordInviteMarkup()+'</article>':'<article class="dash-card"><small>Discord参加</small><span class="hint">招待リンクが未設定です。</span></article>';
- const layout=khLayout(),visible=layout.filter(x=>x.visible&&cards[x.id]);const personal=khState.uid===user?.id&&!!khState.personal;
- return '<section class="panel dash-panel kh-header">'+dash.querySelector('.dash-welcome').outerHTML+'<div class="kh-home-tools"><span class="hint">'+(personal?'自分のレイアウト':'ギルド標準レイアウト')+'</span><button class="gold" onclick="khOpenEditor()">✎ ホーム編集</button>'+(isAdmin()?'<button onclick="khOpenEditor(\'shared\')">共通設定</button>':'')+'</div></section><div class="kh-home-grid">'+visible.map(x=>'<div class="kh-widget kh-'+x.size+'" data-kh-widget="'+x.id+'">'+cards[x.id]+'</div>').join('')+'</div>'+(visible.length?'':'<section class="panel"><p class="hint">非表示に設定されています。「ホーム編集」から表示するカードを選べます。</p></section>');
+ const layout=khLayout(),visible=layout.filter(x=>x.visible&&(cards[x.id]||khIsSticker(x.id)));const personal=khState.uid===user?.id&&!!khState.personal;
+ return '<section class="panel dash-panel kh-header">'+dash.querySelector('.dash-welcome').outerHTML+'<div class="kh-home-tools"><span class="hint">'+(personal?'自分のレイアウト':'ギルド標準レイアウト')+'</span><button class="gold" onclick="khOpenEditor()">✎ ホーム編集</button>'+(isAdmin()?'<button onclick="khOpenEditor(\'shared\')">共通設定</button>':'')+'</div></section><div class="kh-home-grid">'+visible.map(x=>khDecoratedWidget(x,cards[x.id]||'')).join('')+'</div>'+(visible.length?'':'<section class="panel"><p class="hint">非表示に設定されています。「ホーム編集」から表示するカードを選べます。</p></section>');
 }
 function khActive(d=khEdit){return d===khEdit&&d?.uid===user?.id&&dashboardAllowed()&&!!$('khLayoutEditor')&&$('modal').classList.contains('show')}
 async function khOpenEditor(scope='personal'){
@@ -1355,7 +1382,7 @@ async function khOpenEditor(scope='personal'){
  if(!ok){$('khLayoutEditor').innerHTML='<h3>ホーム編集</h3><p class="error">設定を取得できませんでした。再読み込みしてください。</p><button onclick="khOpenEditor()">再取得</button><button onclick="closeDialog()">閉じる</button>';return}
  khInitDraft(d,scope);khRenderEditor(d)
 }
-function khInitDraft(d,scope){d.scope=scope;d.layout=khLayout(scope);d.revision=(scope==='shared'?khState.shared:khState.personal)?.revision||null;d.dirty=false}
+function khInitDraft(d,scope){d.scope=scope;d.layout=khLayout(scope);d.revision=(scope==='shared'?khState.shared:khState.personal)?.revision||null;d.dirty=false;d.detailId='';d.pickerId='';d.emojiQuery='';d.emojiCategory='all';d.emojiPage=0}
 function khSwitch(scope){
  const d=khEdit;if(!khActive(d)||d.busy||scope===d.scope||(scope==='shared'&&!isAdmin()))return;
  if(d.dirty&&!confirm('未保存の変更を破棄しますか？'))return;
@@ -1367,12 +1394,53 @@ function khMoveList(layout,from,to){
 }
 function khMove(i,offset){const d=khEdit;if(!khActive(d)||d.busy)return;if(khMoveList(d.layout,i,i+offset)){d.dirty=true;khRenderEditor(d)}}
 function khSet(i,key,value){const d=khEdit;if(!khActive(d)||d.busy||!d.layout[i])return;if(key==='visible')d.layout[i].visible=!!value;else if(key==='size'&&(value==='half'||value==='wide'))d.layout[i].size=value;else return;d.dirty=true;khRenderEditor(d)}
-function khDefaults(){const d=khEdit;if(!khActive(d)||d.busy)return;d.layout=d.scope==='shared'?khNormalize(null):khNormalize(khState.shared?.layout);d.dirty=true;khRenderEditor(d)}
+function khDefaults(){const d=khEdit;if(!khActive(d)||d.busy)return;d.layout=d.scope==='shared'?khNormalize(null):khNormalize(khState.shared?.layout);d.detailId='';d.pickerId='';d.dirty=true;khRenderEditor(d)}
+
+function khDetail(i){const d=khEdit,x=d?.layout[i];if(!khActive(d)||d.busy||!x)return;d.detailId=d.detailId===x.id?'':x.id;d.pickerId='';khRenderEditor(d)}
+function khDecorChange(i,key,value){
+ const d=khEdit,x=d?.layout[i];if(!khActive(d)||d.busy||!x)return;
+ if(key==='title'){x.title=String(value).slice(0,40);d.dirty=true;khRefreshPreview(d);return}
+ if(key==='accent'&&Object.hasOwn(khColors,value))x.accent=value;
+ else if(key==='position'&&['left','center','right'].includes(value))x.position=value;
+ else if(key==='artSize'&&['small','large'].includes(value))x.artSize=value;
+ else return;
+ d.dirty=true;khRenderEditor(d)
+}
+function khClearArt(i){const d=khEdit,x=d?.layout[i];if(!khActive(d)||d.busy||!x)return;delete x.emoji;d.dirty=true;khRenderEditor(d)}
+function khClearDecor(i){const d=khEdit,x=d?.layout[i];if(!khActive(d)||d.busy||!x)return;for(const key of ['emoji','title','accent','position','artSize'])delete x[key];d.dirty=true;khRenderEditor(d)}
+function khTogglePicker(i){
+ const d=khEdit,x=d?.layout[i];if(!khActive(d)||d.busy||!x)return;d.pickerId=d.pickerId===x.id?'':x.id;d.emojiQuery='';d.emojiCategory='all';d.emojiPage=0;khRenderEditor(d);
+ if(d.pickerId)kgEmojiLoad(true).then(()=>{if(khActive(d)&&d.pickerId)khPaintPicker()}).catch(()=>{if(khActive(d)&&$('khPickerStatus'))$('khPickerStatus').textContent='共有絵文字の再取得に失敗しました。読み込み済みの画像を選べます。'})
+}
+function khPickerQuery(q){const d=khEdit;if(!khActive(d)||d.busy||!d.pickerId)return;d.emojiQuery=String(q).slice(0,80);d.emojiPage=0;khPaintPicker()}
+function khPickerCategory(cat){const d=khEdit;if(!khActive(d)||d.busy||!d.pickerId)return;d.emojiCategory=cat;d.emojiPage=0;khPaintPicker()}
+function khPickerPage(delta){const d=khEdit;if(!khActive(d)||d.busy||!d.pickerId)return;d.emojiPage=Math.max(0,d.emojiPage+delta);khPaintPicker()}
+function khPaintPicker(){
+ const d=khEdit,g=$('khPickerGrid'),nav=$('khPickerNav');if(!khActive(d)||!d.pickerId||!g||!nav)return;
+ const q=d.emojiQuery.normalize('NFKC').toLowerCase().trim(),items=kgEmojiCatalog().filter(e=>e.active!==false&&khIconValid(e.id)&&(d.emojiCategory==='all'||e.category===d.emojiCategory)&&(!q||String(e.label).normalize('NFKC').toLowerCase().includes(q)));
+ const max=Math.max(0,Math.ceil(items.length/36)-1);d.emojiPage=Math.min(d.emojiPage,max);
+ const x=d.layout.find(x=>x.id===d.pickerId);
+ g.innerHTML=items.slice(d.emojiPage*36,(d.emojiPage+1)*36).map(e=>'<button type="button" class="kg-emoji-choice '+(x?.emoji===e.id?'primary':'')+'" aria-pressed="'+(x?.emoji===e.id)+'" onclick="khPickArt(\''+e.id+'\')">'+kgEmojiArt(e,true)+'<span>'+esc(e.label)+'</span></button>').join('')||'<p class="hint">該当する画像はありません。</p>';
+ nav.innerHTML='<button type="button" '+(d.emojiPage===0?'disabled':'')+' onclick="khPickerPage(-1)">前へ</button><span class="hint">'+(d.emojiPage+1)+' / '+(max+1)+' ページ・'+items.length+'種類</span><button type="button" '+(d.emojiPage>=max?'disabled':'')+' onclick="khPickerPage(1)">次へ</button>';
+}
+function khPickArt(id){
+ const d=khEdit,x=d?.layout.find(x=>x.id===d.pickerId);if(!khActive(d)||d.busy||!x||!khIconValid(id)||!kgEmojiCatalog().some(e=>e.id===id&&e.active!==false))return;
+ x.emoji=id;d.dirty=true;d.pickerId='';khRenderEditor(d)
+}
+function khPreviewMarkup(d){return d.layout.filter(x=>x.visible).map(x=>'<div class="kh-mini kh-'+x.size+(x.accent&&x.accent!=='theme'?' kh-tinted':'')+'"'+khAccentStyle(x)+'>'+khArt(x,true)+'<span>'+esc(khTitle(x))+'</span></div>').join('')}
+function khRefreshPreview(d){const el=$('khLayoutPreview');if(el)el.innerHTML=khPreviewMarkup(d)}
+function khDecorEditor(d,x,i){
+ if(d.detailId!==x.id)return '';
+ const e=x.emoji?kgEmojiFind(x.emoji):null,cat=d.emojiCategory,sticker=khIsSticker(x.id);
+ return '<div class="kh-decor-editor"><div class="kh-decor-image">'+(khArt(x)||'<span class="hint">画像なし</span>')+'<div><b>'+esc(e?.label||'絵文字・ステッカー')+'</b><div class="actions"><button type="button" class="gold" onclick="khTogglePicker('+i+')">'+(d.pickerId===x.id?'画像一覧を閉じる':'画像を選ぶ')+'</button>'+(x.emoji?'<button type="button" onclick="khClearArt('+i+')">画像なし</button>':'')+'</div></div></div>'+(d.pickerId===x.id?'<div class="kh-picker"><label class="workspace-label">画像を検索<input type="search" value="'+esc(d.emojiQuery)+'" placeholder="例：ルガ、ナイス" oninput="khPickerQuery(this.value)"></label><label class="workspace-label">カテゴリ<select onchange="khPickerCategory(this.value)">'+[['all','すべて'],...kgEmojiCats.map(c=>[c,c])].map(c=>'<option value="'+esc(c[0])+'" '+(c[0]===cat?'selected':'')+'>'+esc(c[1])+'</option>').join('')+'</select></label><p id="khPickerStatus" class="hint"></p><div id="khPickerGrid" class="kg-emoji-grid"></div><div id="khPickerNav" class="actions kh-picker-nav"></div></div>':'')+'<label class="workspace-label">'+(sticker?'好きな文字（任意）':'カード名（任意）')+'<input maxlength="40" value="'+esc(x.title||'')+'" placeholder="'+esc(sticker?'例：今日も狩猟！':khById.get(x.id)[1])+'" oninput="khDecorChange('+i+',\'title\',this.value)"></label><div class="kh-decor-selects"><label class="workspace-label">カードの色<select onchange="khDecorChange('+i+',\'accent\',this.value)">'+Object.entries(khColors).map(([key,v])=>'<option value="'+key+'" '+((x.accent||'theme')===key?'selected':'')+'>'+v[0]+'</option>').join('')+'</select></label><label class="workspace-label">画像の位置<select onchange="khDecorChange('+i+',\'position\',this.value)">'+[['left','左'],['center','中央'],['right','右']].map(([key,label])=>'<option value="'+key+'" '+((x.position||(sticker?'center':'right'))===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label class="workspace-label">画像の大きさ<select onchange="khDecorChange('+i+',\'artSize\',this.value)">'+[['small','小'],['large','大']].map(([key,label])=>'<option value="'+key+'" '+((x.artSize||(sticker?'large':'small'))===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div><button type="button" onclick="khClearDecor('+i+')">このカードの装飾を初期化</button></div>'
+}
+Object.assign(window,{khDetail,khDecorChange,khClearArt,khClearDecor,khTogglePicker,khPickerQuery,khPickerCategory,khPickerPage,khPickArt});
+
 function khRenderEditor(d){
  if(!khActive(d))return;const el=$('khLayoutEditor'),scroll=$('dialog').scrollTop;
  const personal=d.scope==='personal',visible=d.layout.filter(x=>x.visible).length;
- el.innerHTML='<div class="workspace-head"><h3>ホーム編集</h3><span class="tag">'+visible+'枚表示</span></div>'+(isAdmin()?'<div class="actions kh-scope"><button class="'+(personal?'primary':'gold')+'" onclick="khSwitch(\'personal\')">自分用</button><button class="'+(!personal?'primary':'gold')+'" onclick="khSwitch(\'shared\')">全員共通</button></div>':'')+'<p class="hint">'+(personal?'変更は自分のアカウントだけに保存されます。標準に戻すと管理者のレイアウトに従います。':'全員の標準レイアウトです。個人設定を保存しているメンバーには上書きしません。')+' 長押しで並べ替え、または上下ボタンで移動できます。</p><div class="kh-editor-preview" aria-label="レイアウトのプレビュー">'+d.layout.filter(x=>x.visible).map(x=>'<div class="kh-mini kh-'+x.size+'">'+esc(khById.get(x.id)[1])+'</div>').join('')+'</div><div class="kh-layout-list">'+d.layout.map((x,i)=>'<div class="kh-layout-row" data-kh-index="'+i+'"><div class="kh-row-name"><button type="button" class="kh-handle" aria-label="長押しして移動" title="長押しで移動">⠿</button><label><input type="checkbox" '+(x.visible?'checked':'')+' onchange="khSet('+i+',\'visible\',this.checked)"> <span>'+esc(khById.get(x.id)[1])+'</span></label></div><div class="kh-row-actions"><select aria-label="カードの大きさ" onchange="khSet('+i+',\'size\',this.value)"><option value="wide" '+(x.size==='wide'?'selected':'')+'>全幅</option><option value="half" '+(x.size==='half'?'selected':'')+'>半幅</option></select><button type="button" aria-label="上に移動" '+(i===0?'disabled':'')+' onclick="khMove('+i+',-1)">↑</button><button type="button" aria-label="下に移動" '+(i===d.layout.length-1?'disabled':'')+' onclick="khMove('+i+',1)">↓</button></div></div>').join('')+'</div><p class="error" id="khError" role="status"></p><div class="dialog-foot kh-editor-footer"><button onclick="khDefaults()">'+(personal?'標準を読み込む':'初期配置に戻す')+'</button>'+(personal?'<button onclick="khResetPersonal()">個人設定を解除</button>':'')+'<button onclick="khCloseEditor()">閉じる</button><button class="primary" onclick="khSave()">保存</button></div>';
- $('dialog').scrollTop=scroll;khBindDrag(d)
+ el.innerHTML='<div class="workspace-head"><h3>ホーム編集</h3><span class="tag">'+visible+'枚表示</span></div>'+(isAdmin()?'<div class="actions kh-scope"><button class="'+(personal?'primary':'gold')+'" onclick="khSwitch(\'personal\')">自分用</button><button class="'+(!personal?'primary':'gold')+'" onclick="khSwitch(\'shared\')">全員共通</button></div>':'')+'<p class="hint">'+(personal?'変更は自分のアカウントだけに保存されます。標準に戻すと管理者のレイアウトに従います。':'全員の標準レイアウトです。個人設定を保存しているメンバーには上書きしません。')+' 長押しまたは上下ボタンで移動できます。「装飾」から画像・名前・色を選べます。</p><div id="khLayoutPreview" class="kh-editor-preview" aria-label="レイアウトのプレビュー">'+khPreviewMarkup(d)+'</div><div class="kh-layout-list">'+d.layout.map((x,i)=>'<div class="kh-layout-row" data-kh-index="'+i+'"><div class="kh-row-name"><button type="button" class="kh-handle" aria-label="長押しして移動" title="長押しで移動">⠿</button><label><input type="checkbox" '+(x.visible?'checked':'')+' onchange="khSet('+i+',\'visible\',this.checked)"> <span>'+esc(khById.get(x.id)[1])+'</span></label></div><div class="kh-row-actions"><button type="button" class="'+(d.detailId===x.id?'primary':'gold')+'" aria-expanded="'+(d.detailId===x.id)+'" onclick="khDetail('+i+')">装飾</button><select aria-label="カードの大きさ" onchange="khSet('+i+',\'size\',this.value)"><option value="wide" '+(x.size==='wide'?'selected':'')+'>全幅</option><option value="half" '+(x.size==='half'?'selected':'')+'>半幅</option></select><button type="button" aria-label="上に移動" '+(i===0?'disabled':'')+' onclick="khMove('+i+',-1)">↑</button><button type="button" aria-label="下に移動" '+(i===d.layout.length-1?'disabled':'')+' onclick="khMove('+i+',1)">↓</button></div>'+khDecorEditor(d,x,i)+'</div>').join('')+'</div><p class="error" id="khError" role="status"></p><div class="dialog-foot kh-editor-footer"><button onclick="khDefaults()">'+(personal?'標準を読み込む':'初期配置に戻す')+'</button>'+(personal?'<button onclick="khResetPersonal()">個人設定を解除</button>':'')+'<button onclick="khCloseEditor()">閉じる</button><button class="primary" onclick="khSave()">保存</button></div>';
+ $('dialog').scrollTop=scroll;khBindDrag(d);if(d.pickerId)khPaintPicker()
 }
 function khBindDrag(d){
  $('khLayoutEditor').querySelectorAll('.kh-handle').forEach(h=>{
