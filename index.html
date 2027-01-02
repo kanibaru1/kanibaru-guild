@@ -452,6 +452,12 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 :root[data-kg-theme="hunter"] .guild-monster-button{background:radial-gradient(ellipse at 50% 35%,#d9c78925,transparent 78%),linear-gradient(145deg,#344b38,#25372b);border-color:#c7ab69a6}
 @media(max-width:340px){:root[data-kg-theme="hunter"] .guild-monster-figure{width:clamp(50px,18vw,70px)}}
 
+
+/* Personal home card layout */
+.kh-header .dash-welcome{margin-bottom:10px}.kh-home-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kh-home-tools .hint{flex:1;min-width:120px;margin:0}.kh-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0;align-items:stretch}.kh-wide{grid-column:1/-1}.kh-half{grid-column:span 1}.kh-widget{min-width:0;overflow-wrap:anywhere}.kh-widget>.panel,.kh-widget>.stats,.kh-widget>.dash-card{margin:0;height:100%;box-sizing:border-box}.kh-widget .dash-card{min-width:0}.kh-widget .dash-section{margin:0}.kh-widget .dash-quick{margin:0}.kh-widget .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-widget.kh-wide>.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.kh-shortcut button,.kh-shortcut a{width:100%;min-height:46px}.kh-shortcut{justify-content:center}.kh-half .dash-rounds,.kh-half .dash-counts,.kh-half .guild-ready-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-half .workspace-head{flex-wrap:wrap}.kh-half .dash-quick{grid-template-columns:1fr}.kh-widget .stat{min-width:0;padding:12px}.kh-widget .stat strong{font-size:clamp(16px,3.4vw,26px)}
+.kh-editor-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px;background:var(--kg-tone-160e14,#160e14);border:1px solid var(--line);border-radius:10px;max-height:210px;overflow:auto;margin:10px 0}.kh-mini{border:1px solid var(--line);background:var(--kg-tone-301b29,#301b29);border-radius:6px;padding:6px;font-size:11px;text-align:center;overflow-wrap:anywhere}.kh-layout-list{display:grid;gap:6px}.kh-layout-row{border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}.kh-row-name,.kh-row-actions{display:flex;align-items:center;gap:5px;min-width:0}.kh-row-name{flex:1}.kh-row-name label{display:flex;align-items:center;gap:5px;min-width:0;font-size:13px;overflow-wrap:anywhere}.kh-row-name input{width:18px;height:18px;flex-shrink:0}.kh-handle{touch-action:none;cursor:grab;flex-shrink:0;min-height:42px;padding:8px}.kh-row-actions{flex-shrink:0}.kh-row-actions button{min-width:34px;min-height:40px;padding:6px}.kh-row-actions select{background:var(--kg-tone-160e14,#160e14);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 3px;max-width:65px;min-height:40px}.kh-dragging{opacity:.6;border-color:var(--gold)}.kh-drop{outline:2px solid var(--gold)}.kh-editor-footer{flex-wrap:wrap}
+@media(max-width:650px){.kh-widget.kh-wide>.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-widget.kh-half>.panel{padding:10px}.kh-half .dash-counts{grid-template-columns:1fr}.kh-half .guild-ready-metrics{grid-template-columns:1fr}.kh-half .dash-rounds{grid-template-columns:1fr}.kh-layout-row{flex-wrap:wrap}.kh-row-actions{margin-left:auto}}
+@media(max-width:350px){.kh-home-grid{grid-template-columns:1fr}.kh-half{grid-column:1/-1}.kh-widget .dash-rounds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <script>
@@ -852,7 +858,7 @@ async function refreshAll(){
  guestMembers=gm.data||[];guestAttendance=ga.data||[];members=[...(p.data||[]),...guestMembers.filter(g=>!g.linked_user_id).map(g=>({...g,is_guest:true,weapon:'',power:0,role:'仮メンバー',is_admin:false}))];activities=a.data||[];attendance=at.data||[];notices=n.data||[];parties=pa.data||[];arenaRosters=ar.data||[];growthRecords=gr.data||[];arenaMonsterDetails=amd.data||null;profile=members.find(m=>m.id===user.id)||null;
  if(!profile){await new Promise(r=>setTimeout(r,500));const retry=await supabase.from('profiles').select('id,display_name,role,weapon,power,is_admin,created_at,approval_status').eq('id',user.id).maybeSingle();if(retry.data){profile=retry.data;members.push(profile)}}
  if(!profile){await logout();notify('登録承認待ち、またはメンバー情報がありません。管理者に確認してください。');return}
- await Promise.all([kgEmojiLoad().catch(e=>console.warn('絵文字取得:',e.message)),loadGuildDiscordInvite()]);
+ await Promise.all([kgEmojiLoad().catch(e=>console.warn('絵文字取得:',e.message)),loadGuildDiscordInvite(),khLoad()]);
  $('userLabel').innerHTML=`<span class="dot"></span>${esc(profile?.display_name||user.email)}`;$('loginBtn').textContent='ログアウト';$('loginBtn').onclick=logout;render();
  if(!channel){channel=supabase.channel('kanibaru-live').on('postgres_changes',{event:'*',schema:'public'},()=>refreshAll().catch(e=>console.error(e))).subscribe()}
 }
@@ -1292,6 +1298,118 @@ async function pollModerate(id,remove){
 }
 Object.assign(window,{dashboardRefresh,dashboardAttendance,pollLoad,pollPage,pollCast,pollCompose,pollCreate,pollModerate});
 
+function khBaseMarkup(count,avg){return `${dashboardMarkup()}${guildReadinessMarkup()}<section class="panel"><div class="workspace-head"><h2>ChatGPT連携</h2><button class="primary" onclick="go('chatgpt')">開く</button></div><p class="hint">育成・出欠・PT編成をチャッピーに相談して更新できます。</p></section><div class="stats"><div class="stat"><small>登録メンバー</small><strong>${count} 人</strong></div><div class="stat"><small>活動予定</small><strong>${activities.length} 件</strong></div><div class="stat"><small>平均戦力</small><strong>${avg.toLocaleString()}</strong></div><div class="stat"><small>お知らせ</small><strong>${notices.length} 件</strong></div></div><section class="panel"><h2>📢 最新のお知らせ</h2>${notices.slice(0,3).map(n=>`<div class="notice"><span class="tag">${esc(n.category)}</span><small class="muted"> ${fmtDate(n.created_at?.slice(0,10))}</small><b>　${esc(n.title)}</b><p class="kg-rich-text">${kgEmojiRender(n.body)}</p>${kgReactions('notice',n.id)}</div>`).join('')||'<div class="empty">お知らせはありません</div>'}</section><section class="panel"><h2>🗓 次回の活動予定</h2>${sortedActivities().filter(a=>a.event_date>=japanDate()).slice(0,3).map(e=>`<div class="notice"><b>${esc(e.title)}</b><p>${fmtDate(e.event_date)} ・ ${kgEmojiRender(e.details)}</p></div>`).join('')||'<div class="empty">予定はまだ登録されていません</div>'}</section>`}
+
+/* Account-scoped home customization; the shared default is admin-only. */
+const khCatalog=[
+ ['event','次回の活動・出欠',true,'half'],['party','現在の所属PT',true,'half'],['growth','所持キャラ・育成',true,'half'],['arena','闘技場の準備状況',true,'half'],
+ ['characters','使用予定キャラ',true,'wide'],['unread','未確認の情報',true,'wide'],['quick','メンバー・キャラ所持率',true,'wide'],
+ ['readiness','ギルド準備状況',true,'wide'],['chatgpt','ChatGPT連携',true,'wide'],['stats','ギルド統計',true,'wide'],['notices','最新のお知らせ',true,'wide'],['activities','次回の活動予定一覧',true,'wide'],
+ ['link_attendance','出欠表へのショートカット',false,'half','attendance','📅'],['link_party','PT編成へのショートカット',false,'half','party','⚔️'],['link_arena','対戦情報へのショートカット',false,'half','arenaDetails','🐉'],['link_characters','使用キャラへのショートカット',false,'half','arena','🛡️'],['link_theory','絵装理論値へのショートカット',false,'half','theory','📊'],['link_ranking','戦力ランキングへのショートカット',false,'half','ranking','🏆'],['link_board','掲示板へのショートカット',false,'half','board','💬'],['link_polls','アンケートへのショートカット',false,'half','polls','🗳️'],['link_discord','Discord参加へのショートカット',false,'half',null,'💬']
+];
+const khById=new Map(khCatalog.map(c=>[c[0],c]));
+function khNormalize(value){
+ const out=[],seen=new Set();
+ if(Array.isArray(value))for(const x of value){if(!x||typeof x.id!=='string'||!khById.has(x.id)||seen.has(x.id))continue;const c=khById.get(x.id);seen.add(x.id);out.push({id:x.id,visible:typeof x.visible==='boolean'?x.visible:c[2],size:x.size==='half'||x.size==='wide'?x.size:c[3]})}
+ for(const c of khCatalog)if(!seen.has(c[0]))out.push({id:c[0],visible:c[2],size:c[3]});
+ return out
+}
+let khState={uid:'',shared:null,personal:null,ready:false},khLoadSerial=0,khEdit=null;
+async function khLoad(){
+ const uid=user?.id,serial=++khLoadSerial;
+ if(!dashboardAllowed()){khState={uid:'',shared:null,personal:null,ready:false};return false}
+ if(khState.uid!==uid)khState={uid,shared:null,personal:null,ready:false};
+ try{
+  const [a,b]=await Promise.all([supabase.from('guild_home_layout').select('layout,revision').eq('id',1).single(),supabase.from('member_home_layout').select('layout,revision').eq('user_id',uid).maybeSingle()]);
+  if(serial!==khLoadSerial||user?.id!==uid)return false;
+  if(a.error||b.error||!a.data)throw Error(a.error?.message||b.error?.message||'共通設定を取得できません');
+  khState={uid,shared:a.data,personal:b.data||null,ready:true};return true
+ }catch(e){if(serial===khLoadSerial&&user?.id===uid){khState.ready=false;console.warn('ホーム設定取得:',e.message)}return false}
+}
+function khLayout(scope='personal'){
+ const state=khState.uid===user?.id?khState:null;
+ return khNormalize(scope==='shared'?state?.shared?.layout:state?.personal?.layout??state?.shared?.layout)
+}
+function khHomeMarkup(count,avg){
+ const base=khBaseMarkup(count,avg);if(!dashboardAllowed())return base;
+ const template=document.createElement('template');template.innerHTML=base;
+ const root=template.content,children=[...root.children],dash=root.querySelector('.dash-panel');
+ if(!dash||children.length!==6)return base;
+ const cards={},nodes=[...dash.querySelectorAll('.dash-grid > .dash-card')],sections=[...dash.querySelectorAll('.dash-section')];
+ if(nodes.length!==4||sections.length!==2||!dash.querySelector('.dash-welcome')||!dash.querySelector('.dash-quick'))return base;
+ ['event','party','growth','arena'].forEach((id,i)=>cards[id]=nodes[i].outerHTML);
+ ['characters','unread'].forEach((id,i)=>cards[id]='<section class="panel kh-section">'+sections[i].outerHTML+'</section>');
+ cards.quick='<section class="panel kh-section">'+dash.querySelector('.dash-quick').outerHTML+'</section>';
+ ['readiness','chatgpt','stats','notices','activities'].forEach((id,i)=>cards[id]=children[i+1].outerHTML);
+ for(const c of khCatalog.filter(c=>c[4]))cards[c[0]]='<article class="dash-card kh-shortcut"><button type="button" onclick="go(\''+c[4]+'\')"><span aria-hidden="true">'+c[5]+'</span> '+esc(c[1].replace('へのショートカット',''))+'</button></article>';
+ cards.link_discord=discordInviteMarkup()?'<article class="dash-card kh-shortcut">'+discordInviteMarkup()+'</article>':'<article class="dash-card"><small>Discord参加</small><span class="hint">招待リンクが未設定です。</span></article>';
+ const layout=khLayout(),visible=layout.filter(x=>x.visible&&cards[x.id]);const personal=khState.uid===user?.id&&!!khState.personal;
+ return '<section class="panel dash-panel kh-header">'+dash.querySelector('.dash-welcome').outerHTML+'<div class="kh-home-tools"><span class="hint">'+(personal?'自分のレイアウト':'ギルド標準レイアウト')+'</span><button class="gold" onclick="khOpenEditor()">✎ ホーム編集</button>'+(isAdmin()?'<button onclick="khOpenEditor(\'shared\')">共通設定</button>':'')+'</div></section><div class="kh-home-grid">'+visible.map(x=>'<div class="kh-widget kh-'+x.size+'" data-kh-widget="'+x.id+'">'+cards[x.id]+'</div>').join('')+'</div>'+(visible.length?'':'<section class="panel"><p class="hint">非表示に設定されています。「ホーム編集」から表示するカードを選べます。</p></section>');
+}
+function khActive(d=khEdit){return d===khEdit&&d?.uid===user?.id&&dashboardAllowed()&&!!$('khLayoutEditor')&&$('modal').classList.contains('show')}
+async function khOpenEditor(scope='personal'){
+ if(!dashboardAllowed()||(scope==='shared'&&!isAdmin()))return;
+ const d={uid:user.id,scope,layout:[],revision:null,dirty:false,busy:false};khEdit=d;
+ show('<div id="khLayoutEditor"><h3>ホーム編集</h3><p class="hint">設定を読み込み中…</p><button onclick="closeDialog()">閉じる</button></div>');
+ const ok=await khLoad();if(!khActive(d))return;
+ if(!ok){$('khLayoutEditor').innerHTML='<h3>ホーム編集</h3><p class="error">設定を取得できませんでした。再読み込みしてください。</p><button onclick="khOpenEditor()">再取得</button><button onclick="closeDialog()">閉じる</button>';return}
+ khInitDraft(d,scope);khRenderEditor(d)
+}
+function khInitDraft(d,scope){d.scope=scope;d.layout=khLayout(scope);d.revision=(scope==='shared'?khState.shared:khState.personal)?.revision||null;d.dirty=false}
+function khSwitch(scope){
+ const d=khEdit;if(!khActive(d)||d.busy||scope===d.scope||(scope==='shared'&&!isAdmin()))return;
+ if(d.dirty&&!confirm('未保存の変更を破棄しますか？'))return;
+ khInitDraft(d,scope);khRenderEditor(d)
+}
+function khMoveList(layout,from,to){
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=layout.length||to>=layout.length||from===to)return false;
+ layout.splice(to,0,layout.splice(from,1)[0]);return true
+}
+function khMove(i,offset){const d=khEdit;if(!khActive(d)||d.busy)return;if(khMoveList(d.layout,i,i+offset)){d.dirty=true;khRenderEditor(d)}}
+function khSet(i,key,value){const d=khEdit;if(!khActive(d)||d.busy||!d.layout[i])return;if(key==='visible')d.layout[i].visible=!!value;else if(key==='size'&&(value==='half'||value==='wide'))d.layout[i].size=value;else return;d.dirty=true;khRenderEditor(d)}
+function khDefaults(){const d=khEdit;if(!khActive(d)||d.busy)return;d.layout=d.scope==='shared'?khNormalize(null):khNormalize(khState.shared?.layout);d.dirty=true;khRenderEditor(d)}
+function khRenderEditor(d){
+ if(!khActive(d))return;const el=$('khLayoutEditor'),scroll=$('dialog').scrollTop;
+ const personal=d.scope==='personal',visible=d.layout.filter(x=>x.visible).length;
+ el.innerHTML='<div class="workspace-head"><h3>ホーム編集</h3><span class="tag">'+visible+'枚表示</span></div>'+(isAdmin()?'<div class="actions kh-scope"><button class="'+(personal?'primary':'gold')+'" onclick="khSwitch(\'personal\')">自分用</button><button class="'+(!personal?'primary':'gold')+'" onclick="khSwitch(\'shared\')">全員共通</button></div>':'')+'<p class="hint">'+(personal?'変更は自分のアカウントだけに保存されます。標準に戻すと管理者のレイアウトに従います。':'全員の標準レイアウトです。個人設定を保存しているメンバーには上書きしません。')+' 長押しで並べ替え、または上下ボタンで移動できます。</p><div class="kh-editor-preview" aria-label="レイアウトのプレビュー">'+d.layout.filter(x=>x.visible).map(x=>'<div class="kh-mini kh-'+x.size+'">'+esc(khById.get(x.id)[1])+'</div>').join('')+'</div><div class="kh-layout-list">'+d.layout.map((x,i)=>'<div class="kh-layout-row" data-kh-index="'+i+'"><div class="kh-row-name"><button type="button" class="kh-handle" aria-label="長押しして移動" title="長押しで移動">⠿</button><label><input type="checkbox" '+(x.visible?'checked':'')+' onchange="khSet('+i+',\'visible\',this.checked)"> <span>'+esc(khById.get(x.id)[1])+'</span></label></div><div class="kh-row-actions"><select aria-label="カードの大きさ" onchange="khSet('+i+',\'size\',this.value)"><option value="wide" '+(x.size==='wide'?'selected':'')+'>全幅</option><option value="half" '+(x.size==='half'?'selected':'')+'>半幅</option></select><button type="button" aria-label="上に移動" '+(i===0?'disabled':'')+' onclick="khMove('+i+',-1)">↑</button><button type="button" aria-label="下に移動" '+(i===d.layout.length-1?'disabled':'')+' onclick="khMove('+i+',1)">↓</button></div></div>').join('')+'</div><p class="error" id="khError" role="status"></p><div class="dialog-foot kh-editor-footer"><button onclick="khDefaults()">'+(personal?'標準を読み込む':'初期配置に戻す')+'</button>'+(personal?'<button onclick="khResetPersonal()">個人設定を解除</button>':'')+'<button onclick="khCloseEditor()">閉じる</button><button class="primary" onclick="khSave()">保存</button></div>';
+ $('dialog').scrollTop=scroll;khBindDrag(d)
+}
+function khBindDrag(d){
+ $('khLayoutEditor').querySelectorAll('.kh-handle').forEach(h=>{
+  let start=null,timer=null,target=null;
+  const clear=()=>{clearTimeout(timer);h.closest('.kh-layout-row')?.classList.remove('kh-dragging');target?.classList.remove('kh-drop');start=null;target=null};
+  h.addEventListener('pointerdown',e=>{if(d.busy||!e.isPrimary||e.button!==0)return;e.preventDefault();start={id:e.pointerId,from:Number(h.closest('.kh-layout-row').dataset.khIndex),armed:false};h.setPointerCapture(e.pointerId);timer=setTimeout(()=>{if(start){start.armed=true;h.closest('.kh-layout-row')?.classList.add('kh-dragging')}},280)});
+  h.addEventListener('pointermove',e=>{if(!start?.armed||e.pointerId!==start.id)return;target?.classList.remove('kh-drop');target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#khLayoutEditor .kh-layout-row')||null;target?.classList.add('kh-drop')});
+  h.addEventListener('pointerup',e=>{if(!start||e.pointerId!==start.id)return;const from=start.from,to=Number(target?.dataset.khIndex),armed=start.armed;clear();if(armed&&khActive(d)&&!d.busy&&khMoveList(d.layout,from,to)){d.dirty=true;khRenderEditor(d)}});
+  h.addEventListener('pointercancel',clear);h.addEventListener('lostpointercapture',clear);
+ })
+}
+function khCloseEditor(){const d=khEdit;if(!khActive(d)||d.busy)return;if(!d.dirty||confirm('未保存の変更を破棄しますか？'))close()}
+function khBusy(d,on){d.busy=on;if(!khActive(d))return;$('khLayoutEditor').querySelectorAll('button,input,select').forEach(el=>{if(on){if(!el.disabled){el.dataset.khDisable='1';el.disabled=true}}else if(el.dataset.khDisable){el.disabled=false;delete el.dataset.khDisable}})}
+async function khSave(){
+ const d=khEdit;if(!khActive(d)||d.busy||(d.scope==='shared'&&!isAdmin()))return;
+ if(d.scope==='shared'&&!confirm('全員共通の標準レイアウトを保存しますか？ 個人設定には影響しません。'))return;
+ const layout=khNormalize(d.layout),revision=crypto.randomUUID(),row={layout,revision,updated_at:new Date().toISOString()},shared=d.scope==='shared',err=$('khError');khBusy(d,true);
+ try{
+  let r;if(shared)r=await supabase.from('guild_home_layout').update(row).eq('id',1).eq('revision',d.revision).select('layout,revision').maybeSingle();
+  else if(d.revision)r=await supabase.from('member_home_layout').update(row).eq('user_id',d.uid).eq('revision',d.revision).select('layout,revision').maybeSingle();
+  else r=await supabase.from('member_home_layout').insert({...row,user_id:d.uid}).select('layout,revision').single();
+  if(r.error||!r.data)throw Error(r.error?.message||'設定が別の端末で変更されています。いったん閉じて再編集してください。');
+  if(user?.id!==d.uid)return;++khLoadSerial;khState={...khState,uid:d.uid,[shared?'shared':'personal']:r.data,ready:true};
+  if(khActive(d)){d.dirty=false;close()}if(page==='home')render();notify(shared?'全員共通のホームを保存しました。':'自分のホームを保存しました。')
+ }catch(e){if(khActive(d)&&err?.isConnected)err.textContent='保存できませんでした：'+e.message}
+ finally{khBusy(d,false)}
+}
+async function khResetPersonal(){
+ const d=khEdit;if(!khActive(d)||d.busy||d.scope!=='personal'||!confirm('個人設定を解除して、ギルド標準レイアウトに戻しますか？'))return;
+ khBusy(d,true);const err=$('khError');
+ try{
+  if(d.revision){const r=await supabase.from('member_home_layout').delete().eq('user_id',d.uid).eq('revision',d.revision).select('user_id').maybeSingle();if(r.error||!r.data)throw Error(r.error?.message||'設定が別の端末で変更されています。再取得してください。')}
+  if(user?.id!==d.uid)return;++khLoadSerial;khState={...khState,uid:d.uid,personal:null,ready:true};if(khActive(d))close();if(page==='home')render();notify('ギルド標準レイアウトに戻しました。')
+ }catch(e){if(khActive(d)&&err?.isConnected)err.textContent=e.message}finally{khBusy(d,false)}
+}
+Object.assign(window,{khOpenEditor,khSwitch,khMove,khSet,khDefaults,khCloseEditor,khSave,khResetPersonal});
+
 function render(){
  window.updatePwaInstallVisibility?.(page);
  if(!user){$('userLabel').textContent='';$('loginBtn').textContent='ログイン';$('loginBtn').onclick=()=>openAuth('login');$('app').innerHTML=page==='guide'?guideMarkup():authGate();return}
@@ -1301,7 +1419,7 @@ function render(){
  if(page==='board'){boardRender();return}
  if(page==='polls'){pollRender();return}
  const count=members.length,accounts=members.filter(m=>!m.is_guest),avg=accounts.length?Math.round(accounts.reduce((s,m)=>s+Number(m.power||0),0)/accounts.length):0;
- if(page==='home')$('app').innerHTML=`${dashboardMarkup()}${guildReadinessMarkup()}<section class="panel"><div class="workspace-head"><h2>ChatGPT連携</h2><button class="primary" onclick="go('chatgpt')">開く</button></div><p class="hint">育成・出欠・PT編成をチャッピーに相談して更新できます。</p></section><div class="stats"><div class="stat"><small>登録メンバー</small><strong>${count} 人</strong></div><div class="stat"><small>活動予定</small><strong>${activities.length} 件</strong></div><div class="stat"><small>平均戦力</small><strong>${avg.toLocaleString()}</strong></div><div class="stat"><small>お知らせ</small><strong>${notices.length} 件</strong></div></div><section class="panel"><h2>📢 最新のお知らせ</h2>${notices.slice(0,3).map(n=>`<div class="notice"><span class="tag">${esc(n.category)}</span><small class="muted"> ${fmtDate(n.created_at?.slice(0,10))}</small><b>　${esc(n.title)}</b><p class="kg-rich-text">${kgEmojiRender(n.body)}</p>${kgReactions('notice',n.id)}</div>`).join('')||'<div class="empty">お知らせはありません</div>'}</section><section class="panel"><h2>🗓 次回の活動予定</h2>${sortedActivities().filter(a=>a.event_date>=japanDate()).slice(0,3).map(e=>`<div class="notice"><b>${esc(e.title)}</b><p>${fmtDate(e.event_date)} ・ ${kgEmojiRender(e.details)}</p></div>`).join('')||'<div class="empty">予定はまだ登録されていません</div>'}</section>`;
+ if(page==='home')$('app').innerHTML=khHomeMarkup(count,avg);
  if(page==='members')$('app').innerHTML=`<section class="panel"><div class="member-top"><h2>👥 メンバー一覧</h2>${isAdmin()?'<button class="primary" onclick="addGuestForm()">＋ 名前だけのメンバー追加</button>':''}</div><p class="hint">👤 仮メンバー＝まだサイトのアカウントを持っていないメンバーです。</p><div class="toolbar"><input id="memberSearch" placeholder="名前・武器で検索" oninput="filterMembers()"></div><div class="grid" id="memberGrid">${memberCards(members)}</div></section>`;
 
 
