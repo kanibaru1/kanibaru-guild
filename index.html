@@ -1614,19 +1614,41 @@ function createAutoCandidates(eligible,rules){
  }
  return teams
 }
-function setAutoPartyMode(mode){if(Object.hasOwn(autoPartyModes,mode)){autoPartyMode=mode;openAutoParty()}}
-function openAutoParty(){
+function autoRemaining(event){const used=assignedIds();return members.filter(m=>attendanceValue(event.id,m)==='参加'&&!used.has(m.id))}
+function setAutoPartyMode(mode){if(!autoPartySaving&&Object.hasOwn(autoPartyModes,mode)){autoPartyMode=mode;openAutoParty(true)}}
+function openAutoParty(keepSaved=false){
  if(!user||!profile||autoPartySaving)return;const event=currentPartyActivity();if(!event)return notify('先に出欠表で活動予定を登録してください。');
- const used=assignedIds(),eligible=members.filter(m=>attendanceValue(event.id,m)==='参加'&&!used.has(m.id));
- if(!eligible.length)return notify('未配置の出席者がいません。');
- const teams=createAutoCandidates(eligible,autoRoundRules());
- autoPartyDraft={eventId:event.id,groups:teams.map((t,i)=>({name:'自動PT '+(i+1),member_ids:t.map(x=>x.m.id)}))};
- show('<h3>PT自動編成</h3><p class="hint">'+esc(fmtDate(event.event_date)+' '+event.title)+' ／ 未配置の出席者 '+eligible.length+'人</p><p class="hint">登録済みキャラの弱点属性・対象武器・心得の凸・絵装評価・戦力を目安に編成しました。既存PTはそのまま残します。対象武器があっても、武器ボーナスの発動条件は別途確認してください。</p><label class="workspace-label">編成方針<select class="workspace-select" onchange="setAutoPartyMode(this.value)">'+Object.entries(autoPartyModes).map(([key,mode])=>'<option value="'+key+'" '+(key===autoPartyMode?'selected':'')+'>'+mode.label+'</option>').join('')+'</select></label><div class="auto-preview-list">'+teams.map((t,i)=>{const c=autoCoverage(t);return '<div class="auto-preview-team"><label class="workspace-label">PT名<input id="autoTeamName'+i+'" maxlength="80" value="'+esc(autoPartyDraft.groups[i].name)+'"></label><div class="auto-preview-people">'+t.map(x=>'<span>'+esc(x.m.display_name)+(x.m.is_guest?'（仮）':'')+'</span>').join('')+'</div><div class="auto-coverage"><span>'+t.length+' / 4人</span><span>弱点対応 '+c.weak+' / 4戦</span><span>対象武器 '+c.weapon+' / 4戦</span></div><div class="hint" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px">'+[0,1,2,3].map(j=>'<span>R'+(j+1)+'：弱点 '+t.filter(x=>x.data[j]?.weak).length+'人 / 武器 '+t.filter(x=>x.data[j]?.weapon).length+'人</span>').join('')+'</div><div class="hint">育成データ登録 '+t.filter(x=>x.data.some(r=>r.hasGrowth)).length+'人 / 銘刻入力 '+t.filter(x=>x.data.some(r=>r.meikoku)).length+'人</div></div>'}).join('')+'</div><p class="hint">使用キャラ・育成が未登録の人は評価できない項目があります。銘刻は入力有無のみ表示し、効果を推測しません。保存後に手動で微調整できます。</p><p class="error" id="autoPartyError"></p><div class="dialog-foot"><button onclick="closeDialog()">キャンセル</button><button class="primary" id="autoPartySave" onclick="saveAutoParty()">この編成を保存</button></div>')
+ const saved=keepSaved&&autoPartyDraft?.eventId===event.id?autoPartyDraft.groups.filter(g=>g.saved):[],savedIds=new Set(saved.flatMap(g=>g.member_ids)),eligible=autoRemaining(event).filter(m=>!savedIds.has(m.id));
+ if(!eligible.length&&!saved.length)return notify('未配置の出席者がいません。');
+ const teams=createAutoCandidates(eligible,autoRoundRules()),names=new Set([...parties.map(p=>p.name),...saved.map(g=>g.name)]);let number=1;
+ const groups=teams.map(t=>{while(names.has('自動PT '+number))number++;const name='自動PT '+number++;names.add(name);return {name,member_ids:t.map(x=>x.m.id)}});
+ autoPartyDraft={eventId:event.id,groups:[...saved,...groups]};renderAutoParty();
 }
-async function saveAutoParty(){
- if(!autoPartyDraft||autoPartySaving||!user||!profile)return;const d=autoPartyDraft,groups=d.groups.map((g,i)=>({...g,name:$('autoTeamName'+i)?.value.trim()||g.name}));if(!confirm(groups.length+'組のPTを追加しますか？'))return;
- autoPartySaving=true;const b=$('autoPartySave'),err=$('autoPartyError');if(b)b.disabled=true;
- try{const {data,error}=await supabase.rpc('create_guild_auto_parties',{p_activity_id:d.eventId,p_groups:groups});if(error)throw error;if(Number(data)!==groups.length)throw new Error('保存件数を確認できませんでした。');close();autoPartyDraft=null;await refreshAll();notify(data+'組のPTを作成しました。')}catch(e){if(err?.isConnected)err.textContent=e.message||String(e);else notify(e.message||String(e))}finally{autoPartySaving=false;if(b)b.disabled=false}
+function renderAutoParty(){
+ const d=autoPartyDraft,event=activities.find(e=>e.id===d?.eventId);if(!d||!event)return;
+ const remaining=d.groups.filter(g=>!g.saved),rules=autoRoundRules(),admin=isAdmin();
+ show('<h3>PT自動編成</h3><p class="hint">'+esc(fmtDate(event.event_date)+' '+event.title)+' ／ 未保存 '+remaining.length+'組</p><p class="hint">登録済みキャラの弱点属性・対象武器・育成状況・戦力を目安に編成しました。保存・確定したPTは再編成しても残ります。武器ボーナスの発動条件は別途確認してください。</p><label class="workspace-label">編成方針<select class="workspace-select" onchange="setAutoPartyMode(this.value)">'+Object.entries(autoPartyModes).map(([key,mode])=>'<option value="'+key+'" '+(key===autoPartyMode?'selected':'')+'>'+mode.label+'</option>').join('')+'</select></label><div class="auto-preview-list">'+d.groups.map((g,i)=>{
+ const t=g.member_ids.map(id=>members.find(m=>m.id===id)).filter(Boolean).map(m=>autoMemberInfo(m,rules)),c=autoCoverage(t),canLock=admin&&g.member_ids.length===4&&t.length===4;
+ return '<div class="auto-preview-team"><label class="workspace-label">PT名<input id="autoTeamName'+i+'" maxlength="80" '+(g.saved?'disabled ':'')+'value="'+esc(g.name)+'"></label><div class="auto-preview-people">'+t.map(x=>'<span>'+esc(x.m.display_name)+(x.m.is_guest?'（仮）':'')+'</span>').join('')+'</div><div class="auto-coverage"><span>'+t.length+' / 4人</span><span>弱点対応 '+c.weak+' / 4戦</span><span>対象武器 '+c.weapon+' / 4戦</span></div><div class="hint" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px">'+[0,1,2,3].map(j=>'<span>R'+(j+1)+'：弱点 '+t.filter(x=>x.data[j]?.weak).length+'人 / 武器 '+t.filter(x=>x.data[j]?.weapon).length+'人</span>').join('')+'</div><div class="hint">育成データ登録 '+t.filter(x=>x.data.some(r=>r.hasGrowth)).length+'人 / 銘刻入力 '+t.filter(x=>x.data.some(r=>r.meikoku)).length+'人</div><div class="actions" style="margin-top:10px">'+(g.saved?'<span class="tag '+(g.locked?'party-lock-tag':'')+'">'+(g.locked?'🔒 確定済み':'保存済み')+'</span>':'<button class="gold" onclick="saveAutoParty('+i+',false)">このPTを保存</button>'+(admin?'<button class="primary" '+(!canLock?'disabled title="確定には4人必要です"':'')+' onclick="saveAutoParty('+i+',true)">🔒 このPTを確定</button>':''))+'</div></div>'
+ }).join('')+'</div><p class="hint">確定は管理者のみ・4人編成が必要です。確定解除はPT一覧から行えます。一括保存は未保存の候補を編成中として追加します。</p><p class="error" id="autoPartyError"></p><div class="dialog-foot"><button onclick="closeDialog()">閉じる</button><button class="primary" id="autoPartySave" '+(!remaining.length?'disabled':'')+' onclick="saveAutoParty()">残りの編成を一括保存</button></div>')
+}
+async function saveAutoParty(index=null,lock=false){
+ if(!autoPartyDraft||autoPartySaving||!user||!profile)return;
+ const d=autoPartyDraft,selected=d.groups.map((g,i)=>({g,i})).filter(x=>!x.g.saved&&(index===null||x.i===index));if(!selected.length)return;
+ if(lock&&(!isAdmin()||selected.length!==1||selected[0].g.member_ids.length!==4))return;
+ d.groups.forEach((g,i)=>{if(!g.saved)g.name=$('autoTeamName'+i)?.value.trim()||g.name});
+ const groups=selected.map(({g})=>({name:g.name,member_ids:g.member_ids,lock:!!lock}));
+ if(!confirm(lock?groups[0].name+' を確定しますか？ 解除するまで編集・削除はできません。':groups.length+'組のPTを追加しますか？'))return;
+ autoPartySaving=true;const err=$('autoPartyError'),dialog=$('dialog'),controls=Array.from(dialog.querySelectorAll('button,input,select')).filter(el=>!el.disabled);controls.forEach(el=>el.disabled=true);
+ const active=()=>autoPartyDraft===d&&err?.isConnected&&$('modal').classList.contains('show');
+ try{
+  const {data,error}=await supabase.rpc('create_guild_auto_parties',{p_activity_id:d.eventId,p_groups:groups});if(error)throw error;if(Number(data)!==groups.length)throw new Error('保存件数を確認できませんでした。再読み込みしてください。');
+  selected.forEach(({g})=>{g.saved=true;g.locked=!!lock});
+  try{await refreshAll()}catch(e){console.error(e);notify('保存済みですが一覧の更新に失敗しました。再読み込みしてください。')}
+  if(active())renderAutoParty();
+  notify(lock?'PTを確定しました。':data+'組のPTを保存しました。');
+ }catch(e){if(active())err.textContent=e.message||String(e);else notify(e.message||String(e))}
+ finally{autoPartySaving=false;controls.forEach(el=>{if(el.isConnected)el.disabled=false})}
 }
 function openReminder(){
  if(!isAdmin())return;const events=sortedActivities().filter(e=>e.event_date>=japanDate());if(!events.length)return notify('今後の活動予定がありません。');
