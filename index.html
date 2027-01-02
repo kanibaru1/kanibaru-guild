@@ -10,7 +10,7 @@
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="かにばる｜モンハンアウトランダーズ ギルド管理サイト"><meta name="twitter:description" content="モンスターハンター アウトランダーズ（モンハンアウトランダーズ）のギルド「かにばる」専用ポータル。出欠管理、闘技場PT編成、キャラ育成状況、今週の対戦情報などを共有できます。メンバー登録は管理者承認制です。"><meta name="twitter:image" content="https://kanibaru1.github.io/kanibaru-guild/image_7937c46c.jpg"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="かにばる">
 <title>かにばる｜モンハンアウトランダーズ ギルド管理サイト</title>
 <script>
-(function(){var root=document.documentElement,t="standard",f="auto";window.kgThemeCatalog=[{"id":"standard","name":"標準","desc":"ピンクとゴールド","meta":"#210f18","monsters":false},{"id":"blood","name":"ブラッドゴールド","desc":"血塗りと重厚なダーク調","meta":"#170f12","monsters":false},{"id":"hunter","name":"ハンターズギルド","desc":"木目と真鍮、狩猟の集会所","meta":"#293e2e","monsters":true},{"id":"forest","name":"古代樹の森","desc":"深緑と苔、木漏れ日","meta":"#111e19","monsters":true},{"id":"lava","name":"溶岩の狩猟場","desc":"黒い岩肌と赤熱する溶岩","meta":"#190f10","monsters":true},{"id":"ice","name":"氷雪の山脈","desc":"透明感のある氷晶と青白い光","meta":"#101d30","monsters":true},{"id":"thunder","name":"雷鳴","desc":"漆黒・青緑・金色の稲妻","meta":"#101922","monsters":true},{"id":"kingdom","name":"王国騎士団","desc":"紺と金の重厚な紋章装飾","meta":"#10162b","monsters":true},{"id":"wafu","name":"和風の里","desc":"朱色と桜、和紙のような質感","meta":"#27191f","monsters":true},{"id":"neon","name":"ネオン","desc":"紫と水色の光、近未来グリッド","meta":"#110d23","monsters":true},{"id":"cozy","name":"ぽかぽか集会所","desc":"やさしいクリームとテラコッタ","meta":"#38281f","monsters":true}];var choices=window.kgThemeCatalog;try{var y=localStorage.getItem("kanibaru.appearance.theme.v1");if(choices.some(function(x){return x.id===y}))t=y;var x=localStorage.getItem("kanibaru.appearance.font.v1");if(x==="sans"||x==="serif")f=x}catch(e){}root.dataset.kgTheme=t;root.dataset.kgFont=f;var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=choices.find(function(x){return x.id===t}).meta})();
+(function(){var root=document.documentElement,t="standard",f="auto";window.kgThemeCatalog=[{"id":"standard","name":"標準","desc":"ピンクとゴールド","meta":"#210f18","monsters":false},{"id":"blood","name":"ブラッドゴールド","desc":"血塗りと重厚なダーク調","meta":"#170f12","monsters":false},{"id":"hunter","name":"ハンターズギルド","desc":"木目と真鍮、狩猟の集会所","meta":"#293e2e","monsters":true},{"id":"forest","name":"古代樹の森","desc":"深緑と苔、木漏れ日","meta":"#111e19","monsters":true},{"id":"lava","name":"溶岩の狩猟場","desc":"黒い岩肌と赤熱する溶岩","meta":"#190f10","monsters":true},{"id":"ice","name":"氷雪の山脈","desc":"透明感のある氷晶と青白い光","meta":"#101d30","monsters":true},{"id":"thunder","name":"雷鳴","desc":"漆黒・青緑・金色の稲妻","meta":"#101922","monsters":true},{"id":"kingdom","name":"王国騎士団","desc":"紺と金の重厚な紋章装飾","meta":"#10162b","monsters":true},{"id":"wafu","name":"和風の里","desc":"朱色と桜、和紙のような質感","meta":"#27191f","monsters":true},{"id":"neon","name":"ネオン","desc":"紫と水色の光、近未来グリッド","meta":"#110d23","monsters":true},{"id":"cozy","name":"ぽかぽか集会所","desc":"やさしいクリームとテラコッタ","meta":"#38281f","monsters":true}];var choices=window.kgThemeCatalog;try{var y=localStorage.getItem("kanibaru.appearance.theme.v1");if(choices.some(function(x){return x.id===y}))t=y;var x=localStorage.getItem("kanibaru.appearance.font.v1");if(x==="sans"||x==="serif")f=x}catch(e){}root.dataset.kgTheme=t;root.dataset.kgFont=f;var m="auto";try{var v=localStorage.getItem("kanibaru.appearance.monsterVisibility.v1");if(v==="on"||v==="off")m=v}catch(e){}root.dataset.kgMonsterVisibility=m;var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=choices.find(function(x){return x.id===t}).meta})();
 </script>
 <style>
 
@@ -579,6 +579,14 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 @media(max-width:380px){.theme-choice-grid .theme-choice[data-kg-theme-choice="hunter"] .theme-preview{height:74px}.theme-choice-description{font-size:10px}}
 @media(prefers-reduced-motion:reduce){:root:is([data-kg-theme="forest"],[data-kg-theme="lava"],[data-kg-theme="ice"],[data-kg-theme="thunder"],[data-kg-theme="kingdom"],[data-kg-theme="wafu"],[data-kg-theme="neon"],[data-kg-theme="cozy"]) .guild-monster-button.is-petted .guild-monster-figure{animation:none}}
 
+
+/* Personal mini-monster visibility overrides the theme default. */
+:root[data-kg-monster-visibility="off"] .guild-monster-shelf{display:none!important}
+:root[data-kg-monster-visibility="on"]:is([data-kg-theme="standard"],[data-kg-theme="blood"]) .guild-monster-shelf{display:block;margin:0 0 16px;padding:11px 10px 9px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(125deg,var(--panel2),var(--panel));box-shadow:0 5px 12px #0004;overflow:hidden}
+:root[data-kg-monster-visibility="on"]:is([data-kg-theme="standard"],[data-kg-theme="blood"]) .guild-shelf-title{color:var(--gold)}
+:root[data-kg-monster-visibility="on"]:is([data-kg-theme="standard"],[data-kg-theme="blood"]) .guild-monster-button{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;padding:6px 2px 5px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
+.kg-monster-visibility-field{margin:12px 0}
+#kgThemeDialog .kg-monster-visibility-field select{width:100%;min-height:44px}
 </style>
 </head>
 <body>
@@ -597,13 +605,20 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 <section id="app"><section class="auth-card"><h1>かにばる｜ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><h2>かにばるのギルドポータルについて</h2><p>モンハンアウトランダーズで仲間と活動するための非公式ギルド管理サイトです。活動予定から闘技大会の準備まで、メンバー同士で情報を共有できます。</p><h3>出欠管理・闘技場PT編成</h3><p>活動日の出欠を登録し、参加メンバーで4人のパーティを編成できます。闘技大会の第1〜4戦の使用予定キャラや、モンスターの弱点・武器ボーナスを確認できます。</p><h3>キャラ育成・絵装理論値</h3><p>心得の凸状況、銘刻、絵装の評価を登録し、キャラの所持状況や育成状況を共有できます。絵装理論値ではLv.1とLv.10の能力値を比較できます。</p><p class="hint">メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><p class="hint">登録済みのメンバーはログインボタンから利用できます。</p><noscript><p>ログイン・ギルド管理機能にはJavaScriptが必要です。</p></noscript></section></section>
 <footer>© かにばる Guild Portal · Supabase共有版 · スマートフォン対応</footer>
 </main>
-<dialog id="kgThemeDialog" aria-labelledby="kgThemeDialogTitle"><div class="kg-theme-dialog-head"><h2 id="kgThemeDialogTitle">外観テーマ</h2><button type="button" data-kg-theme-close>閉じる</button></div><div id="kgThemeDialogChoices"></div><p class="theme-settings-status" role="status"></p></dialog><dialog id="kgEmojiDialog" aria-label="共有絵文字・スタンプ"></dialog><div class="modal" id="modal"><div class="dialog" id="dialog"></div></div><dialog id="kgMonsterDialog" aria-labelledby="kgMonsterTitle"><div class="kg-picker-head"><h2 id="kgMonsterTitle">ミニモンスター変更</h2><button type="button" data-kg-close aria-label="閉じる">✕ 閉じる</button></div><p class="hint">変更する枠を選び、好きなモンスターをタップ。（確定済み16体）</p><div class="kg-monster-slots" role="group" aria-label="変更する枠"></div><input id="kgMonsterSearch" type="search" placeholder="モンスター名で検索" aria-label="モンスター名で検索"><div class="kg-monster-picker-grid"></div><p class="hint">リオレイア（2種）・ジンオウガ・ドドガマル・オドガロン・クシャルダオラ・イビルジョー・アンジャナフ・ジュラトドス・ドスギルオス・ボルボロス・ディアブロス（各3種）はランダムに表示し、20秒ごと・タップ時に別のポーズへ切り替わります。</p><div class="kg-picker-bottom"><button type="button" data-kg-reset>初期配置に戻す</button><span role="status" aria-live="polite"></span></div></dialog>
+<dialog id="kgThemeDialog" aria-labelledby="kgThemeDialogTitle"><div class="kg-theme-dialog-head"><h2 id="kgThemeDialogTitle">外観テーマ</h2><button type="button" data-kg-theme-close>閉じる</button></div><div id="kgThemeDialogChoices"></div><div id="kgThemeDialogMonsterVisibility"></div><p class="theme-settings-status" role="status"></p></dialog><dialog id="kgEmojiDialog" aria-label="共有絵文字・スタンプ"></dialog><div class="modal" id="modal"><div class="dialog" id="dialog"></div></div><dialog id="kgMonsterDialog" aria-labelledby="kgMonsterTitle"><div class="kg-picker-head"><h2 id="kgMonsterTitle">ミニモンスター変更</h2><button type="button" data-kg-close aria-label="閉じる">✕ 閉じる</button></div><p class="hint">変更する枠を選び、好きなモンスターをタップ。（確定済み16体）</p><div class="kg-monster-slots" role="group" aria-label="変更する枠"></div><input id="kgMonsterSearch" type="search" placeholder="モンスター名で検索" aria-label="モンスター名で検索"><div class="kg-monster-picker-grid"></div><p class="hint">リオレイア（2種）・ジンオウガ・ドドガマル・オドガロン・クシャルダオラ・イビルジョー・アンジャナフ・ジュラトドス・ドスギルオス・ボルボロス・ディアブロス（各3種）はランダムに表示し、20秒ごと・タップ時に別のポーズへ切り替わります。</p><div class="kg-picker-bottom"><button type="button" data-kg-reset>初期配置に戻す</button><span role="status" aria-live="polite"></span></div></dialog>
 <script>
 
 (function(){
  const root=document.documentElement,defs=window.kgThemeCatalog;
  const names=Object.fromEntries(defs.map(x=>[x.id,x.name]));
  const themeOrder=defs.map(x=>x.id);
+ const monsterVisibilityKey='kanibaru.appearance.monsterVisibility.v1';
+ const validMonsterVisibility=value=>['auto','on','off'].includes(value)?value:'auto';
+ const monsterVisibility=()=>validMonsterVisibility(root.dataset.kgMonsterVisibility);
+ window.kgMonsterShelfVisible=()=>monsterVisibility()==='on'||(monsterVisibility()==='auto'&&defs.some(t=>t.id===root.dataset.kgTheme&&t.monsters));
+ function visibilityMarkup(id){const value=monsterVisibility();return '<div class="field kg-monster-visibility-field"><label for="'+id+'">ホームのミニモンスター表示</label><select id="'+id+'" data-kg-monster-visibility-select><option value="auto" '+(value==='auto'?'selected':'')+'>テーマに合わせる（初期設定）</option><option value="on" '+(value==='on'?'selected':'')+'>表示する</option><option value="off" '+(value==='off'?'selected':'')+'>表示しない</option></select><p class="hint">自分の端末だけに保存されます。</p></div>'}
+ function applyMonsterVisibility(value,save=true){value=validMonsterVisibility(value);root.dataset.kgMonsterVisibility=value;let stored=true;if(save){try{localStorage.setItem(monsterVisibilityKey,value)}catch(e){stored=false}}sync();window.kgMonsterThemeSync?.();if(save)document.querySelectorAll('.theme-settings-status').forEach(el=>el.textContent=(stored?'保存しました：':'この画面だけ変更しました：')+({auto:'テーマに合わせる',on:'ミニモンスター表示',off:'ミニモンスター非表示'}[value]));}
+
  const read=()=>({theme:themeOrder.includes(root.dataset.kgTheme)?root.dataset.kgTheme:'standard',font:['auto','sans','serif'].includes(root.dataset.kgFont)?root.dataset.kgFont:'auto'});
  function sync(){
   const {theme,font}=read();
@@ -611,6 +626,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
   if(quick){quick.textContent='外観：'+names[theme]+' ・ 選ぶ ▾';quick.setAttribute('aria-label','外観：'+names[theme]+'。11種類から選択')}
   document.querySelectorAll('[data-kg-theme-choice]').forEach(b=>{const active=b.dataset.kgThemeChoice===theme;b.setAttribute('aria-pressed',String(active));const label=b.querySelector('.theme-choice-current');if(label)label.textContent=active?'✓ 使用中':''});
   document.querySelectorAll('[data-kg-font-select]').forEach(sel=>{if(sel.value!==font)sel.value=font});
+  document.querySelectorAll('[data-kg-monster-visibility-select]').forEach(sel=>{if(sel.value!==monsterVisibility())sel.value=monsterVisibility()});
   const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=defs.find(x=>x.id===theme).meta;
  }
  function apply(theme,font,save=true){
@@ -626,11 +642,11 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
  }
  function openThemePicker(){
   const dialog=document.getElementById('kgThemeDialog'),body=document.getElementById('kgThemeDialogChoices');if(!dialog||!body)return;
-  body.innerHTML=choices(read().theme);const status=dialog.querySelector('.theme-settings-status');if(status)status.textContent='';if(!dialog.open)dialog.showModal();sync();
+  body.innerHTML=choices(read().theme);const visibility=document.getElementById('kgThemeDialogMonsterVisibility');if(visibility)visibility.innerHTML=visibilityMarkup('kgMonsterVisibilityQuick');const status=dialog.querySelector('.theme-settings-status');if(status)status.textContent='';if(!dialog.open)dialog.showModal();sync();
  }
  window.guildThemeSettingsMarkup=function(){
   const {theme,font}=read();
-  return '<div class="member theme-settings" style="margin:14px 0"><h3>外観・文字の設定</h3><p class="hint">全11種類。選んだテーマは自分の端末だけに保存され、すぐ反映します。</p>'+choices(theme)+'<div class="field"><label for="kgFontSelect">文字のスタイル</label><select id="kgFontSelect" data-kg-font-select><option value="auto" '+(font==='auto'?'selected':'')+'>テーマに合わせる</option><option value="sans" '+(font==='sans'?'selected':'')+'>読みやすいゴシック体</option><option value="serif" '+(font==='serif'?'selected':'')+'>明朝・ファンタジー風</option></select></div><p class="hint">テーマに合わせる場合、見出しやメニューの書体を変え、本文は読みやすい書体にします。手動選択で統一することもできます。</p><div class="actions"><button type="button" data-kg-monster-picker>集会所のミニモンスター変更</button></div><p class="theme-settings-status" role="status"></p></div>';
+  return '<div class="member theme-settings" style="margin:14px 0"><h3>外観・文字の設定</h3><p class="hint">全11種類。選んだテーマは自分の端末だけに保存され、すぐ反映します。</p>'+choices(theme)+'<div class="field"><label for="kgFontSelect">文字のスタイル</label><select id="kgFontSelect" data-kg-font-select><option value="auto" '+(font==='auto'?'selected':'')+'>テーマに合わせる</option><option value="sans" '+(font==='sans'?'selected':'')+'>読みやすいゴシック体</option><option value="serif" '+(font==='serif'?'selected':'')+'>明朝・ファンタジー風</option></select></div><p class="hint">テーマに合わせる場合、見出しやメニューの書体を変え、本文は読みやすい書体にします。手動選択で統一することもできます。</p>'+visibilityMarkup('kgMonsterVisibilitySettings')+'<div class="actions"><button type="button" data-kg-monster-picker>集会所のミニモンスター変更</button></div><p class="theme-settings-status" role="status"></p></div>';
  };
  document.addEventListener('click',ev=>{
   const monster=ev.target.closest?.('[data-kg-monster]');if(monster){monster.classList.remove('is-petted');void monster.offsetWidth;monster.classList.add('is-petted');if(monster._kgPetTimer)clearTimeout(monster._kgPetTimer);monster._kgPetTimer=setTimeout(()=>monster.classList.remove('is-petted'),650);return}
@@ -639,7 +655,8 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
   else if(el.hasAttribute('data-kg-theme-toggle'))openThemePicker();
   else apply(el.dataset.kgThemeChoice,read().font);
  });
- document.addEventListener('change',ev=>{if(ev.target.matches?.('[data-kg-font-select]'))apply(read().theme,ev.target.value)});
+ document.addEventListener('change',ev=>{if(ev.target.matches?.('[data-kg-font-select]'))apply(read().theme,ev.target.value);else if(ev.target.matches?.('[data-kg-monster-visibility-select]'))applyMonsterVisibility(ev.target.value)});
+ window.addEventListener('storage',ev=>{if(ev.key===monsterVisibilityKey||ev.key===null){try{applyMonsterVisibility(localStorage.getItem(monsterVisibilityKey),false)}catch(e){}}});
  window.addEventListener('storage',ev=>{if(ev.key==='kanibaru.appearance.theme.v1'||ev.key==='kanibaru.appearance.font.v1'||ev.key===null){try{apply(localStorage.getItem('kanibaru.appearance.theme.v1')||'standard',localStorage.getItem('kanibaru.appearance.font.v1')||'auto',false)}catch(e){}}});
  sync();
 })();
@@ -665,7 +682,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
  }
  function applyPortrait(p,m,slotIndex){p.dataset.kgPortrait=m.id;p.dataset.kgSheet=m.sheet;p.dataset.kgPos=m.variants?poses[slotIndex]:m.pos;p.dataset.kgReady=String(sheetState.get(m.sheet)==='ready')}
  function renderShelf(){
-  document.querySelectorAll('.guild-monster-row .guild-monster-button').forEach((b,i)=>{const m=byId.get(selection[i]);if(!m)return;b.dataset.kgMonster=m.id;b.setAttribute('aria-label',m.name+'をタップして遊ぶ');b.querySelector('.guild-monster-name').textContent=m.name;applyPortrait(b.querySelector('.guild-monster-portrait'),m,i);if(window.kgThemeCatalog.some(t=>t.id===root.dataset.kgTheme&&t.monsters))ensureSheet(m.sheet)});
+  document.querySelectorAll('.guild-monster-row .guild-monster-button').forEach((b,i)=>{const m=byId.get(selection[i]);if(!m)return;b.dataset.kgMonster=m.id;b.setAttribute('aria-label',m.name+'をタップして遊ぶ');b.querySelector('.guild-monster-name').textContent=m.name;applyPortrait(b.querySelector('.guild-monster-portrait'),m,i);if(window.kgMonsterShelfVisible())ensureSheet(m.sheet)});
  }
  function save(){try{localStorage.setItem(key,JSON.stringify(selection));return true}catch(e){return false}}
  function status(msg){const s=dialog.querySelector('[role="status"]');if(s)s.textContent=msg}
@@ -693,7 +710,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
  window.kgMonsterThemeSync=renderShelf;renderShelf();
  function nextPose(i){if(byId.get(selection[i])?.variants){poses[i]=choosePose(selection[i],poses[i]);renderShelf()}}
  document.addEventListener('click',e=>{const b=e.target.closest?.('.guild-monster-row .guild-monster-button');if(b){const i=Array.from(document.querySelectorAll('.guild-monster-row .guild-monster-button')).indexOf(b);if(i>=0)nextPose(i)}});
- setInterval(()=>{if(!window.kgThemeCatalog.some(t=>t.id===root.dataset.kgTheme&&t.monsters)||document.hidden||dialog.open||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;let changed=false;selection.forEach((id,i)=>{if(byId.get(id)?.variants){poses[i]=choosePose(id,poses[i]);changed=true}});if(changed)renderShelf()},20000);
+ setInterval(()=>{if(!window.kgMonsterShelfVisible()||document.hidden||dialog.open||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;let changed=false;selection.forEach((id,i)=>{if(byId.get(id)?.variants){poses[i]=choosePose(id,poses[i]);changed=true}});if(changed)renderShelf()},20000);
 })();
 
 </script>
@@ -827,7 +844,7 @@ const items=[
 ['闘技場：使用予定キャラ','使用キャラから第1〜4戦のキャラをアイコンで選択し、保存します。今週の対戦情報では弱点・武器ボーナス・環境生態を確認できます。情報が変わったら承認済みメンバーが更新できます。'],
 ['PT編成','開催日を選び、新規PTで最大4人を選択します。未配置の出席者から自動編成の候補も作れます。編成を編集からPT専用メモを保存でき、PTは画像保存で共有できます。承認済みメンバー全員が編成を編集できます。削除は作成者と管理者のみ可能です。'],
 ['メンバー・育成状況','メンバー一覧で名前をタップすると育成状況を確認できます。自分のページで「キャラ追加」を押してアイコンから選択し、心得の凸状況・銘刻・絵装評価を登録します。キャラ所持率一覧では育成登録者数とメンバー別の心得・銘刻・絵装状況を確認できます。絵装理論値ではLv.1とLv.10を比較できます。'],
-['外観・文字の設定','画面上部の外観ボタンで全11種類のテーマ一覧を開き、好きなデザインに切り替えられます。管理設定ではテーマと文字のスタイルを選択でき、設定は端末ごとに保存されます。'],
+['外観・文字の設定','画面上部の外観ボタンで全11種類のテーマ一覧を開き、好きなデザインに切り替えられます。管理設定ではテーマ・文字のスタイル・ホームのミニモンスター表示を選択でき、設定は端末ごとに保存されます。'],
 ['個人ダッシュボード','ホームでは次回の活動予定と出欠、現在のPT、所持キャラ登録数、4戦の使用予定キャラ、未読掲示板・お知らせ、未投票アンケートを確認できます。'],
 ['アンケート・投票','メニューのアンケートから投票します。管理者が作成・締切・削除でき、承認済みメンバーは締切まで1人1票の投票・変更・取り消しが可能です。集計は票数と割合のみ表示します。'],
 ['絵文字・スタンプ','投稿欄の絵文字・スタンプボタンから好きなものを選択すると、投稿後にイラストで表示されます。掲示板・お知らせのリアクションは同じ絵文字を押すと取り消せます。出欠表の活動詳細から出欠コメントも入力できます。管理者は管理設定で共有絵文字を追加できます。'],
