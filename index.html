@@ -600,6 +600,12 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 .kg-bgm #kgBgmFold{min-width:64px}
 @media(max-width:340px){.kg-bgm[data-folded="true"]{padding-inline:8px}.kg-bgm .kg-bgm-buttons{gap:4px}.kg-bgm .kg-bgm-buttons button{padding-inline:6px}}
 </style>
+<style>
+.guild-discord-panel .workspace-head{margin-bottom:12px}
+.guild-discord-join,.guild-discord-join:visited{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid #848cff;border-radius:10px;background:#5865f2;color:#fff!important;font-weight:700;text-decoration:none;line-height:1.4;box-sizing:border-box;cursor:pointer}
+.guild-discord-join:hover,.guild-discord-join:focus-visible{background:#4752c4;color:#fff!important}
+.guild-discord-panel>a.guild-discord-join{width:100%;text-align:center}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="crest"><img src="./image_7937c46c.jpg" alt="かにばる ギルドロゴ"></div><div><small>HUNTING GUILD</small><b>かにばる</b></div></div><div style="display:flex;align-items:center;gap:10px"><span id="userLabel" class="statusline"></span><button id="loginBtn" onclick="openAuth()">ログイン</button></div></header>
@@ -757,6 +763,7 @@ const arenaCharacterInfo=name=>ARENA_CHARACTERS.find(c=>c.name===name)||{name,we
 function arenaAvatar(c){if(c.rarity==='主人公')return '<span class="arena-avatar arena-avatar-protagonist" aria-hidden="true"></span>';return '<span class="arena-avatar" aria-hidden="true">'+(c.image?'<img src="'+esc(c.image)+'" alt="" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>'+esc(c.icon)+'</span>':esc(c.icon))+'</span>'}
 
 let arenaMonsterDetails=null;
+let guildDiscordInvite=null,discordInviteSaving=false;
 let user=null, profile=null, members=[], guestMembers=[], guestAttendance=[], activities=[], attendance=[], notices=[], parties=[], arenaRosters=[], growthRecords=[], selectedGrowthMemberId=null, page='home', channel=null, busy=false;
 const $=id=>document.getElementById(id);
 const esc=(v='')=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -818,14 +825,14 @@ async function submitAuth(mode){
   }
  }catch(e){$('authError').textContent=e.message||'認証に失敗しました。'}finally{setBusy(false)}
 }
-async function logout(){kgEmojiReset();arenaDraft=null;attQuery='';rosterQuery='';partyActivityId='';await supabase.auth.signOut();user=null;profile=null;members=[];activities=[];attendance=[];notices=[];parties=[];arenaRosters=[];growthRecords=[];selectedGrowthMemberId=null;if(channel){await supabase.removeChannel(channel);channel=null}render()}
+async function logout(){guildDiscordInvite=null;kgEmojiReset();arenaDraft=null;attQuery='';rosterQuery='';partyActivityId='';await supabase.auth.signOut();user=null;profile=null;members=[];activities=[];attendance=[];notices=[];parties=[];arenaRosters=[];growthRecords=[];selectedGrowthMemberId=null;if(channel){await supabase.removeChannel(channel);channel=null}render()}
 async function refreshAll(){
  // A signed-out visitor is not an auth failure. Do not request a user without a session.
  const {data:{session},error:sessionErr}=await supabase.auth.getSession();if(sessionErr)throw sessionErr;
  let u=null;
  if(session){const {data,error:authErr}=await supabase.auth.getUser();if(authErr&&authErr.name!=='AuthSessionMissingError')throw authErr;u=data?.user||null}
  user=u;
- if(!user){kgEmojiReset();profile=null;members=[];guestMembers=[];guestAttendance=[];activities=[];attendance=[];notices=[];parties=[];arenaMonsterDetails=null;render();return}
+ if(!user){guildDiscordInvite=null;kgEmojiReset();profile=null;members=[];guestMembers=[];guestAttendance=[];activities=[];attendance=[];notices=[];parties=[];arenaMonsterDetails=null;render();return}
  const [p,a,at,n,pa,ar,gr,amd,gm,ga]=await Promise.all([
   supabase.from('profiles').select('id,display_name,role,weapon,power,is_admin,created_at,approval_status').order('created_at'),
   supabase.from('activities').select('id,event_date,title,details,created_by,created_at').order('event_date'),
@@ -842,7 +849,7 @@ async function refreshAll(){
  guestMembers=gm.data||[];guestAttendance=ga.data||[];members=[...(p.data||[]),...guestMembers.filter(g=>!g.linked_user_id).map(g=>({...g,is_guest:true,weapon:'',power:0,role:'仮メンバー',is_admin:false}))];activities=a.data||[];attendance=at.data||[];notices=n.data||[];parties=pa.data||[];arenaRosters=ar.data||[];growthRecords=gr.data||[];arenaMonsterDetails=amd.data||null;profile=members.find(m=>m.id===user.id)||null;
  if(!profile){await new Promise(r=>setTimeout(r,500));const retry=await supabase.from('profiles').select('id,display_name,role,weapon,power,is_admin,created_at,approval_status').eq('id',user.id).maybeSingle();if(retry.data){profile=retry.data;members.push(profile)}}
  if(!profile){await logout();notify('登録承認待ち、またはメンバー情報がありません。管理者に確認してください。');return}
- await kgEmojiLoad().catch(e=>console.warn('絵文字取得:',e.message));
+ await Promise.all([kgEmojiLoad().catch(e=>console.warn('絵文字取得:',e.message)),loadGuildDiscordInvite()]);
  $('userLabel').innerHTML=`<span class="dot"></span>${esc(profile?.display_name||user.email)}`;$('loginBtn').textContent='ログアウト';$('loginBtn').onclick=logout;render();
  if(!channel){channel=supabase.channel('kanibaru-live').on('postgres_changes',{event:'*',schema:'public'},()=>refreshAll().catch(e=>console.error(e))).subscribe()}
 }
@@ -1291,7 +1298,7 @@ function render(){
  if(page==='board'){boardRender();return}
  if(page==='polls'){pollRender();return}
  const count=members.length,accounts=members.filter(m=>!m.is_guest),avg=accounts.length?Math.round(accounts.reduce((s,m)=>s+Number(m.power||0),0)/accounts.length):0;
- if(page==='home')$('app').innerHTML=`${dashboardMarkup()}${guildReadinessMarkup()}<section class="panel"><div class="workspace-head"><h2>ChatGPT連携</h2><button class="primary" onclick="go('chatgpt')">開く</button></div><p class="hint">育成・出欠・PT編成をチャッピーに相談して更新できます。</p></section><div class="stats"><div class="stat"><small>登録メンバー</small><strong>${count} 人</strong></div><div class="stat"><small>活動予定</small><strong>${activities.length} 件</strong></div><div class="stat"><small>平均戦力</small><strong>${avg.toLocaleString()}</strong></div><div class="stat"><small>お知らせ</small><strong>${notices.length} 件</strong></div></div><section class="panel"><h2>📢 最新のお知らせ</h2>${notices.slice(0,3).map(n=>`<div class="notice"><span class="tag">${esc(n.category)}</span><small class="muted"> ${fmtDate(n.created_at?.slice(0,10))}</small><b>　${esc(n.title)}</b><p class="kg-rich-text">${kgEmojiRender(n.body)}</p>${kgReactions('notice',n.id)}</div>`).join('')||'<div class="empty">お知らせはありません</div>'}</section><section class="panel"><h2>🗓 次回の活動予定</h2>${sortedActivities().filter(a=>a.event_date>=japanDate()).slice(0,3).map(e=>`<div class="notice"><b>${esc(e.title)}</b><p>${fmtDate(e.event_date)} ・ ${kgEmojiRender(e.details)}</p></div>`).join('')||'<div class="empty">予定はまだ登録されていません</div>'}</section>`;
+ if(page==='home')$('app').innerHTML=`${dashboardMarkup()}${discordInviteMarkup()}${guildReadinessMarkup()}<section class="panel"><div class="workspace-head"><h2>ChatGPT連携</h2><button class="primary" onclick="go('chatgpt')">開く</button></div><p class="hint">育成・出欠・PT編成をチャッピーに相談して更新できます。</p></section><div class="stats"><div class="stat"><small>登録メンバー</small><strong>${count} 人</strong></div><div class="stat"><small>活動予定</small><strong>${activities.length} 件</strong></div><div class="stat"><small>平均戦力</small><strong>${avg.toLocaleString()}</strong></div><div class="stat"><small>お知らせ</small><strong>${notices.length} 件</strong></div></div><section class="panel"><h2>📢 最新のお知らせ</h2>${notices.slice(0,3).map(n=>`<div class="notice"><span class="tag">${esc(n.category)}</span><small class="muted"> ${fmtDate(n.created_at?.slice(0,10))}</small><b>　${esc(n.title)}</b><p class="kg-rich-text">${kgEmojiRender(n.body)}</p>${kgReactions('notice',n.id)}</div>`).join('')||'<div class="empty">お知らせはありません</div>'}</section><section class="panel"><h2>🗓 次回の活動予定</h2>${sortedActivities().filter(a=>a.event_date>=japanDate()).slice(0,3).map(e=>`<div class="notice"><b>${esc(e.title)}</b><p>${fmtDate(e.event_date)} ・ ${kgEmojiRender(e.details)}</p></div>`).join('')||'<div class="empty">予定はまだ登録されていません</div>'}</section>`;
  if(page==='members')$('app').innerHTML=`<section class="panel"><div class="member-top"><h2>👥 メンバー一覧</h2>${isAdmin()?'<button class="primary" onclick="addGuestForm()">＋ 名前だけのメンバー追加</button>':''}</div><p class="hint">👤 仮メンバー＝まだサイトのアカウントを持っていないメンバーです。</p><div class="toolbar"><input id="memberSearch" placeholder="名前・武器で検索" oninput="filterMembers()"></div><div class="grid" id="memberGrid">${memberCards(members)}</div></section>`;
 
 
@@ -1332,7 +1339,7 @@ function render(){
  if(page==='home')dashboardLoadCounts();
  if(page==='notices')dashboardMarkNotices();
  if(page==='arena')renderArenaPage();
- if(page==='settings')$('app').innerHTML=`<section class="panel"><h2>⚙ 管理設定</h2><p>ログイン中：<b>${esc(profile.display_name)}</b></p><p>権限：<b>${isAdmin()?'管理者':'メンバー'}</b></p>${window.guildThemeSettingsMarkup()}<div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">管理者がお知らせを投稿したとき、スマホに通知を届けます。</p><div class="actions"><button class="primary" onclick="enablePush()">通知を受け取る</button><button onclick="disablePush()">通知を停止</button></div><p class="hint">通知の許可を求められたら「許可」を選んでね。</p></div><div class="member" style="margin:14px 0"><h3>Discord連携</h3><p class="hint">Discordから育成状況・出欠・闘技場の使用キャラを登録できます。</p><button class="primary" onclick="openDiscordLink()">Discord連携設定</button>${isAdmin()?'<button class="gold" onclick="openNotificationConfig()">Discord自動通知設定</button><button class="party-share-button" onclick="openPartyShareConfig()">PT共有先設定</button>':''}</div>${isAdmin()?'<h3>公開・運用管理</h3><div class="admin-tools-buttons"><button class="gold" onclick="openRegistrationRequests()">登録申請・承認</button><button class="gold" onclick="openDuplicateAccounts()">重複アカウント管理</button><button class="gold" onclick="openGameRoster()">ゲーム内メンバー照合</button><button class="gold" onclick="kgEmojiAdmin()">共有絵文字・スタンプ管理</button><button class="gold" onclick="openRegistrationNotification()">登録申請通知設定</button><button class="primary" onclick="openBackups()">データのバックアップ</button><button class="gold" onclick="openEditHistory()">編集履歴</button></div><h3>👥 メンバー管理</h3><p class="hint">登録済みアカウントの管理者権限やメンバー情報を管理できます。</p><div style="display:grid;gap:10px">'+members.filter(m=>!m.is_guest).map(m=>`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':'メンバー'}</span></div><p>武器：${esc(m.weapon||'未登録')} / 戦力：${Number(m.power||0).toLocaleString()}</p>${m.id===user.id?'<span class="pill">自分のアカウント</span>':`<div class="actions"><button onclick="editMember('${m.id}')">情報を編集</button><button onclick="toggleAdmin('${m.id}',${!m.is_admin})">${m.is_admin?'管理者を解除':'管理者に追加'}</button><button class="danger" onclick="removeMember('${m.id}','${esc(m.display_name)}')">メンバー削除</button></div>`}<div class="actions"><button onclick="resetMemberPassword('${m.id}')">🔑 パスワード再設定</button></div></div>`).join('')+'</div><h3 style="margin-top:24px">👤 仮メンバー</h3><p class="hint">名前だけで追加したメンバーです。本人がアカウント登録したら「アカウントと紐付け」から統合できます。</p><button class="primary" onclick="addGuestForm()">＋ 仮メンバーを追加</button><div style="display:grid;gap:10px;margin-top:10px">'+guestMembers.filter(g=>!g.linked_user_id).map(g=>`<div class="member"><div class="member-top"><b>${esc(g.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><div class="actions"><button onclick="editGuestForm('${g.id}')">名前を編集</button><button onclick="linkGuestForm('${g.id}')">アカウントと紐付け</button><button class="danger" onclick="deleteGuestMember('${g.id}')">削除</button></div></div>`).join('')+'</div>':'<p class="hint">管理者専用の設定です。管理者に問い合わせてください。</p>'}<div class="actions"><button onclick="logout()">ログアウト</button></div></section>`;
+ if(page==='settings')$('app').innerHTML=`<section class="panel"><h2>⚙ 管理設定</h2><p>ログイン中：<b>${esc(profile.display_name)}</b></p><p>権限：<b>${isAdmin()?'管理者':'メンバー'}</b></p>${window.guildThemeSettingsMarkup()}<div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">管理者がお知らせを投稿したとき、スマホに通知を届けます。</p><div class="actions"><button class="primary" onclick="enablePush()">通知を受け取る</button><button onclick="disablePush()">通知を停止</button></div><p class="hint">通知の許可を求められたら「許可」を選んでね。</p></div><div class="member" style="margin:14px 0"><h3>Discord連携</h3><p class="hint">Discordから育成状況・出欠・闘技場の使用キャラを登録できます。</p><button class="primary" onclick="openDiscordLink()">Discord連携設定</button>${isAdmin()?'<button class="gold" onclick="openNotificationConfig()">Discord自動通知設定</button><button class="party-share-button" onclick="openPartyShareConfig()">PT共有先設定</button><button class="guild-discord-join" onclick="openGuildDiscordInvite()">Discord招待リンク設定</button>':''}</div>${isAdmin()?'<h3>公開・運用管理</h3><div class="admin-tools-buttons"><button class="gold" onclick="openRegistrationRequests()">登録申請・承認</button><button class="gold" onclick="openDuplicateAccounts()">重複アカウント管理</button><button class="gold" onclick="openGameRoster()">ゲーム内メンバー照合</button><button class="gold" onclick="kgEmojiAdmin()">共有絵文字・スタンプ管理</button><button class="gold" onclick="openRegistrationNotification()">登録申請通知設定</button><button class="primary" onclick="openBackups()">データのバックアップ</button><button class="gold" onclick="openEditHistory()">編集履歴</button></div><h3>👥 メンバー管理</h3><p class="hint">登録済みアカウントの管理者権限やメンバー情報を管理できます。</p><div style="display:grid;gap:10px">'+members.filter(m=>!m.is_guest).map(m=>`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':'メンバー'}</span></div><p>武器：${esc(m.weapon||'未登録')} / 戦力：${Number(m.power||0).toLocaleString()}</p>${m.id===user.id?'<span class="pill">自分のアカウント</span>':`<div class="actions"><button onclick="editMember('${m.id}')">情報を編集</button><button onclick="toggleAdmin('${m.id}',${!m.is_admin})">${m.is_admin?'管理者を解除':'管理者に追加'}</button><button class="danger" onclick="removeMember('${m.id}','${esc(m.display_name)}')">メンバー削除</button></div>`}<div class="actions"><button onclick="resetMemberPassword('${m.id}')">🔑 パスワード再設定</button></div></div>`).join('')+'</div><h3 style="margin-top:24px">👤 仮メンバー</h3><p class="hint">名前だけで追加したメンバーです。本人がアカウント登録したら「アカウントと紐付け」から統合できます。</p><button class="primary" onclick="addGuestForm()">＋ 仮メンバーを追加</button><div style="display:grid;gap:10px;margin-top:10px">'+guestMembers.filter(g=>!g.linked_user_id).map(g=>`<div class="member"><div class="member-top"><b>${esc(g.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><div class="actions"><button onclick="editGuestForm('${g.id}')">名前を編集</button><button onclick="linkGuestForm('${g.id}')">アカウントと紐付け</button><button class="danger" onclick="deleteGuestMember('${g.id}')">削除</button></div></div>`).join('')+'</div>':'<p class="hint">管理者専用の設定です。管理者に問い合わせてください。</p>'}<div class="actions"><button onclick="logout()">ログアウト</button></div></section>`;
 }
 function memberCards(ms){return ms.map(m=>m.is_guest?`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><p class="growth-status">サイト未登録・名前のみ</p>${isAdmin()?`<div class="actions"><button onclick="editGuestForm('${m.id}')">名前を編集</button><button class="danger" onclick="deleteGuestMember('${m.id}')">削除</button></div>`:''}</div>`:`<div class="member growth-click" role="button" tabindex="0" onclick="openGrowthPage('${m.id}')"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':esc(m.role||'メンバー')}</span></div><p>使用武器：${esc(m.weapon||'未登録')}　/　戦力：${Number(m.power||0).toLocaleString()}</p><p class="growth-status">タップして育成状況を確認 →</p>${m.id===user.id?`<div class="actions"><button onclick="event.stopPropagation();openOwnMemberEdit()">自分の情報を編集</button></div>`:isAdmin()?`<div class="actions"><button onclick="event.stopPropagation();editMember('${m.id}')">武器・戦力を編集</button></div>`:''}</div>`).join('')||'<div class="empty">メンバーがいません</div>'}
 function filterMembers(){const q=$('memberSearch').value.toLowerCase();$('memberGrid').innerHTML=memberCards(members.filter(m=>(m.display_name+m.weapon).toLowerCase().includes(q)))}
@@ -1871,6 +1878,57 @@ Object.assign(window,{openNotificationConfig,saveNotificationConfig,testNotifica
 
 const DISCORD_ENDPOINT=SUPABASE_URL+'/functions/v1/kanibaru-discord';
 const DISCORD_INVITE='https://discord.com/oauth2/authorize?client_id=1587906642417291496&scope=bot%20applications.commands&permissions=0&guild_id=1568618539966013582&disable_guild_select=true&integration_type=0';
+function validGuildDiscordInvite(value){
+ const v=String(value??'').trim().replace(/\/$/,'');
+ return /^https:\/\/(?:discord\.gg\/|discord\.com\/invite\/)[A-Za-z0-9_-]+$/.test(v)&&v.length<=200?v:null;
+}
+function canReadGuildDiscordInvite(){return !!user&&profile?.approval_status==='approved'}
+async function loadGuildDiscordInvite(){
+ const actor=user?.id;
+ if(!canReadGuildDiscordInvite()){guildDiscordInvite=null;return}
+ try{
+  const {data,error}=await supabase.from('guild_discord_invite').select('invite_url').eq('id',1).maybeSingle();
+  if(actor!==user?.id)return;
+  if(error)throw error;
+  guildDiscordInvite=validGuildDiscordInvite(data?.invite_url);
+ }catch(e){if(actor===user?.id)guildDiscordInvite=null;console.warn('Discord招待リンク取得:',e.message)}
+}
+function discordInviteMarkup(){
+ if(!canReadGuildDiscordInvite())return '';
+ const url=validGuildDiscordInvite(guildDiscordInvite);
+ if(!url&&!isAdmin())return '';
+ return '<section class="panel guild-discord-panel"><div class="workspace-head"><h2>かにばる Discord</h2>'+(isAdmin()?'<button onclick="openGuildDiscordInvite()">招待設定</button>':'')+'</div>'+(url?'<a class="guild-discord-join" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">💬 かにばる公式Discordに参加</a>':'<p class="hint">招待リンクが未設定です。招待設定から登録してください。</p>')+'</section>';
+}
+async function openGuildDiscordInvite(){
+ if(!canReadGuildDiscordInvite()||!isAdmin()||discordInviteSaving)return;
+ show('<h3>Discord招待リンク設定</h3><p class="hint" id="guildInviteLoading">読み込み中…</p><button onclick="closeDialog()">閉じる</button>');
+ const loading=$('guildInviteLoading'),actor=user.id;
+ try{
+  const {data,error}=await supabase.from('guild_discord_invite').select('invite_url').eq('id',1).single();if(error)throw error;
+  if(actor!==user?.id||!isAdmin()||!loading.isConnected||!$('modal').classList.contains('show'))return;
+  guildDiscordInvite=validGuildDiscordInvite(data?.invite_url);
+  show('<h3>Discord招待リンク設定</h3><p class="hint">承認済みメンバーのホームに参加ボタンを表示します。有効期限なしの招待URLがおすすめです。</p><div class="field"><label for="guildInviteUrl">招待URL</label><input id="guildInviteUrl" type="url" inputmode="url" maxlength="200" placeholder="https://discord.gg/..." value="'+esc(guildDiscordInvite||'')+'"></div><p class="hint">空欄で保存すると参加ボタンを非表示にできます。</p><p class="error" id="guildInviteError" role="status"></p><div class="dialog-foot"><button onclick="closeDialog()">閉じる</button><button id="guildInviteSave" class="primary" onclick="saveGuildDiscordInvite()">保存</button></div>');
+ }catch(e){if(loading.isConnected)loading.textContent='取得できませんでした。'+(e.message||'通信状態をご確認ください。')}
+}
+async function saveGuildDiscordInvite(){
+ if(!canReadGuildDiscordInvite()||!isAdmin()||discordInviteSaving)return;
+ const input=$('guildInviteUrl'),err=$('guildInviteError'),button=$('guildInviteSave');if(!input||!err||!button)return;
+ const raw=input.value.trim(),url=validGuildDiscordInvite(raw),actor=user.id;
+ if(raw&&!url){err.textContent='https://discord.gg/ または https://discord.com/invite/ の招待URLを入力してください。';return}
+ if(!raw&&guildDiscordInvite&&!confirm('Discord参加ボタンを非表示にしますか？'))return;
+ discordInviteSaving=true;button.disabled=true;input.disabled=true;err.textContent='';
+ try{
+  const {data,error}=await supabase.from('guild_discord_invite').update({invite_url:url}).eq('id',1).select('invite_url').single();
+  if(error)throw error;
+  if(actor!==user?.id)return;
+  if(data?.invite_url!==url)throw Error('保存結果を確認できませんでした。');
+  guildDiscordInvite=url;render();
+  if(err.isConnected&&$('modal').classList.contains('show'))close();
+  notify(url?'Discord招待リンクを保存しました。':'Discord参加ボタンを非表示にしました。');
+ }catch(e){if(err.isConnected)err.textContent=e.message||String(e);else notify(e.message||String(e))}
+ finally{discordInviteSaving=false;if(button.isConnected)button.disabled=false;if(input.isConnected)input.disabled=false}
+}
+Object.assign(window,{openGuildDiscordInvite,saveGuildDiscordInvite});
 let discordLinkBusy=false;
 async function discordSiteRequest(action){
  const {data:{session},error:e}=await supabase.auth.getSession();if(e||!session?.access_token)throw Error('ログインし直してください。');
