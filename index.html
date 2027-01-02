@@ -817,7 +817,7 @@ function arenaAvatar(c){if(c.rarity==='主人公')return '<span class="arena-ava
 
 let arenaMonsterDetails=null;
 let guildDiscordInvite=null,discordInviteSaving=false;
-let user=null, profile=null, members=[], guestMembers=[], guestAttendance=[], activities=[], attendance=[], notices=[], parties=[], arenaRosters=[], growthRecords=[], selectedGrowthMemberId=null, page='home', channel=null, busy=false;
+let user=null, profile=null, members=[], guestMembers=[], guestAttendance=[], activities=[], attendance=[], notices=[], parties=[], arenaRosters=[], growthRecords=[], selectedGrowthMemberId=null, page=new URLSearchParams(location.search).get('view')==='party'?'party':'home', channel=null, busy=false;
 const $=id=>document.getElementById(id);
 const esc=(v='')=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateToday=()=>new Date().toLocaleDateString('sv-SE');
@@ -904,11 +904,11 @@ async function refreshAll(){
  if(!profile){await logout();notify('登録承認待ち、またはメンバー情報がありません。管理者に確認してください。');return}
  await Promise.all([kgEmojiLoad().catch(e=>console.warn('絵文字取得:',e.message)),loadGuildDiscordInvite(),khLoad()]);
  if(ptMiniMode){ptMiniUpdated=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'});ptMiniError=''}
- $('userLabel').innerHTML=`<span class="dot"></span>${esc(profile?.display_name||user.email)}`;$('loginBtn').textContent='ログアウト';$('loginBtn').onclick=logout;render();
+ $('userLabel').innerHTML=`<span class="dot"></span>${esc(profile?.display_name||user.email)}`;$('loginBtn').textContent='ログアウト';$('loginBtn').onclick=logout;render();maybeRecommendPush();
  if(!channel){channel=supabase.channel('kanibaru-live').on('postgres_changes',{event:'*',schema:'public'},()=>refreshAll().catch(e=>console.error(e))).subscribe()}
 }
 function go(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();window.scrollTo(0,0)}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.querySelectorAll('.nav button').forEach(b=>{b.onclick=()=>go(b.dataset.page);b.classList.toggle('active',b.dataset.page===page)});
 function authGate(){return `<section class="auth-card"><div class="eyebrow">GUILD COMMUNITY PORTAL</div><h1><span style="color:var(--pink)">かにばる</span> ギルド管理サイト</h1><p class="muted" style="text-align:center;line-height:1.8">モンスターハンター アウトランダーズのギルド「かにばる」メンバー専用ポータルです。</p><div class="public-intro"><h2>かにばるのギルドポータルについて</h2><p>モンハンアウトランダーズで仲間と活動するための非公式ギルド管理サイトです。活動予定から闘技大会の準備まで、メンバー同士で情報を共有できます。</p><h3>出欠管理・闘技場PT編成</h3><p>活動日の出欠を登録し、参加メンバーで4人のパーティを編成できます。闘技大会の第1〜4戦の使用予定キャラや、モンスターの弱点・武器ボーナスを確認できます。</p><h3>キャラ育成・絵装理論値</h3><p>心得の凸状況、銘刻、絵装の評価を登録し、キャラの所持状況や育成状況を共有できます。絵装理論値ではLv.1とLv.10の能力値を比較できます。</p><p class="hint">メンバー情報の閲覧にはログインと管理者の承認が必要です。</p></div><button class="primary" style="width:100%;margin:8px 0" onclick="openAuth('login')">ログイン</button><button class="discord-login-button" style="width:100%;margin-bottom:8px" onclick="openDiscordLogin()">Discordログイン</button><button style="width:100%" onclick="openAuth('signup')">新規メンバー登録</button><button style="width:100%;margin-top:8px" onclick="go('guide')">利用ガイド</button><p class="hint">初回は新規登録後、ギルド管理者の承認をお待ちください。</p></section>`}
 
 function guideMarkup(){
@@ -1634,7 +1634,7 @@ function render(){
  if(page==='home')dashboardLoadCounts();
  if(page==='notices')dashboardMarkNotices();
  if(page==='arena')renderArenaPage();
- if(page==='notificationSettings')$('app').innerHTML=`<section class="panel"><div class="member-top"><h2>🔔 通知設定</h2><button onclick="go('settings')">管理設定へ</button></div><h3>自分の通知</h3><div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">この端末でお知らせ・闘技場の開催通知・出欠リマインダーなどを受け取ります。</p><div id="pushStatusCard" aria-live="polite" aria-busy="true"><p class="hint">通知状態を確認中…</p></div></div>${isAdmin()?"<h3>ギルド全体の自動通知 <span class=\"tag\">管理者専用</span></h3><div class=\"member\" style=\"margin:10px 0\"><h3>📢 Discord お知らせ通知</h3><p class=\"hint\">管理者がお知らせを投稿したときの自動通知・送信先・テスト送信。</p><div class=\"actions\"><button class=\"gold\" onclick=\"openNotificationConfig()\">お知らせ通知設定</button></div></div><div class=\"member\" style=\"margin:10px 0\"><h3>🤖 登録申請BOT</h3><p class=\"hint\">新規登録申請の通知先・メンション・テスト送信を設定します。</p><div class=\"actions\"><button class=\"gold\" onclick=\"openRegistrationNotification()\">登録申請BOT 通知先設定</button></div></div><div class=\"member\" style=\"margin:10px 0\"><h3>⚔ 闘技場 自動通知</h3><p class=\"hint\">金曜日の出欠未回答者への通知と、土曜日の開催30分前の通知。送信時刻・送信先・ON/OFFを確認できます。</p><div class=\"actions\"><button class=\"gold\" onclick=\"openArenaSchedule()\">闘技場 自動通知設定</button></div></div><h3 style=\"margin-top:22px\">手動通知・共有 <span class=\"tag\">管理者専用</span></h3><div class=\"member\" style=\"margin:10px 0\"><h3>👥 出欠リマインダー</h3><p class=\"hint\">活動予定を選んで、未回答の登録メンバーに手動でプッシュ通知を送信します。</p><div class=\"actions\"><button class=\"gold\" onclick=\"openReminder()\">出欠リマインダー</button></div></div><div class=\"member\" style=\"margin:10px 0\"><h3>📤 PT共有先</h3><p class=\"hint\">PT編成からDiscordに共有する際の送信先を設定します。自動通知ではありません。</p><div class=\"actions\"><button class=\"party-share-button\" onclick=\"openPartyShareConfig()\">PT共有先設定</button></div></div>":''}</section>`;
+ if(page==='notificationSettings')$('app').innerHTML=`<section class="panel"><div class="member-top"><h2>🔔 通知設定</h2><button onclick="go('settings')">管理設定へ</button></div><h3>自分の通知</h3><div class="member" style="margin:14px 0"><h3>🔔 プッシュ通知</h3><p class="hint">この端末でお知らせ・闘技場の開催通知・出欠リマインダー・PT確定通知を受け取ります。</p><div id="pushStatusCard" aria-live="polite" aria-busy="true"><p class="hint">通知状態を確認中…</p></div></div>${isAdmin()?"<h3>ギルド全体の自動通知 <span class=\"tag\">管理者専用</span></h3><div class=\"member\" style=\"margin:10px 0\"><h3>📢 Discord お知らせ通知</h3><p class=\"hint\">管理者がお知らせを投稿したときの自動通知・送信先・テスト送信。</p><div class=\"actions\"><button class=\"gold\" onclick=\"openNotificationConfig()\">お知らせ通知設定</button></div></div><div class=\"member\" style=\"margin:10px 0\"><h3>🤖 登録申請BOT</h3><p class=\"hint\">新規登録申請の通知先・メンション・テスト送信を設定します。</p><div class=\"actions\"><button class=\"gold\" onclick=\"openRegistrationNotification()\">登録申請BOT 通知先設定</button></div></div><div class=\"member\" style=\"margin:10px 0\"><h3>⚔ 闘技場 自動通知</h3><p class=\"hint\">金曜日の出欠未回答者への通知と、土曜日の開催30分前の通知。送信時刻・送信先・ON/OFFを確認できます。</p><div class=\"actions\"><button class=\"gold\" onclick=\"openArenaSchedule()\">闘技場 自動通知設定</button></div></div><h3 style=\"margin-top:22px\">手動通知・共有 <span class=\"tag\">管理者専用</span></h3><div class=\"member\" style=\"margin:10px 0\"><h3>👥 出欠リマインダー</h3><p class=\"hint\">活動予定を選んで、未回答の登録メンバーに手動でプッシュ通知を送信します。</p><div class=\"actions\"><button class=\"gold\" onclick=\"openReminder()\">出欠リマインダー</button></div></div><div class=\"member\" style=\"margin:10px 0\"><h3>📤 PT共有先</h3><p class=\"hint\">PT編成からDiscordに共有する際の送信先を設定します。自動通知ではありません。</p><div class=\"actions\"><button class=\"party-share-button\" onclick=\"openPartyShareConfig()\">PT共有先設定</button></div></div>":''}</section>`;
  if(page==='notificationSettings')refreshPushStatus();
  if(page==='settings')$('app').innerHTML=`<section class="panel"><h2>⚙ 管理設定</h2><p>ログイン中：<b>${esc(profile.display_name)}</b></p><p>権限：<b>${isAdmin()?'管理者':'メンバー'}</b></p>${window.guildThemeSettingsMarkup()}<div class="member" style="margin:14px 0"><h3>🦀 Android版 小窓アプリ</h3><p>かにばるPTアシスト <span class="tag">Ver.0.2.0</span></p><p class="hint">ゲーム中にPTメンバー・使用予定キャラ・今週の対戦情報を小窓で確認できます。</p><a href="./downloads/kanibaru-pt-assist-v0.2.0.apk" download="kanibaru-pt-assist-v0.2.0.apk" style="display:inline-block;box-sizing:border-box;max-width:100%;text-align:center;text-decoration:none;padding:12px 16px;border-radius:12px;background:linear-gradient(100deg,var(--kg-tone-ef8299,#ef8299),var(--kg-tone-e7bd4c,#e7bd4c));color:var(--kg-tone-28131a,#28131a);font-weight:800">Android版 APKをダウンロード</a><details style="margin-top:12px"><summary>インストール・使い方</summary><ol style="padding-left:22px;line-height:1.7"><li>Android端末でAPKをダウンロードし、インストールします。必要な場合は、この配布元からのアプリのインストールを許可してください。</li><li>サイトと同じアカウントでログインします。</li><li>「他のアプリの上に表示」を許可し、PTまたは対戦情報の小窓を開始します。</li><li>ゲームを開き、不要なときは「−」で縮小、🦀で展開します。</li></ol><p class="hint">Android専用の試用版です。旧版から上書きできない場合は、旧版をアンインストールして入れ直してください。サイトのデータは消えません。</p></details></div><div class="member" style="margin:14px 0"><h3>🔔 通知設定</h3><p class="hint">プッシュ通知・Discord通知・BOTの送信先をまとめて設定できます。</p><button class="primary" onclick="go('notificationSettings')">通知設定を開く</button></div><div class="member" style="margin:14px 0"><h3>Discord連携</h3><p class="hint">Discordから育成状況・出欠・闘技場の使用キャラを登録できます。</p><button class="primary" onclick="openDiscordLink()">Discord連携設定</button>${isAdmin()?'<button class="guild-discord-join" onclick="openGuildDiscordInvite()">Discord招待リンク設定</button>':''}</div>${isAdmin()?'<h3>公開・運用管理</h3><div class="admin-tools-buttons"><button class="gold" onclick="openRegistrationRequests()">登録申請・承認</button><button class="gold" onclick="openDuplicateAccounts()">重複アカウント管理</button><button class="gold" onclick="openGameRoster()">ゲーム内メンバー照合</button><button class="primary" onclick="openGameRoster(\'all\',true)">名簿スクショ一括読み取り</button><button class="gold" onclick="kgEmojiAdmin()">共有絵文字・スタンプ管理</button><button class="primary" onclick="openBackups()">データのバックアップ</button><button class="gold" onclick="openEditHistory()">編集履歴</button></div><h3>👥 メンバー管理</h3><p class="hint">登録済みアカウントの管理者権限やメンバー情報を管理できます。</p><div style="display:grid;gap:10px">'+members.filter(m=>!m.is_guest).map(m=>`<div class="member"><div class="member-top"><b>${esc(m.display_name)}</b><span class="tag">${m.is_admin?'管理者':'メンバー'}</span></div><p>武器：${esc(m.weapon||'未登録')} / 戦力：${Number(m.power||0).toLocaleString()}</p>${m.id===user.id?'<span class="pill">自分のアカウント</span>':`<div class="actions"><button onclick="editMember('${m.id}')">情報を編集</button><button onclick="toggleAdmin('${m.id}',${!m.is_admin})">${m.is_admin?'管理者を解除':'管理者に追加'}</button><button class="danger" onclick="removeMember('${m.id}','${esc(m.display_name)}')">メンバー削除</button></div>`}<div class="actions"><button onclick="resetMemberPassword('${m.id}')">🔑 パスワード再設定</button></div></div>`).join('')+'</div><h3 style="margin-top:24px">👤 仮メンバー</h3><p class="hint">名前だけで追加したメンバーです。本人がアカウント登録したら「アカウントと紐付け」から統合できます。</p><button class="primary" onclick="addGuestForm()">＋ 仮メンバーを追加</button><div style="display:grid;gap:10px;margin-top:10px">'+guestMembers.filter(g=>!g.linked_user_id).map(g=>`<div class="member"><div class="member-top"><b>${esc(g.display_name)}</b><span class="tag pink">👤 仮メンバー</span></div><div class="actions"><button onclick="editGuestForm('${g.id}')">名前を編集</button><button onclick="linkGuestForm('${g.id}')">アカウントと紐付け</button><button class="danger" onclick="deleteGuestMember('${g.id}')">削除</button></div></div>`).join('')+'</div>':'<p class="hint">管理者専用の設定です。管理者に問い合わせてください。</p>'}<div class="actions"><button onclick="logout()">ログアウト</button></div></section>`;
 }
@@ -1675,6 +1675,34 @@ const PUSH_PUBLIC_KEY='BHAWsDRqDjI8jyDQh0V22E5fynMCbzTXsohnChz9rdkYpMRb2VjCcwQOI
 function pushKeyBytes(value){const pad='='.repeat((4-value.length%4)%4);const raw=atob((value+pad).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(raw,c=>c.charCodeAt(0))}
 
 let pushStatusSeq=0,pushChangeBusy=false;
+let pushRecommendChecking=false,pushRecommendSeen=new Set();
+const pushRecommendKey=uid=>'kanibaru.push.recommend.v1.'+uid;
+function deferPushRecommendation(uid=user?.id){
+ if(!uid)return;pushRecommendSeen.add(uid);
+ try{localStorage.setItem(pushRecommendKey(uid),String(Date.now()))}catch{}
+}
+async function maybeRecommendPush(){
+ const uid=user?.id;
+ if(!uid||profile?.approval_status!=='approved'||ptMiniMode||pushChangeBusy||pushRecommendChecking||pushRecommendSeen.has(uid)||!pushSupported())return;
+ try{if(Date.now()-Number(localStorage.getItem(pushRecommendKey(uid))||0)<86400000)return}catch{}
+ if($('modal')?.classList.contains('show')||document.querySelector('dialog[open]'))return;
+ pushRecommendChecking=true;
+ try{
+  let enabled=false;
+  if(Notification.permission==='granted'){
+   const reg=await navigator.serviceWorker.getRegistration('./'),sub=await reg?.pushManager.getSubscription();
+   if(sub){const {data,error}=await supabase.from('push_subscriptions').select('endpoint').eq('user_id',uid).eq('endpoint',sub.endpoint).limit(1);if(error)return;enabled=!!data?.length}
+  }
+  if(user?.id!==uid||profile?.approval_status!=='approved'||pushChangeBusy)return;
+  if(enabled){pushRecommendSeen.add(uid);return}
+  if($('modal')?.classList.contains('show')||document.querySelector('dialog[open]'))return;
+  const blocked=Notification.permission==='denied';
+  deferPushRecommendation(uid);
+  show('<h3>🔔 プッシュ通知をおすすめします</h3><p>闘技場の開催・出欠リマインダー・PT確定のお知らせを、この端末で受け取れます。</p><p class="hint">'+(blocked?'現在、ブラウザで通知がブロックされています。通知設定から許可方法を確認できます。':'通知はいつでも通知設定から停止できます。')+'</p><div class="dialog-foot"><button onclick="closeDialog()">あとで</button><button class="primary" onclick="'+(blocked?'closeDialog();go(\'notificationSettings\')':'closeDialog();enablePush()')+'">'+(blocked?'通知設定を開く':'通知をONにする')+'</button></div>');
+ }catch(e){console.warn('通知のおすすめ確認:',e)}
+ finally{pushRecommendChecking=false}
+}
+
 const pushSupported=()=>('serviceWorker'in navigator)&&('PushManager'in window)&&('Notification'in window);
 function paintPushStatus(el,state,detail,action,label){
  const states={on:['ON・通知有効','#d7f9e1','#176b40'],off:['OFF・通知停止中','#eceff3','#394452'],blocked:['OFF・通知ブロック中','#ffefd0','#784200'],repair:['OFF・登録が必要','#ffefd0','#784200'],unsupported:['利用できません','#eceff3','#394452'],error:['状態を確認できません','#ffefd0','#784200']};
@@ -1714,7 +1742,7 @@ async function enablePush(){
  finally{pushChangeBusy=false;refreshPushStatus()}
 }
 async function disablePush(){
- if(pushChangeBusy||!user)return;const uid=user.id;pushChangeBusy=true;refreshPushStatus();
+ if(pushChangeBusy||!user)return;const uid=user.id;deferPushRecommendation(uid);pushChangeBusy=true;refreshPushStatus();
  try{
   const reg=await navigator.serviceWorker.getRegistration('./'),sub=await reg?.pushManager.getSubscription();if(!sub)return notify('通知は登録されていません。');
   if(user?.id!==uid)throw Error('アカウントが切り替わりました。再度設定してください。');
@@ -1971,10 +1999,20 @@ function partyDiagnosis(p){
 let partyLockBusy=false;
 async function setPartyLock(id,locked){
  if(!isAdmin()||partyLockBusy)return;
- if(!confirm(locked?'このPTを確定しますか？ 編集・削除は解除するまでできません。':'このPTの確定を解除しますか？'))return;
+ if(!confirm(locked?'このPTを確定しますか？ 確定すると所属メンバーへプッシュ通知を送ります。編集・削除は解除するまでできません。':'このPTの確定を解除しますか？'))return;
  partyLockBusy=true;
- try{const {data,error}=await supabase.rpc('kanibaru_party_lock',{p_id:id,p_lock:locked});if(error)throw error;if(data!==locked)throw Error('状態を確認できません。');await refreshAll();notify(locked?'PTを確定しました。':'確定を解除しました。')}
- catch(e){notify(e.message||'変更できませんでした。');await refreshAll().catch(()=>{})}
+ try{
+  if(locked){
+   const {data,error}=await supabase.functions.invoke('kanibaru-party-confirm',{body:{partyId:id}});
+   if(error){let msg=error.message;try{const parsed=await error.context?.json();msg=parsed?.error||msg}catch{}throw Error(msg)}
+   if(!data?.locked)throw Error(data?.error||'確定状態を確認できません。');
+   await refreshAll();
+   if(data.warning)notify('PTを確定しました。通知：'+data.warning);
+   else notify('PTを確定しました。プッシュ通知：'+(data.sent||0)+'台に送信 / '+(data.failed||0)+'台に失敗。通知登録済み '+(data.subscribed_count||0)+' / '+(data.target_count||0)+' 人。');
+  }else{
+   const {data,error}=await supabase.rpc('kanibaru_party_lock',{p_id:id,p_lock:false});if(error)throw error;if(data!==false)throw Error('状態を確認できません。');await refreshAll();notify('確定を解除しました。');
+  }
+ }catch(e){notify(e.message||'変更結果を確認できませんでした。再読み込みしてください。');await refreshAll().catch(()=>{})}
  finally{partyLockBusy=false}
 }
 Object.assign(window,{setPartyLock});
