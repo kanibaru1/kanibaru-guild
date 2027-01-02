@@ -26,7 +26,14 @@ final class Api {
  static class Forbidden extends IOException { Forbidden(){super("承認済みメンバー専用です。");} }
  static class Member { final String id,name; final String[] rounds=new String[4]; Member(String i,String n){id=i;name=n;Arrays.fill(rounds,"");} }
  static class Party { final String id,name; final boolean locked,mine; final List<Member> members; Party(String i,String n,boolean l,boolean me,List<Member> ms){id=i;name=n;locked=l;mine=me;members=ms;} }
- static class Snapshot { final List<Party> parties; final String uid; Snapshot(List<Party> p,String u){parties=p;uid=u;} }
+ static class Match {
+  final String monster, weakness, ecology, bonus;
+  Match(JSONObject o){monster=o.optString("monster","");weakness=o.optString("weakness","");ecology=o.optString("ecology","");bonus=o.optString("weaponBonus","");}
+ }
+ static class Snapshot {
+  final List<Party> parties; final String uid; final List<Match> matches; final String arenaError;
+  Snapshot(List<Party> p,String u,List<Match> m,String e){parties=p;uid=u;matches=m;arenaError=e;}
+ }
  static boolean hasSession(Context c){return !refresh.isEmpty()||!prefs(c).getString("token", "").isEmpty();}
  private static JSONObject obj(String s)throws JSONException{return new JSONObject(s);}
  private static String http(String path,String method,JSONObject body,String bearer)throws Exception{
@@ -87,6 +94,12 @@ final class Api {
    for(int j=0;j<ids.length()&&ms.size()<4;j++){String id=ids.optString(j,"");if(id.isEmpty()||!seen.add(id))continue;Member m=new Member(id,names.getOrDefault(id,"未確認メンバー"));mine|=uid.equals(id);JSONArray rr=rounds.get(id);if(rr!=null)for(int k=0;k<4;k++)m.rounds[k]=rr.optString(k,"");ms.add(m);}
    parties.add(new Party(x.optString("id"),x.optString("name","PT"),!x.isNull("locked_at")&&x.has("locked_at"),mine,ms));
   }
-  return new Snapshot(parties,uid);
+  List<Match> matches=new ArrayList<>();String arenaError="";
+  try{
+   JSONArray rows=get("arena_monster_details?select=rounds&id=eq.1");
+   JSONArray r=rows.length()==0?null:rows.getJSONObject(0).optJSONArray("rounds");
+   for(int i=0;i<4;i++){JSONObject x=r==null?null:r.optJSONObject(i);matches.add(new Match(x==null?new JSONObject():x));}
+  }catch(AuthError e){throw e;}catch(Forbidden e){arenaError="対戦情報の閲覧権限がありません。";}catch(Exception e){arenaError="対戦情報を取得できません。↻で再取得";}
+  return new Snapshot(parties,uid,matches,arenaError);
  }
 }
