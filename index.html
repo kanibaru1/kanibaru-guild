@@ -461,6 +461,28 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 
 .kh-widget{display:flex;flex-direction:column;gap:5px}.kh-widget>.panel,.kh-widget>.stats,.kh-widget>.dash-card{height:auto;flex:1}.kh-tinted{border:1px solid var(--kh-accent);border-radius:15px;padding:5px;background:color-mix(in srgb,var(--kh-accent) 12%,transparent);box-shadow:inset 0 0 13px color-mix(in srgb,var(--kh-accent) 17%,transparent)}.kh-decor-head{display:flex;align-items:center;gap:8px;padding:2px 6px}.kh-pos-left{justify-content:flex-start;text-align:left}.kh-pos-center{justify-content:center;text-align:center}.kh-pos-right{justify-content:flex-end;text-align:right}.kh-art{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;max-width:100%}.kh-art .kg-emoji-art{margin:0;max-width:100%}.kh-art-small .kg-emoji-art{width:45px;height:45px;font-size:30px}.kh-art-large .kg-emoji-art{width:100px;height:100px;font-size:58px}.kh-art-mini .kg-emoji-art{width:26px;height:26px;font-size:20px}.kh-sticker-layout{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:88px}.kh-sticker-layout.kh-pos-center{flex-direction:column;align-items:center}.kh-sticker-layout.kh-pos-right{flex-direction:column;align-items:flex-end}.kh-sticker-layout.kh-pos-left{flex-direction:column;align-items:flex-start}.kh-sticker-card{display:flex;flex-direction:column;justify-content:center}.kh-mini{display:flex;align-items:center;justify-content:center;gap:5px}.kh-decor-editor{flex:0 0 100%;box-sizing:border-box;border-top:1px solid var(--line);padding:10px 0 2px;display:grid;gap:10px;min-width:0}.kh-decor-image{display:flex;align-items:center;gap:10px;min-width:0}.kh-decor-image>div{min-width:0}.kh-decor-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kh-decor-editor input,.kh-decor-editor select{width:100%;min-height:40px;border:1px solid var(--line);color:var(--text);background:var(--kg-tone-160e14,#160e14);border-radius:8px;padding:8px;box-sizing:border-box}.kh-decor-editor .workspace-label{min-width:0}.kh-picker{padding:8px;border:1px solid var(--line);border-radius:10px}.kh-picker-nav{justify-content:space-between;align-items:center}.kh-layout-row{flex-wrap:wrap}.kh-row-actions button{white-space:nowrap}.kh-picker .kg-emoji-grid{max-height:430px;overflow:auto}.kh-custom-title{overflow-wrap:anywhere}
 @media(max-width:440px){.kh-row-actions{margin-left:auto;flex-wrap:wrap}.kh-row-name{min-width:100px}.kh-decor-selects{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-picker .kg-emoji-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kh-art-large .kg-emoji-art{width:84px;height:84px;font-size:48px}}
+/* Home decoration stays inside its own card. */
+.kh-widget>.kh-inset-card{--kh-inset-art-size:45px;display:grid;grid-template-columns:minmax(0,1fr) min(var(--kh-inset-art-size),32%);grid-template-areas:"copy art" "action action";gap:8px;align-items:center;align-content:start;min-width:0}
+.kh-widget>.kh-inset-card.kh-inset-large{--kh-inset-art-size:100px}
+.kh-widget>.kh-inset-card.kh-inset-left{grid-template-columns:min(var(--kh-inset-art-size),32%) minmax(0,1fr);grid-template-areas:"art copy" "action action"}
+.kh-widget>.kh-inset-card.kh-inset-center{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "art" "action"}
+.kh-inset-copy{grid-area:copy;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.kh-inset-copy>.kh-custom-title{display:block;margin-bottom:5px}
+.dash-card>.kh-inset-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.kh-inset-art{grid-area:art;min-width:0;width:100%;align-self:center;justify-self:center;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.kh-inset-art>.kh-art{width:100%;max-width:var(--kh-inset-art-size);aspect-ratio:1}
+.kh-inset-art .kg-emoji-art{width:100%;height:auto;aspect-ratio:1;max-width:100%;margin:0}
+.kh-inset-art .kg-emoji-art img{max-width:100%;max-height:100%;object-fit:contain}
+.kh-inset-center .kh-inset-art{width:min(100%,var(--kh-inset-art-size))}
+.kh-widget>.kh-inset-card>.kh-inset-action{grid-area:action;width:100%;margin-top:auto;align-self:end}
+.kh-widget>.kh-inset-card:not(.kh-inset-has-action){grid-template-areas:"copy art"}
+.kh-widget>.kh-inset-left:not(.kh-inset-has-action){grid-template-areas:"art copy"}
+.kh-widget>.kh-inset-center:not(.kh-inset-has-action){grid-template-areas:"copy" "art"}
+.kh-widget>.dash-card.kh-inset-has-action{grid-template-rows:1fr auto;align-content:stretch}
+.kh-widget>.dash-card.kh-inset-center.kh-inset-has-action{grid-template-rows:1fr auto auto}
+.kh-stat-shell>.kh-custom-title{display:block;margin-bottom:8px}.kh-widget .kh-stat-shell .stats{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kh-widget.kh-wide .kh-stat-shell .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:540px){.kh-widget>.kh-inset-card.kh-inset-large{--kh-inset-art-size:84px}.kh-widget.kh-wide .kh-stat-shell .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-inset-art .kg-emoji-art{font-size:clamp(22px,7vw,48px)}}
 </style>
 
 <script>
@@ -1323,17 +1345,36 @@ function khArt(x,mini=false){
 }
 function khAccentStyle(x){const color=khColors[x.accent]?.[1];return color?' style="--kh-accent:'+color+'"':''}
 function khDecoratedWidget(x,body){
- let header='',art=khArt(x),title=x.title||'';
+ const art=khArt(x),title=x.title||'',pos=x.position||'right';
  if(khIsSticker(x.id)){
   body='<section class="panel kh-sticker-card"><div class="kh-sticker-layout kh-pos-'+(x.position||'center')+'">'+(art||'<span class="hint">画像を選ぶとここに表示されます</span>')+(title?'<strong>'+esc(title)+'</strong>':'')+'</div></section>';
- }else{
-  if(title){const t=document.createElement('template');t.innerHTML=body;
-   const h=t.content.querySelector('.workspace-head h2,.dash-section-head h3,h2,.dash-card > small,.kh-shortcut > button,.kh-shortcut > a');
-   if(h){h.textContent=title;body=t.innerHTML}else header='<strong class="kh-custom-title">'+esc(title)+'</strong>';
+ }else if(art||title){
+  const t=document.createElement('template');t.innerHTML=body;
+  let card=t.content.firstElementChild;
+  if(card){
+   if(card.matches('.stats')){
+    const shell=document.createElement('section');shell.className='panel kh-stat-shell';card.replaceWith(shell);shell.append(card);card=shell;
+   }
+   if(title){
+    const h=card.querySelector('.workspace-head h2,.dash-section-head h3,h2,.dash-card > small,.kh-shortcut > button,.kh-shortcut > a');
+    if(h)h.textContent=title;
+    else{const h=document.createElement('strong');h.className='kh-custom-title';h.textContent=title;card.prepend(h)}
+   }
+   if(art){
+    // An illustration is part of the card, not a separate header above it.
+    const action=card.matches('.dash-card:not(.kh-shortcut)')&&card.lastElementChild?.matches('button')?card.lastElementChild:null;
+    const copy=document.createElement('div');copy.className='kh-inset-copy';
+    for(const node of [...card.childNodes])if(node!==action)copy.append(node);
+    const figure=document.createElement('div');figure.className='kh-inset-art';figure.innerHTML=art;
+    card.classList.add('kh-inset-card','kh-inset-'+pos);
+    if(x.artSize==='large')card.classList.add('kh-inset-large');
+    card.append(copy,figure);
+    if(action){card.classList.add('kh-inset-has-action');action.classList.add('kh-inset-action');card.append(action)}
+   }
+   body=t.innerHTML;
   }
-  if(art||header)header='<div class="kh-decor-head kh-pos-'+(x.position||'right')+'">'+art+header+'</div>';
  }
- return '<div class="kh-widget kh-'+x.size+(x.accent?' kh-tinted':'')+'" data-kh-widget="'+x.id+'"'+khAccentStyle(x)+'>'+header+body+'</div>'
+ return '<div class="kh-widget kh-'+x.size+(x.accent?' kh-tinted':'')+'" data-kh-widget="'+x.id+'"'+khAccentStyle(x)+'>'+body+'</div>'
 }
 function khNormalize(value){
  const out=[],seen=new Set();
@@ -1432,7 +1473,7 @@ function khRefreshPreview(d){const el=$('khLayoutPreview');if(el)el.innerHTML=kh
 function khDecorEditor(d,x,i){
  if(d.detailId!==x.id)return '';
  const e=x.emoji?kgEmojiFind(x.emoji):null,cat=d.emojiCategory,sticker=khIsSticker(x.id);
- return '<div class="kh-decor-editor"><div class="kh-decor-image">'+(khArt(x)||'<span class="hint">画像なし</span>')+'<div><b>'+esc(e?.label||'絵文字・ステッカー')+'</b><div class="actions"><button type="button" class="gold" onclick="khTogglePicker('+i+')">'+(d.pickerId===x.id?'画像一覧を閉じる':'画像を選ぶ')+'</button>'+(x.emoji?'<button type="button" onclick="khClearArt('+i+')">画像なし</button>':'')+'</div></div></div>'+(d.pickerId===x.id?'<div class="kh-picker"><label class="workspace-label">画像を検索<input type="search" value="'+esc(d.emojiQuery)+'" placeholder="例：ルガ、ナイス" oninput="khPickerQuery(this.value)"></label><label class="workspace-label">カテゴリ<select onchange="khPickerCategory(this.value)">'+[['all','すべて'],...kgEmojiCats.map(c=>[c,c])].map(c=>'<option value="'+esc(c[0])+'" '+(c[0]===cat?'selected':'')+'>'+esc(c[1])+'</option>').join('')+'</select></label><p id="khPickerStatus" class="hint"></p><div id="khPickerGrid" class="kg-emoji-grid"></div><div id="khPickerNav" class="actions kh-picker-nav"></div></div>':'')+'<label class="workspace-label">'+(sticker?'好きな文字（任意）':'カード名（任意）')+'<input maxlength="40" value="'+esc(x.title||'')+'" placeholder="'+esc(sticker?'例：今日も狩猟！':khById.get(x.id)[1])+'" oninput="khDecorChange('+i+',\'title\',this.value)"></label><div class="kh-decor-selects"><label class="workspace-label">カードの色<select onchange="khDecorChange('+i+',\'accent\',this.value)">'+Object.entries(khColors).map(([key,v])=>'<option value="'+key+'" '+((x.accent||'theme')===key?'selected':'')+'>'+v[0]+'</option>').join('')+'</select></label><label class="workspace-label">画像の位置<select onchange="khDecorChange('+i+',\'position\',this.value)">'+[['left','左'],['center','中央'],['right','右']].map(([key,label])=>'<option value="'+key+'" '+((x.position||(sticker?'center':'right'))===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label class="workspace-label">画像の大きさ<select onchange="khDecorChange('+i+',\'artSize\',this.value)">'+[['small','小'],['large','大']].map(([key,label])=>'<option value="'+key+'" '+((x.artSize||(sticker?'large':'small'))===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div><button type="button" onclick="khClearDecor('+i+')">このカードの装飾を初期化</button></div>'
+ return '<div class="kh-decor-editor"><div class="kh-decor-image">'+(khArt(x)||'<span class="hint">画像なし</span>')+'<div><b>'+esc(e?.label||'絵文字・ステッカー')+'</b><div class="actions"><button type="button" class="gold" onclick="khTogglePicker('+i+')">'+(d.pickerId===x.id?'画像一覧を閉じる':'画像を選ぶ')+'</button>'+(x.emoji?'<button type="button" onclick="khClearArt('+i+')">画像なし</button>':'')+'</div></div></div>'+(d.pickerId===x.id?'<div class="kh-picker"><label class="workspace-label">画像を検索<input type="search" value="'+esc(d.emojiQuery)+'" placeholder="例：ルガ、ナイス" oninput="khPickerQuery(this.value)"></label><label class="workspace-label">カテゴリ<select onchange="khPickerCategory(this.value)">'+[['all','すべて'],...kgEmojiCats.map(c=>[c,c])].map(c=>'<option value="'+esc(c[0])+'" '+(c[0]===cat?'selected':'')+'>'+esc(c[1])+'</option>').join('')+'</select></label><p id="khPickerStatus" class="hint"></p><div id="khPickerGrid" class="kg-emoji-grid"></div><div id="khPickerNav" class="actions kh-picker-nav"></div></div>':'')+'<label class="workspace-label">'+(sticker?'好きな文字（任意）':'カード名（任意）')+'<input maxlength="40" value="'+esc(x.title||'')+'" placeholder="'+esc(sticker?'例：今日も狩猟！':khById.get(x.id)[1])+'" oninput="khDecorChange('+i+',\'title\',this.value)"></label><div class="kh-decor-selects"><label class="workspace-label">カードの色<select onchange="khDecorChange('+i+',\'accent\',this.value)">'+Object.entries(khColors).map(([key,v])=>'<option value="'+key+'" '+((x.accent||'theme')===key?'selected':'')+'>'+v[0]+'</option>').join('')+'</select></label><label class="workspace-label">カード内の画像位置<select onchange="khDecorChange('+i+',\'position\',this.value)">'+[['left','左'],['center','中央'],['right','右']].map(([key,label])=>'<option value="'+key+'" '+((x.position||(sticker?'center':'right'))===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label><label class="workspace-label">画像の大きさ<select onchange="khDecorChange('+i+',\'artSize\',this.value)">'+[['small','小'],['large','大']].map(([key,label])=>'<option value="'+key+'" '+((x.artSize||(sticker?'large':'small'))===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div><button type="button" onclick="khClearDecor('+i+')">このカードの装飾を初期化</button></div>'
 }
 Object.assign(window,{khDetail,khDecorChange,khClearArt,khClearDecor,khTogglePicker,khPickerQuery,khPickerCategory,khPickerPage,khPickArt});
 
