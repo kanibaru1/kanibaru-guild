@@ -3,6 +3,7 @@
 <head>
 <meta name="google-site-verification" content="Ejgw6TrKY24GmEJp15RCec-6n2vDY8Hbpooi74ljlOw" />
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(new URLSearchParams(location.search).get('ptmini')==='1')document.documentElement.classList.add('pt-mini-mode');</script>
 <meta name="theme-color" content="#210f18"><meta name="description" content="モンスターハンター アウトランダーズ（モンハンアウトランダーズ）のギルド「かにばる」専用ポータル。出欠管理、闘技場PT編成、キャラ育成状況、今週の対戦情報などを共有できます。メンバー登録は管理者承認制です。">
 <link rel="canonical" href="https://kanibaru1.github.io/kanibaru-guild/">
 <meta name="robots" content="index,follow">
@@ -485,6 +486,22 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 @media(max-width:540px){.kh-widget>.kh-inset-card.kh-inset-large{--kh-inset-art-size:84px}.kh-widget.kh-wide .kh-stat-shell .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-inset-art .kg-emoji-art{font-size:clamp(22px,7vw,48px)}}
 .kh-sticker-add{align-items:center;justify-content:space-between;margin:8px 0 12px}.kh-sticker-add button{min-height:42px}.kh-sticker-add .hint{margin:0}.kh-layout-row{scroll-margin:10px}
 .ownership-player-picker{display:grid;gap:7px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:var(--panel2);min-width:0}.ownership-player-picker .workspace-label{font-size:13px;font-weight:700;color:var(--text)}.ownership-player-picker select{min-height:44px;width:100%;max-width:100%;font-size:14px}
+
+/* Compact PT companion: Android's popup window controls the outer window. */
+html.pt-mini-mode body{min-height:100dvh;padding:0!important;background:#171c23!important}
+html.pt-mini-mode body>header,html.pt-mini-mode main.wrap>:not(#app){display:none!important}
+html.pt-mini-mode main.wrap{padding:6px!important;margin:0 auto!important;max-width:440px;width:100%;box-sizing:border-box}
+html.pt-mini-mode #app{min-width:0;margin:0!important}
+.pt-mini-box{box-sizing:border-box;background:#222933;color:#f3f4f6;border:1px solid #465160;border-radius:12px;padding:8px;display:grid;gap:7px;min-width:0;font-family:system-ui,sans-serif}
+.pt-mini-bar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}.pt-mini-bar strong{flex:1;min-width:0;overflow-wrap:anywhere;color:#f5d38b;font-size:14px}
+.pt-mini-box button,.pt-mini-box select,.pt-mini-box .pt-mini-link{font-size:12px;min-height:36px;padding:5px 8px;border:1px solid #566275;border-radius:7px;background:#303a49;color:#f4f6f9;box-sizing:border-box;max-width:100%;font-family:inherit}
+.pt-mini-box select{width:100%;min-width:0}.pt-mini-box button:disabled{opacity:.55}
+.pt-mini-list{display:grid;gap:4px;min-width:0}.pt-mini-member{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px;align-items:start;padding:5px;border-radius:7px;background:#2b3440;min-width:0}.pt-mini-member.is-self{border:1px solid #d3b975}.pt-mini-num{color:#d9c68b;font-size:12px;text-align:center;padding-top:2px}.pt-mini-name{display:block;font-size:13px;line-height:1.35;overflow-wrap:anywhere}.pt-mini-character{display:block;font-size:11px;color:#b9c9da;overflow-wrap:anywhere;line-height:1.35}
+.pt-mini-rounds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.pt-mini-rounds button{padding:4px 2px;min-width:0;white-space:nowrap}.pt-mini-rounds button[aria-pressed="true"]{background:#bda165;color:#211d14;font-weight:700}
+.pt-mini-status{font-size:11px;color:#c2cad4;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between;overflow-wrap:anywhere}.pt-mini-status .pt-mini-link{display:inline-flex;align-items:center;text-decoration:none}
+.pt-mini-note{font-size:12px;color:#b9c9da;margin:0;overflow-wrap:anywhere}.pt-mini-controls{display:flex;gap:5px;align-items:center}
+.pt-mini-entry{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:9px;font-size:13px;min-height:38px;background:var(--panel2)}
+html.pt-mini-mode .modal .dialog{max-width:100%;max-height:90dvh;overflow:auto}html.pt-mini-mode .modal{padding:5px}
 </style>
 
 <script>
@@ -886,6 +903,7 @@ async function refreshAll(){
  if(!profile){await new Promise(r=>setTimeout(r,500));const retry=await supabase.from('profiles').select('id,display_name,role,weapon,power,is_admin,created_at,approval_status').eq('id',user.id).maybeSingle();if(retry.data){profile=retry.data;members.push(profile)}}
  if(!profile){await logout();notify('登録承認待ち、またはメンバー情報がありません。管理者に確認してください。');return}
  await Promise.all([kgEmojiLoad().catch(e=>console.warn('絵文字取得:',e.message)),loadGuildDiscordInvite(),khLoad()]);
+ if(ptMiniMode){ptMiniUpdated=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'});ptMiniError=''}
  $('userLabel').innerHTML=`<span class="dot"></span>${esc(profile?.display_name||user.email)}`;$('loginBtn').textContent='ログアウト';$('loginBtn').onclick=logout;render();
  if(!channel){channel=supabase.channel('kanibaru-live').on('postgres_changes',{event:'*',schema:'public'},()=>refreshAll().catch(e=>console.error(e))).subscribe()}
 }
@@ -1533,8 +1551,41 @@ async function khResetPersonal(){
 }
 Object.assign(window,{khOpenEditor,khSwitch,khMove,khSet,khDefaults,khCloseEditor,khSave,khResetPersonal,khAddSticker});
 
+const ptMiniMode=new URLSearchParams(location.search).get('ptmini')==='1';
+let ptMiniParty='',ptMiniRound=-1,ptMiniFolded=false,ptMiniBusy=false,ptMiniUpdated='',ptMiniError='';
+function ptMiniChoices(){
+ const all=parties.filter(p=>p&&typeof p.id==='string'&&Array.isArray(p.member_ids));
+ const own=all.filter(p=>p.member_ids.includes(user?.id));
+ if(ptMiniParty&&!all.some(p=>p.id===ptMiniParty))ptMiniParty='';
+ return {all,own,selected:ptMiniParty?all.find(p=>p.id===ptMiniParty)||null:own[0]||null};
+}
+function ptMiniSelect(id){if(!ptMiniMode||!dashboardAllowed())return;const all=ptMiniChoices().all;if(id&&!all.some(p=>p.id===id))return;ptMiniParty=id;renderPtMini()}
+function ptMiniSetRound(i){if(!ptMiniMode||!dashboardAllowed()||![-1,0,1,2,3].includes(i))return;ptMiniRound=i;renderPtMini()}
+function ptMiniToggle(){if(!ptMiniMode||!dashboardAllowed())return;ptMiniFolded=!ptMiniFolded;renderPtMini()}
+async function ptMiniRefresh(){
+ if(!ptMiniMode||!dashboardAllowed()||ptMiniBusy)return;ptMiniBusy=true;ptMiniError='';renderPtMini();
+ try{await refreshAll()}catch(e){ptMiniError='更新失敗・前回の情報を表示中'}
+ finally{ptMiniBusy=false;renderPtMini()}
+}
+function renderPtMini(){
+ const el=$('app');if(!el)return;
+ const home='<a class="pt-mini-link" href="./">通常サイト</a>';
+ if(!user){el.innerHTML='<section class="pt-mini-box"><div class="pt-mini-bar"><strong>かにばる・PTミニ表示</strong></div><p class="pt-mini-note">登録済みアカウントでログインしてください。</p><button class="primary" onclick="openAuth(\'login\')">ログイン</button><button onclick="openDiscordLogin()">Discordログイン</button><div class="pt-mini-status">'+home+'</div></section>';return}
+ if(!dashboardAllowed()){el.innerHTML='<section class="pt-mini-box"><strong>PTミニ表示</strong><p class="pt-mini-note">承認済みメンバー専用です。</p><div class="pt-mini-status">'+home+'</div></section>';return}
+ const {all,own,selected:p}=ptMiniChoices();const ids=p?[...new Set(p.member_ids.filter(Boolean))].slice(0,4):[];
+ const title=p?String(p.name||'PT'):'自分のPT';
+ const head='<div class="pt-mini-bar"><strong>'+esc(title)+'</strong><button type="button" aria-label="'+(ptMiniFolded?'詳細を表示':'詳細を折りたたむ')+'" aria-expanded="'+!ptMiniFolded+'" onclick="ptMiniToggle()">'+(ptMiniFolded?'＋':'−')+'</button><button type="button" aria-label="PT情報を更新" '+(ptMiniBusy?'disabled':'')+' onclick="ptMiniRefresh()">↻</button></div>';
+ const people=ids.map((id,i)=>{const m=members.find(x=>x.id===id),name=m?.display_name||'未確認メンバー';let info='';if(ptMiniRound>=0&&m&&!m.is_guest){const cname=String(rosterFor(m)?.characters?.[ptMiniRound]||'').trim(),c=ARENA_CHARACTERS.find(a=>a.name===cname);info=cname?cname+(c?.weapon?' ・ '+c.weapon:''):'使用キャラ未登録'}return '<div class="pt-mini-member '+(id===user.id?'is-self':'')+'"><span class="pt-mini-num">'+(i+1)+'</span><div><b class="pt-mini-name">'+esc(name+(id===user.id?'（自分）':''))+'</b>'+(info?'<small class="pt-mini-character">'+esc(info)+'</small>':'')+'</div></div>'}).join('');
+ const partyPicker='<select aria-label="表示PT" onchange="ptMiniSelect(this.value)"><option value="" '+(!ptMiniParty?'selected':'')+'>自分のPT'+(own.length?'':'（未編成）')+'</option>'+all.map(a=>'<option value="'+esc(a.id)+'" '+(a.id===ptMiniParty?'selected':'')+'>'+esc(a.name||'PT')+(a.member_ids.includes(user.id)?'（所属）':'')+'</option>').join('')+'</select>';
+ const rounds='<div class="pt-mini-rounds" aria-label="表示ラウンド">'+[-1,0,1,2,3].map(i=>'<button type="button" aria-pressed="'+(i===ptMiniRound)+'" onclick="ptMiniSetRound('+i+')">'+(i===-1?'名前':(i+1)+'戦')+'</button>').join('')+'</div>';
+ const status=(p?(p.locked_at?'確定済み':'未確定')+' ・ '+ids.length+'/4人':'PT未編成')+(ptMiniUpdated?' ・ '+ptMiniUpdated:'');
+ el.innerHTML='<section class="pt-mini-box">'+head+(ptMiniFolded?'<div class="pt-mini-status">'+esc(status)+'</div>':partyPicker+rounds+'<div class="pt-mini-list">'+(people||'<p class="pt-mini-note">'+(p?'メンバーがいません':'所属PTがありません。表示PTから別のPTを選べます。')+'</p>')+'</div><div class="pt-mini-status"><span>'+esc(ptMiniError||status)+'</span>'+home+'</div>')+'</section>';
+}
+Object.assign(window,{ptMiniSelect,ptMiniSetRound,ptMiniToggle,ptMiniRefresh});
+
 function render(){
  window.updatePwaInstallVisibility?.(page);
+ if(ptMiniMode){renderPtMini();return}
  if(!user){$('userLabel').textContent='';$('loginBtn').textContent='ログイン';$('loginBtn').onclick=()=>openAuth('login');$('app').innerHTML=page==='guide'?guideMarkup():authGate();return}
  if(!profile){$('app').innerHTML='<div class="panel">プロフィールを準備しています。数秒後に再読み込みしてください。</div>';return}
  if(page==='chatgpt'){if(!aiAllowed()){$('app').innerHTML='<section class="panel">登録承認後にご利用ください。</section>';return}renderAiPage();return}
@@ -2032,7 +2083,7 @@ function renderOwnershipPage(){
 }
 Object.assign(window,{setAutoPartyMode,openAutoParty,saveAutoParty,autoPartyManualToggle,autoPartyManualSelect,openReminder,updateReminderPreview,sendReminder,filterOwnership,sortOwnership});
 
-function renderPartyPage(){const e=currentPartyActivity(),all=sortedActivities(),placed=assignedIds(),unplaced=e?members.filter(m=>attendanceValue(e.id,m)==='参加'&&!placed.has(m.id)):[];partyActivityId=e?.id||'';$('app').innerHTML='<section class="panel guild-workspace"><div class="workspace-head"><h2>闘技場 PT編成</h2><div class="guild-tool-actions"><button class="gold" onclick="openAutoParty()">自動編成</button><button class="primary" onclick="openPartyEditor()">＋ 新規PT</button></div></div>'+guildTabs('party')+'<label class="workspace-label">開催日・活動予定（出欠参照）<select class="workspace-select" onchange="setPartyActivity(this.value)">'+(all.length?all.map(a=>'<option value="'+esc(a.id)+'" '+(a.id===e?.id?'selected':'')+'>'+esc(fmtDate(a.event_date)+' '+a.title)+'</option>').join(''):'<option>活動予定なし</option>')+'</select></label>'+arenaDetailsSummary()+'<details class="workspace-fold" open><summary>未配置の出席者 '+unplaced.length+'人</summary><div class="workspace-fold-body"><div class="unplaced-list">'+(e?(unplaced.map(m=>'<span>'+esc(m.display_name)+(m.is_guest?'（仮）':'')+'</span>').join('')||'<p class="hint">未配置の出席者はいません。</p>'):'<p class="hint">出欠表で活動予定を登録してください。</p>')+'</div>'+(unplaced.length?'<button class="gold" onclick="openPartyEditor(\'\',\'unplaced\')" style="margin-top:8px">未配置メンバーから編成</button>':'')+'</div></details><div class="workspace-subhead"><h3>共有PT一覧</h3><span class="muted" style="font-size:12px">'+parties.length+'組</span></div><p class="hint">開催日で出欠を切り替えられます。PTと使用キャラは現行の共有登録（開催日別保存ではありません）。</p><div class="party-board">'+(partyCards(e?.id)||'<div class="empty">まだPTはありません。新規PTから作成できます。</div>')+'</div></section>'}
+function renderPartyPage(){const e=currentPartyActivity(),all=sortedActivities(),placed=assignedIds(),unplaced=e?members.filter(m=>attendanceValue(e.id,m)==='参加'&&!placed.has(m.id)):[];partyActivityId=e?.id||'';$('app').innerHTML='<section class="panel guild-workspace"><div class="workspace-head"><h2>闘技場 PT編成</h2><div class="guild-tool-actions"><a class="pt-mini-entry" href="?ptmini=1">PTミニ表示</a><button class="gold" onclick="openAutoParty()">自動編成</button><button class="primary" onclick="openPartyEditor()">＋ 新規PT</button></div></div>'+guildTabs('party')+'<label class="workspace-label">開催日・活動予定（出欠参照）<select class="workspace-select" onchange="setPartyActivity(this.value)">'+(all.length?all.map(a=>'<option value="'+esc(a.id)+'" '+(a.id===e?.id?'selected':'')+'>'+esc(fmtDate(a.event_date)+' '+a.title)+'</option>').join(''):'<option>活動予定なし</option>')+'</select></label>'+arenaDetailsSummary()+'<details class="workspace-fold" open><summary>未配置の出席者 '+unplaced.length+'人</summary><div class="workspace-fold-body"><div class="unplaced-list">'+(e?(unplaced.map(m=>'<span>'+esc(m.display_name)+(m.is_guest?'（仮）':'')+'</span>').join('')||'<p class="hint">未配置の出席者はいません。</p>'):'<p class="hint">出欠表で活動予定を登録してください。</p>')+'</div>'+(unplaced.length?'<button class="gold" onclick="openPartyEditor(\'\',\'unplaced\')" style="margin-top:8px">未配置メンバーから編成</button>':'')+'</div></details><div class="workspace-subhead"><h3>共有PT一覧</h3><span class="muted" style="font-size:12px">'+parties.length+'組</span></div><p class="hint">開催日で出欠を切り替えられます。PTと使用キャラは現行の共有登録（開催日別保存ではありません）。</p><div class="party-board">'+(partyCards(e?.id)||'<div class="empty">まだPTはありません。新規PTから作成できます。</div>')+'</div></section>'}
 function openPartyEditor(id='',mode='all'){const p=id?parties.find(x=>x.id===id):null;if(!user||!profile||(id&&!p))return notify('このPTを編集する権限がありません。');if(p?.locked_at)return notify('確定済みPTです。管理者が解除してください。');partyEditorId=id;const e=currentPartyActivity(),placed=assignedIds(),selected=new Set(p?.member_ids||[]),pool=members.slice().sort((a,b)=>Number(selected.has(b.id))-Number(selected.has(a.id))||(selected.has(a.id)&&selected.has(b.id)?(p.member_ids.indexOf(a.id)-p.member_ids.indexOf(b.id)):0)||(e?Number(attendanceValue(e.id,b)==='参加')-Number(attendanceValue(e.id,a)==='参加'):0));show('<h3>'+(id?'PTを編集':'新規PTを作成')+'</h3><div class="field"><label>PT名</label><input id="partyEditorName" maxlength="80" value="'+esc(p?.name||'')+'" placeholder="例：チームかにばる"></div><div class="field"><label for="partyEditorMemo">PT専用メモ（作戦・立ち回りなど）</label><textarea id="partyEditorMemo" maxlength="1000" rows="3" placeholder="PT内で共有したい内容">'+esc(p?.memo||'')+'</textarea></div><label class="workspace-label">メンバー名で検索<input class="workspace-search" id="partyEditorSearch" oninput="filterPartyEditor()" placeholder="名前"></label>'+(e?'<label class="workspace-label" style="display:flex;align-items:center;gap:8px;margin-top:9px"><input type="checkbox" id="partyEditorOnly" onchange="filterPartyEditor()" '+(mode==='unplaced'?'checked':'')+'> 未配置の出席者だけ表示（選択済みを含む）</label>':'')+'<p id="partyEditorCount" class="hint"></p><div id="partyEditorList" class="party-pick-list">'+pool.map(m=>'<label class="party-pick-item" data-name="'+esc(m.display_name)+'" data-free="'+(e&&attendanceValue(e.id,m)==='参加'&&!placed.has(m.id)?'1':'0')+'"><input type="checkbox" class="partyEditorPick" value="'+esc(m.id)+'" '+(selected.has(m.id)?'checked':'')+' onchange="updatePartyEditorCount(this)"><span><b>'+esc(m.display_name)+(m.is_guest?'（仮）':'')+'</b>'+(e?'<br><small class="muted">'+esc(attendanceState(attendanceValue(e.id,m)).value)+(placed.has(m.id)?'・配置済':'')+'</small>':'')+'</span></label>').join('')+'</div><p id="partyEditorError" class="error" role="status"></p><div class="dialog-foot"><button onclick="closeDialog()">閉じる</button><button class="primary" id="partyEditorSave" onclick="savePartyEditor()">保存</button></div>');filterPartyEditor();updatePartyEditorCount()}
 function filterPartyEditor(){const q=($('partyEditorSearch')?.value||'').normalize('NFKC').toLowerCase(),only=!!$('partyEditorOnly')?.checked;document.querySelectorAll('.party-pick-item').forEach(el=>{const checked=el.querySelector('input').checked;el.hidden=!el.dataset.name.normalize('NFKC').toLowerCase().includes(q)||(only&&!checked&&el.dataset.free!=='1')})}
 function updatePartyEditorCount(changed){let n=document.querySelectorAll('.partyEditorPick:checked').length;if(n>4&&changed){changed.checked=false;n--;if($('partyEditorError'))$('partyEditorError').textContent='最大4人まで選べます。'}else if($('partyEditorError'))$('partyEditorError').textContent='';if($('partyEditorCount'))$('partyEditorCount').textContent=n+' / 4人選択中'}
