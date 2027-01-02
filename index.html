@@ -483,6 +483,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
 .kh-stat-shell>.kh-custom-title{display:block;margin-bottom:8px}.kh-widget .kh-stat-shell .stats{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
 .kh-widget.kh-wide .kh-stat-shell .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:540px){.kh-widget>.kh-inset-card.kh-inset-large{--kh-inset-art-size:84px}.kh-widget.kh-wide .kh-stat-shell .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.kh-inset-art .kg-emoji-art{font-size:clamp(22px,7vw,48px)}}
+.kh-sticker-add{align-items:center;justify-content:space-between;margin:8px 0 12px}.kh-sticker-add button{min-height:42px}.kh-sticker-add .hint{margin:0}.kh-layout-row{scroll-margin:10px}
 </style>
 
 <script>
@@ -1326,18 +1327,19 @@ Object.assign(window,{dashboardRefresh,dashboardAttendance,pollLoad,pollPage,pol
 function khBaseMarkup(count,avg){return `${dashboardMarkup()}${guildReadinessMarkup()}<section class="panel"><div class="workspace-head"><h2>ChatGPT連携</h2><button class="primary" onclick="go('chatgpt')">開く</button></div><p class="hint">育成・出欠・PT編成をチャッピーに相談して更新できます。</p></section><div class="stats"><div class="stat"><small>登録メンバー</small><strong>${count} 人</strong></div><div class="stat"><small>活動予定</small><strong>${activities.length} 件</strong></div><div class="stat"><small>平均戦力</small><strong>${avg.toLocaleString()}</strong></div><div class="stat"><small>お知らせ</small><strong>${notices.length} 件</strong></div></div><section class="panel"><h2>📢 最新のお知らせ</h2>${notices.slice(0,3).map(n=>`<div class="notice"><span class="tag">${esc(n.category)}</span><small class="muted"> ${fmtDate(n.created_at?.slice(0,10))}</small><b>　${esc(n.title)}</b><p class="kg-rich-text">${kgEmojiRender(n.body)}</p>${kgReactions('notice',n.id)}</div>`).join('')||'<div class="empty">お知らせはありません</div>'}</section><section class="panel"><h2>🗓 次回の活動予定</h2>${sortedActivities().filter(a=>a.event_date>=japanDate()).slice(0,3).map(e=>`<div class="notice"><b>${esc(e.title)}</b><p>${fmtDate(e.event_date)} ・ ${kgEmojiRender(e.details)}</p></div>`).join('')||'<div class="empty">予定はまだ登録されていません</div>'}</section>`}
 
 /* Account-scoped home customization; the shared default is admin-only. */
+const khStickerLimit=16;
 const khCatalog=[
  ['event','次回の活動・出欠',true,'half'],['party','現在の所属PT',true,'half'],['growth','所持キャラ・育成',true,'half'],['arena','闘技場の準備状況',true,'half'],
  ['characters','使用予定キャラ',true,'wide'],['unread','未確認の情報',true,'wide'],['quick','メンバー・キャラ所持率',true,'wide'],
  ['readiness','ギルド準備状況',true,'wide'],['chatgpt','ChatGPT連携',true,'wide'],['stats','ギルド統計',true,'wide'],['notices','最新のお知らせ',true,'wide'],['activities','次回の活動予定一覧',true,'wide'],
  ['link_attendance','出欠表へのショートカット',false,'half','attendance','📅'],['link_party','PT編成へのショートカット',false,'half','party','⚔️'],['link_arena','対戦情報へのショートカット',false,'half','arenaDetails','🐉'],['link_characters','使用キャラへのショートカット',false,'half','arena','🛡️'],['link_theory','絵装理論値へのショートカット',false,'half','theory','📊'],['link_ranking','戦力ランキングへのショートカット',false,'half','ranking','🏆'],['link_board','掲示板へのショートカット',false,'half','board','💬'],['link_polls','アンケートへのショートカット',false,'half','polls','🗳️'],['link_discord','Discord参加へのショートカット',false,'half',null,'💬'],
- ['sticker_1','飾りカード 1',false,'half'],['sticker_2','飾りカード 2',false,'half'],['sticker_3','飾りカード 3',false,'half'],['sticker_4','飾りカード 4',false,'half']
+ ...Array.from({length:khStickerLimit},(_,i)=>['sticker_'+(i+1),'飾りカード '+(i+1),false,'half'])
 ];
 const khById=new Map(khCatalog.map(c=>[c[0],c]));
 const khColors={theme:['テーマ標準',''],gold:['ゴールド','#dfbb67'],red:['レッド','#e56f79'],blue:['ブルー','#6da8e6'],green:['グリーン','#77bb96'],purple:['パープル','#b59aed'],pink:['ピンク','#f19abf'],orange:['オレンジ','#f1a76c'],white:['シルバー','#dbe4ed']};
 function khIconValid(id){return typeof id==='string'&&/^[a-z0-9_-]{1,48}$/.test(id)}
 function khDecorValues(x){const v={};if(khIconValid(x?.emoji))v.emoji=x.emoji;if(typeof x?.title==='string'&&x.title.trim())v.title=x.title.trim().slice(0,40);if(typeof x?.accent==='string'&&Object.hasOwn(khColors,x.accent)&&x.accent!=='theme')v.accent=x.accent;if(['left','center','right'].includes(x?.position))v.position=x.position;if(['small','large'].includes(x?.artSize))v.artSize=x.artSize;return v}
-function khIsSticker(id){return /^sticker_[1-4]$/.test(id)}
+function khIsSticker(id){return typeof id==='string'&&/^sticker_[1-9][0-9]*$/.test(id)&&khById.has(id)}
 function khTitle(x){return x.title||khById.get(x.id)[1]}
 function khArt(x,mini=false){
  const e=x.emoji?kgEmojiFind(x.emoji):null;if(!e)return '';
@@ -1477,10 +1479,21 @@ function khDecorEditor(d,x,i){
 }
 Object.assign(window,{khDetail,khDecorChange,khClearArt,khClearDecor,khTogglePicker,khPickerQuery,khPickerCategory,khPickerPage,khPickArt});
 
+function khAddSticker(){
+ const d=khEdit;if(!khActive(d)||d.busy)return;
+ const hidden=d.layout.filter(x=>khIsSticker(x.id)&&!x.visible);
+ const x=hidden.find(x=>!x.emoji&&!x.title&&!x.accent)||hidden[0];if(!x)return;
+ x.visible=true;d.dirty=true;d.detailId=x.id;d.pickerId=x.id;d.emojiQuery='';d.emojiCategory='all';d.emojiPage=0;
+ khRenderEditor(d);
+ const i=d.layout.indexOf(x),row=$('khLayoutEditor')?.querySelector('[data-kh-index="'+i+'"]');
+ row?.scrollIntoView({block:'start',behavior:'smooth'});
+ kgEmojiLoad(true).then(()=>{if(khActive(d)&&d.pickerId===x.id)khPaintPicker()}).catch(()=>{if(khActive(d)&&d.pickerId===x.id&&$('khPickerStatus'))$('khPickerStatus').textContent='共有絵文字の再取得に失敗しました。読み込み済みの画像を選べます。'})
+}
 function khRenderEditor(d){
  if(!khActive(d))return;const el=$('khLayoutEditor'),scroll=$('dialog').scrollTop;
  const personal=d.scope==='personal',visible=d.layout.filter(x=>x.visible).length;
- el.innerHTML='<div class="workspace-head"><h3>ホーム編集</h3><span class="tag">'+visible+'枚表示</span></div>'+(isAdmin()?'<div class="actions kh-scope"><button class="'+(personal?'primary':'gold')+'" onclick="khSwitch(\'personal\')">自分用</button><button class="'+(!personal?'primary':'gold')+'" onclick="khSwitch(\'shared\')">全員共通</button></div>':'')+'<p class="hint">'+(personal?'変更は自分のアカウントだけに保存されます。標準に戻すと管理者のレイアウトに従います。':'全員の標準レイアウトです。個人設定を保存しているメンバーには上書きしません。')+' 長押しまたは上下ボタンで移動できます。「装飾」から画像・名前・色を選べます。</p><div id="khLayoutPreview" class="kh-editor-preview" aria-label="レイアウトのプレビュー">'+khPreviewMarkup(d)+'</div><div class="kh-layout-list">'+d.layout.map((x,i)=>'<div class="kh-layout-row" data-kh-index="'+i+'"><div class="kh-row-name"><button type="button" class="kh-handle" aria-label="長押しして移動" title="長押しで移動">⠿</button><label><input type="checkbox" '+(x.visible?'checked':'')+' onchange="khSet('+i+',\'visible\',this.checked)"> <span>'+esc(khById.get(x.id)[1])+'</span></label></div><div class="kh-row-actions"><button type="button" class="'+(d.detailId===x.id?'primary':'gold')+'" aria-expanded="'+(d.detailId===x.id)+'" onclick="khDetail('+i+')">装飾</button><select aria-label="カードの大きさ" onchange="khSet('+i+',\'size\',this.value)"><option value="wide" '+(x.size==='wide'?'selected':'')+'>全幅</option><option value="half" '+(x.size==='half'?'selected':'')+'>半幅</option></select><button type="button" aria-label="上に移動" '+(i===0?'disabled':'')+' onclick="khMove('+i+',-1)">↑</button><button type="button" aria-label="下に移動" '+(i===d.layout.length-1?'disabled':'')+' onclick="khMove('+i+',1)">↓</button></div>'+khDecorEditor(d,x,i)+'</div>').join('')+'</div><p class="error" id="khError" role="status"></p><div class="dialog-foot kh-editor-footer"><button onclick="khDefaults()">'+(personal?'標準を読み込む':'初期配置に戻す')+'</button>'+(personal?'<button onclick="khResetPersonal()">個人設定を解除</button>':'')+'<button onclick="khCloseEditor()">閉じる</button><button class="primary" onclick="khSave()">保存</button></div>';
+ const stickerCount=d.layout.filter(x=>khIsSticker(x.id)&&x.visible).length;
+ el.innerHTML='<div class="workspace-head"><h3>ホーム編集</h3><span class="tag">'+visible+'枚表示</span></div>'+(isAdmin()?'<div class="actions kh-scope"><button class="'+(personal?'primary':'gold')+'" onclick="khSwitch(\'personal\')">自分用</button><button class="'+(!personal?'primary':'gold')+'" onclick="khSwitch(\'shared\')">全員共通</button></div>':'')+'<p class="hint">'+(personal?'変更は自分のアカウントだけに保存されます。標準に戻すと管理者のレイアウトに従います。':'全員の標準レイアウトです。個人設定を保存しているメンバーには上書きしません。')+' 長押しまたは上下ボタンで移動できます。「装飾」から画像・名前・色を選べます。</p><div id="khLayoutPreview" class="kh-editor-preview" aria-label="レイアウトのプレビュー">'+khPreviewMarkup(d)+'</div><div class="actions kh-sticker-add"><button type="button" class="gold" '+(stickerCount>=khStickerLimit?'disabled':'')+' onclick="khAddSticker()">＋ 飾りカードを追加</button><span class="hint">'+stickerCount+' / '+khStickerLimit+' 枚</span></div><div class="kh-layout-list">'+d.layout.map((x,i)=>'<div class="kh-layout-row" data-kh-index="'+i+'"><div class="kh-row-name"><button type="button" class="kh-handle" aria-label="長押しして移動" title="長押しで移動">⠿</button><label><input type="checkbox" '+(x.visible?'checked':'')+' onchange="khSet('+i+',\'visible\',this.checked)"> <span>'+esc(khById.get(x.id)[1])+'</span></label></div><div class="kh-row-actions"><button type="button" class="'+(d.detailId===x.id?'primary':'gold')+'" aria-expanded="'+(d.detailId===x.id)+'" onclick="khDetail('+i+')">装飾</button><select aria-label="カードの大きさ" onchange="khSet('+i+',\'size\',this.value)"><option value="wide" '+(x.size==='wide'?'selected':'')+'>全幅</option><option value="half" '+(x.size==='half'?'selected':'')+'>半幅</option></select><button type="button" aria-label="上に移動" '+(i===0?'disabled':'')+' onclick="khMove('+i+',-1)">↑</button><button type="button" aria-label="下に移動" '+(i===d.layout.length-1?'disabled':'')+' onclick="khMove('+i+',1)">↓</button></div>'+khDecorEditor(d,x,i)+'</div>').join('')+'</div><p class="error" id="khError" role="status"></p><div class="dialog-foot kh-editor-footer"><button onclick="khDefaults()">'+(personal?'標準を読み込む':'初期配置に戻す')+'</button>'+(personal?'<button onclick="khResetPersonal()">個人設定を解除</button>':'')+'<button onclick="khCloseEditor()">閉じる</button><button class="primary" onclick="khSave()">保存</button></div>';
  $('dialog').scrollTop=scroll;khBindDrag(d);if(d.pickerId)khPaintPicker()
 }
 function khBindDrag(d){
@@ -1517,7 +1530,7 @@ async function khResetPersonal(){
   if(user?.id!==d.uid)return;++khLoadSerial;khState={...khState,uid:d.uid,personal:null,ready:true};if(khActive(d))close();if(page==='home')render();notify('ギルド標準レイアウトに戻しました。')
  }catch(e){if(khActive(d)&&err?.isConnected)err.textContent=e.message}finally{khBusy(d,false)}
 }
-Object.assign(window,{khOpenEditor,khSwitch,khMove,khSet,khDefaults,khCloseEditor,khSave,khResetPersonal});
+Object.assign(window,{khOpenEditor,khSwitch,khMove,khSet,khDefaults,khCloseEditor,khSave,khResetPersonal,khAddSticker});
 
 function render(){
  window.updatePwaInstallVisibility?.(page);
