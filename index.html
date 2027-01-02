@@ -690,7 +690,7 @@ footer{text-align:center;color:var(--kg-tone-8e737d,#8e737d);font-size:12px;padd
  function ensureSheet(n){
    if(sheetState.has(n))return;
    const allSheets=[...new Set(catalog.map(m=>m.sheet))];
-   allSheets.forEach(k=>sheetState.set(k,'loading'));const link=document.createElement('link');link.rel='stylesheet';link.href='./hunter-mascots-extra.css?v=7';
+   allSheets.forEach(k=>sheetState.set(k,'loading'));const link=document.createElement('link');link.rel='stylesheet';link.href='./hunter-mascots-extra.css?v=8';
    link.onload=()=>{allSheets.forEach(k=>sheetState.set(k,'ready'));syncSheets()};link.onerror=()=>{allSheets.forEach(k=>sheetState.set(k,'failed'));syncSheets();if(dialog.open)status('画像を読み込めませんでした。名前で選択できます。')};document.head.append(link);
  }
  function applyPortrait(p,m,slotIndex){p.dataset.kgPortrait=m.id;p.dataset.kgSheet=m.sheet;p.dataset.kgPos=m.variants?poses[slotIndex]:m.pos;p.dataset.kgReady=String(sheetState.get(m.sheet)==='ready')}
@@ -2171,7 +2171,7 @@ function kgEmojiAllowed(){return !!user&&profile?.approval_status==='approved'}
 const kgEmojiId=v=>typeof v==='string'&&/^[a-z0-9_-]{1,48}$/.test(v);
 function kgEmojiCatalog(){return [...kgEmojiBuiltin,...kgCustom.map(x=>({id:'c_'+x.id,label:x.label,category:x.category,image:x.image_data,active:x.active}))]}
 function kgEmojiFind(id){return kgEmojiCatalog().find(x=>x.id===id)}
-function kgEmojiAssets(){if(document.querySelector('link[href*="hunter-mascots-extra.css"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href='./hunter-mascots-extra.css?v=7';document.head.appendChild(l)}
+function kgEmojiAssets(){if(document.querySelector('link[href*="hunter-mascots-extra.css"]'))return;const l=document.createElement('link');l.rel='stylesheet';l.href='./hunter-mascots-extra.css?v=8';document.head.appendChild(l)}
 function kgEmojiArt(e,large=false){if(!e)return '';let art;if(e.sheet){kgEmojiAssets();art='<span class="guild-monster-portrait" data-kg-sheet="'+e.sheet+'" data-kg-pos="'+e.pos+'" data-kg-ready="true" aria-hidden="true"></span>'}else if(e.image&&/^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/.test(e.image)&&e.image.length<=110000){art='<img src="'+esc(e.image)+'" alt="" loading="lazy">'}else art=esc(e.glyph||'❔');return '<span class="kg-emoji-art '+(large?'kg-stamp-art':'')+'" role="img" aria-label="'+esc(e.label)+'" title="'+esc(e.label)+'">'+art+'</span>'}
 function kgEmojiRender(value,preview=false){const raw=String(value??'');let last=0,out='';for(const m of raw.matchAll(/\[kg:(emoji|stamp):([a-z0-9_-]{1,48})\]/g)){out+=esc(raw.slice(last,m.index));const e=kgEmojiFind(m[2]);out+=e?kgEmojiArt(e,!preview&&m[1]==='stamp'):esc(m[0]);last=m.index+m[0].length}return out+esc(raw.slice(last))}
 function kgEmojiPlain(value){return String(value??'').replace(/\[kg:(emoji|stamp):([a-z0-9_-]{1,48})\]/g,(_,type,id)=>kgEmojiFind(id)?.label||'スタンプ')}
